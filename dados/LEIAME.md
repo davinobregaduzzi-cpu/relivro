@@ -1,6 +1,7 @@
 # Dados das escolas e das listas
 
 - `escolas.csv`: uma escola por linha, separada por `;`. A coluna `fonte` é obrigatória.
+  As municipais vêm do site da Secretaria (as UMEIs, de uma relação de 2021), as estaduais e federais de uma relação da prefeitura de dezembro de 2025, e as demais particulares do Censo Escolar 2024 do INEP.
 - `listas/<ano letivo>/<escola>.txt`: as listas transcritas do documento oficial.
 
 Regra do projeto: só entra o que está no documento oficial. Nada é completado de memória.
