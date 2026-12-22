@@ -1,0 +1,207 @@
+# escola: sao-vicente-de-paulo
+# conferido: 2026-12-22
+# base: https://www.csvp.com.br/_files/ugd/1e0e11_
+# nota: O documento oficial traz também cadernos, papelaria, jaleco e materiais de arte, que não transcrevemos.
+
+@ infantil-1 | Creche I | bf2e2a21286b466ab6b546227e5c35b5.pdf |  | link
++ O documento desta etapa pede materiais de uso pessoal. Não lista livros com título definido.
+
+@ infantil-2 | Creche II | a45c082056ef49698f31a8aaa87f64f8.pdf |  | link
++ A lista pede um livro acartonado de escolha livre, adequado à idade.
+
+@ infantil-3 | Creche III | 99a69e3e94ea4a67898f2135f414b6b5.pdf
++ A escola pede 2 livros à escolha entre as duas coleções abaixo.
+Livro à escolha | Coleção Bichim | Ziraldo | Melhoramentos
+Livro à escolha | Coleção Os Pingos | Mary França; Eliardo França | Ática
+
+@ infantil-4 | Pré I | 55c219c8b15c46c6a6b5ebc5a0e586bd.pdf
++ A escola pede também um livro de escolha livre, adequado à idade.
+Revista para recorte | Revista Picote, Datas Comemorativas | | Picote | 3ª Edição
+Livro à escolha | Coleção Vou te contar | Ruth Rocha | Salamandra | | | Um livro, à escolha dentro da coleção.
+
+@ infantil-5 | Pré II | 95ae1b1d61264db8aa77d14226010a2c.pdf
+Revista para recorte | Revista Picote, Datas Comemorativas | | Picote | 3ª Edição
+
+@ 1-ano | 1º ano | 3af3ca2709d44253bdc7b6ea6d5e152b.pdf
++ A lista pede ainda o material do projeto socioemocional LIV, vendido em site próprio.
+Português | Porta de Papel Alfabetização - Caderno de Atividades | Isabella Carpaneda | FTD | | 978-65-5742-272-4
+Leitura complementar | Coleção Mico Maneco | | Salamandra | | | Um livro da coleção.
+Leitura complementar | Coleção Estrelinha 1 | | Ática | | | Um livro da coleção.
+Leitura complementar | Coleção Estrelinha 2 | | Ática | | | Um livro da coleção.
+Leitura complementar | Coleção Meus Medinhos | Pedro Bandeira | Moderna | | | Um livro da coleção.
+Matemática | Matemática 1 | Ênio Silveira; Cláudio Marques | Moderna | | 978-85-161-1972-0
+História e Geografia | Presente História e Geografia 1 | Ricardo Dreguer; Cássia Marconi; Neuza Guelli; Cíntia Nigro | Moderna | | 978-85-527-2446-9
+Ciências | Presente Ciências 1 | Lilian Bacich; Célia R. Carone; Edilson A. Pichiliani | Moderna | | 978-85-527-2451-3
+Inglês | Sistema de Ensino Eduall, 1º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 2-ano | 2º ano | e4cac81423a247198b9a97756ee5172e.pdf
+Português | Porta Aberta para o Mundo 2 - Língua Portuguesa | Isabella Carpaneda | FTD | 2025 | 978-85-96-05119-4
+Dicionário | Aurélio - O dicionário da Língua Portuguesa | | Ciranda Cultural | | 978-65-261-3265-4 | Sugestão da escola.
+Leitura complementar | O bairro do Marcelo | Ruth Rocha | Salamandra
+Leitura complementar | A zebrinha preocupada | Lucia Reis | FTD
+Ciências | Porta Aberta para o Mundo: Ciências 2 | Daniela Muramatsu; Nathália Fernandes de Azevedo; Paula Yumi Hirata | FTD | 1ª edição, 2025 | 978-85-96-05263-4
+Matemática | Matemática 2 | Ênio Silveira; Cláudio Marques | Moderna | | 978-85-161-1975-1
+Educação financeira | Educação Financeira para Crianças - Volume 2 | Luiz Roberto Dante; Iraci Müller | Ática | | 978-85-0819-617-3
+Geografia | Ligamundo - Geografia | Elian Alabi Lucci; Anselmo Lazaro Branco | Saraiva | | 978-85-472-3433-1
+História | Ligamundo - História | Alexandre Alves; Letícia Fagundes de Oliveira | Saraiva | | 978-85-472-3443-0
+Inglês | Sistema de Ensino Eduall, 2º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 3-ano | 3º ano | 393bf4bca40e4d71b984a41c1178b1f3.pdf
+Português | Porta Aberta para o Mundo 3 - Língua Portuguesa | Isabella Carpaneda | FTD | 2025 | 978-85-96-05121-7
+Dicionário | Dicionário da Língua Portuguesa atualizado com o novo acordo ortográfico | | | | | À escolha da família.
+Leitura complementar, 1º período | O menino que entregava leite | Regina Rennó | FTD
+Leitura complementar, 2º período | A colcha de retalhos | Conceil Corrêa da Silva | Editora do Brasil
+Leitura complementar, 3º período | Terra costurada com água | Lúcia Hiratsuka | SM
+Ciências | Porta Aberta para o Mundo: Ciências 3 | Daniela Muramatsu; Nathália Fernandes de Azevedo; Paula Yumi Hirata | FTD | 1ª edição, 2025 | 978-85-96-05265-8
+Matemática | Matemática 3 | Ênio Silveira; Cláudio Marques | Moderna | | 978-85-161-1978-2
+Educação financeira | Programa Oficina das Finanças na Escola 3 | Carolina Ligocki; Leonardo Silva; Silvana Iunes | Oficina | 4. ed., 2026 | 978-65-86833-43-0
+História e Geografia | O município de Niterói - Geografia e História | Aracy do Rego Antunes; Maria de Lourdes de Araújo Trindade; Tomoko Iyda Paganelli | Access | 8ª edição | 978-65-88533-42-0
+Inglês | Sistema de Ensino Eduall, 3º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 4-ano | 4º ano | 04e0cc4ae5f54f319ef734128be17c99.pdf
++ A escola avisa que os demais livros de leitura serão pedidos no início do ano letivo.
+Português | Porta Aberta para o Mundo - Língua Portuguesa - 4º ano | Isabella Carpaneda | FTD | 2025 | 978-85-96-05123-1
+Dicionário | Dicionário da Língua Portuguesa atualizado com o novo acordo ortográfico | | | | | À escolha da família.
+Leitura complementar | Eu e os Outros - Melhorando as Relações | Liliana Iacocca; Michele Iacocca | Ática | | 9788508166176
+Ciências | Porta Aberta para o Mundo: Ciências 4 | Daniela Muramatsu; Nathália Fernandes de Azevedo; Paula Yumi Hirata | FTD | 1ª edição, 2025 | 978-85-96-05267-2
+Matemática | Matemática 4 | Ênio Silveira; Cláudio Marques | Moderna | | 978-85-16-11981-2
+Educação financeira | Programa Oficina das Finanças na Escola 4 | Carolina Ligocki; Leonardo Silva; Silvana Iunes | Oficina | 4. ed., 2026 | 978-65-86833-40-9
+História | Ligamundo História - 4º ano | Alexandre Alves; Letícia Fagundes de Oliveira | Saraiva/Plurall | 1ª edição, 2018 | 978-85-472-3447-8
+Geografia | Bem-me-quer mais: geografia, 4 | Andressa Turcatel; Camila Alves; Levon Boligian | Editora do Brasil | 1. ed., 2023 | 978-85-10-08967-8
+Inglês | Sistema de Ensino Eduall, 4º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 5-ano | 5º ano | 2193b6da49fd45de9c6e12138e28e39a.pdf
++ O livro da Roda de Leitura será pedido no decorrer do 1º período.
+Português | Português Linguagens 5 | William Cereja; Carolina Dias Vianna; Paula Baracat | Atual | | 978-85-5769-237-4
+Português | Língua Portuguesa 5 - Caderno de Atividades | | Atual | | 978-85-5769-247-3
+Dicionário | Dicionário da Língua Portuguesa atualizado com o novo acordo ortográfico | | | | | À escolha da família.
+Ciências | Porta Aberta para o Mundo: Ciências 5 | Daniela Muramatsu; Nathália Fernandes de Azevedo; Paula Yumi Hirata | FTD | 1ª edição, 2025 | 978-85-96-05269-6
+Matemática | Matemática 5 | Ênio Silveira; Cláudio Marques | Moderna | | 978-85-161-1984-3
+Educação financeira | Programa Oficina das Finanças na Escola 5 | Carolina Ligocki; Leonardo Silva; Silvana Iunes | Oficina | 4. ed., 2026 | 978-65-86833-36-2
+História | Ligamundo - História - 5º ano | Alexandre Alves; Letícia Fagundes de Oliveira | Saraiva | 1ª edição, 2018 | 978-85-472-3449-2
+Geografia | Bem-me-quer mais: geografia, 5 | Andressa Turcatel; Camila Alves; Levon Boligian | Editora do Brasil | 1. ed., 2023 | 978-85-10-08964-7
+Inglês | Sistema de Ensino Eduall, 5º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 6-ano | 6º ano | 21145418ad124e36a1d68e398fceb49d.pdf
+Português | PL - Português: Linguagens, 6º ano | William Cereja; Carolina Dias Vianna | Atual | 10ª ed., 2023 | 978-65-5945-087-9
+Gramática | Gramática: Texto, Reflexão e Uso - Volume único | William Cereja; Carolina Dias Vianna | Atual | | 978-65-5945-135-7 | Sugestão da escola.
+Dicionário | Minidicionário Soares Amora da Língua Portuguesa | Antônio Soares Amora | Saraiva | 20ª ed., 2014 | 978-85-02-61612-7
+Leitura, 1º período | Não era uma vez: contos clássicos recontados | Coedição latino-americana; ilustrações de Mariana Massarani | Melhoramentos | 2023 | 978-85-0605-445-1
+Leitura, 2º período | O livro das palavras | Ricardo Azevedo | Editora do Brasil | 2020 | 978-85-1003-814-0
+Leitura, 3º período | Malala, a menina que queria ir para a escola | Adriana Carranca | Companhia das Letrinhas | | 978-85-7406-670-7
+Redação, 1º período | A geração incrível | Catherine Price; Jonathan Haidt | Companhia das Letrinhas | | 978-65-5485-183-1
+Redação, 2º período | As aventuras de Dom Quixote e seu fiel escudeiro Sancho Pança | Miguel de Cervantes; adaptação de Luciana Sandroni | Escarlate | | 9786587724034
+Redação, 3º período | Fábrica de poesia | Roseana Murray | Scipione | | 978-8526270367
+Matemática | Matemática: compreensão e prática 6 | Ênio Silveira; Cláudio Marques | Moderna | 6ª edição | 9788516120320 | Não é necessário o caderno de atividades.
+Ciências | Araribá Plus - Ciências - 6º ano | | Moderna | 5ª ed., 2018 | 9788516112356
+Ciências, laboratório | Experienciando Plus 6 - Livro didático de laboratório | Rafael Barbosa da Cunha | Edição do Autor | 1ª ed., 2026 | 978-65-02-36383-6 | Vendido a partir de 05/01/2027 no site Clube de Autores.
+História | História, Sociedade & Cidadania - 6º ano | Alfredo Boulos Júnior | FTD | Edição 2022 | 9788596037174
+História | História, Sociedade & Cidadania - 6º ano - Caderno de atividades | Alfredo Boulos Júnior | FTD | | 9788596037440
+Geografia | Geração Alpha Geografia - 6º ano |  | SM | 6ª edição, 2027 | 9788541840415 | Edição atualizada.
+Inglês | Sistema de Ensino Eduall, 6º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 7-ano | 7º ano | 755392063bc44997b71fe225dedc56c4.pdf
+Português | PL - Português: Linguagens, 7º ano | William Cereja; Carolina Dias Vianna | Atual | 10ª ed., 2023 | 978-65-5945-088-6
+Gramática | Gramática: Texto, Reflexão e Uso - Volume único | William Cereja; Carolina Dias Vianna | Atual | | 978-65-5945-135-7 | Sugestão da escola.
+Dicionário | Minidicionário Soares Amora da Língua Portuguesa | Antônio Soares Amora | Saraiva | 20ª ed., 2014 | 978-85-02-61612-7
+Leitura, 1º período | Da minha janela | Otávio Júnior | Companhia das Letrinhas | 1ª ed., 2019 | 9788574068749
+Leitura, 2º período | A Metamorfose - Mangá | Franz Kafka | L&PM | 2014 | 9788525430694
+Leitura, 3º período | A Ilíada | Frederico Lourenço | Claro Enigma | 1ª ed. | 978-85-8166-129-2
+Redação, 1º período | O ladrão de raios (Percy Jackson e os Olimpianos 1) | Rick Riordan | Intrínseca | | 9786555606539
+Redação, 2º período | A vida que ninguém vê | Eliane Brum | Arquipélago Editorial | | 978-85-60171-00-2
+Redação, 3º período | Classificados poéticos | Roseana Murray | Moderna | | 9788516067205
+Matemática | Matemática: compreensão e prática 7 | Ênio Silveira; Cláudio Marques | Moderna | 6ª edição | 9788516120368 | Não é necessário o caderno de atividades.
+Ciências | Araribá Plus - Ciências - 7º ano | | Moderna | 5ª ed., 2018 | 9788516112394
+Ciências, laboratório | Experienciando Plus 7 - Livro didático de laboratório | Rafael Barbosa da Cunha | Edição do Autor | 1ª ed., 2026 | 978-65-02-36420-8 | Vendido a partir de 05/01/2027 no site Clube de Autores.
+História | História, Sociedade & Cidadania - 7º ano | Alfredo Boulos Júnior | FTD | Edição 2022 | 9788596037198
+História | História, Sociedade & Cidadania - 7º ano - Caderno de atividades | Alfredo Boulos Júnior | FTD | Edição 2022 | 978859603746
+Geografia | Geração Alpha Geografia - 7º ano |  | SM | 6ª edição, 2027 | 9788541840354 | Edição atualizada.
+Inglês | Sistema de Ensino Eduall, 7º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 8-ano | 8º ano | d48a408cecff45099511b27739f5e835.pdf
+Português | PL - Português: Linguagens, 8º ano | William Cereja; Carolina Dias Vianna | Atual | 10ª ed., 2023 | 978-65-5945-089-3
+Gramática | Gramática: Texto, Reflexão e Uso - Volume único | William Cereja; Carolina Dias Vianna | Atual | | 978-65-5945-135-7 | Sugestão da escola.
+Dicionário | Minidicionário Soares Amora da Língua Portuguesa | Antônio Soares Amora | Saraiva | 20ª ed., 2014 | 978-85-02-61612-7
+Leitura, 1º período | O pequeno príncipe | Antoine de Saint-Exupéry | HarperCollins | 2018 | 9788595081512
+Leitura, 2º período | O dom da infância: memórias de um garoto africano | Baba Wagné Diakité; tradução de Marcos Bagno | SM | 1ª ed., 2012 | 9788576758136
+Leitura, 3º período | Os meninos da Rua Paulo | Ferenc Molnár; tradução de Paulo Rónai | Companhia das Letras | 2017 | 978-85-359-2846-4
+Redação, 1º período | A mágica mortal: uma aventura do Esquadrão Zero | Raphael Montes | Companhia das Letras | | 978-85-5534-263-9
+Redação, 2º período | O menino que descobriu o vento | William Kamkwamba; Bryan Mealer | Principis | | 978-65-5552-624-0
+Redação, 3º período | O perigo de uma história única | Chimamanda Ngozi Adichie | Companhia das Letras | | 9788535932539
+Matemática | Matemática: compreensão e prática 8 | Ênio Silveira; Cláudio Marques | Moderna | 6ª edição | 9788516120405 | Não é necessário o caderno de atividades.
+Ciências | Araribá Plus - Ciências - 8º ano | | Moderna | 5ª ed., 2018 | 9788516112431
+Ciências, laboratório | Experienciando Plus 8 - Livro didático de laboratório | Rafael Barbosa da Cunha | Edição do Autor | 1ª ed., 2026 | 978-65-02-36419-2 | Vendido a partir de 05/01/2027 no site Clube de Autores.
+História | História, Sociedade & Cidadania - 8º ano | Alfredo Boulos Júnior | FTD | Edição 2022 | 9788596037211
+Geografia | Geração Alpha Geografia - 8º ano | Fernando dos Santos Sampaio; Marlon Clovis Medeiros | SM | 6ª edição, 2027 | 9788541840347 | Edição atualizada.
+Inglês | Sistema de Ensino Eduall, 8º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 9-ano | 9º ano | e7723b075302469b9698cfd1fccd9b56.pdf
+Português | PL - Português: Linguagens, 9º ano | William Cereja; Carolina Dias Vianna | Atual | 10ª ed., 2023 | 978-65-5945-090-9
+Gramática | Gramática: Texto, Reflexão e Uso - Volume único | William Cereja; Carolina Dias Vianna | Atual | | 978-65-5945-135-7 | Sugestão da escola.
+Dicionário | Minidicionário Soares Amora da Língua Portuguesa | Antônio Soares Amora | Saraiva | 20ª ed., 2014 | 978-85-02-61612-7
+Leitura, 1º período | Kafka e a boneca viajante | Jordi Sierra i Fabra | Martins Fontes | 2019 | 9788561635503
+Leitura, 2º período | Heroínas negras brasileiras em 15 cordéis | | Seguinte | 1ª ed., 2020 | 978-85-5534-112-0
+Leitura, 3º período | O Alienista | Machado de Assis | | | | Obra em domínio público. A escola aceita qualquer edição.
+Redação, 1º período | Felicidade clandestina | Clarice Lispector | Rocco | | 9788532531735
+Redação, 2º período | Futuro ancestral | Ailton Krenak | Companhia das Letras | | 978-65-5921-154-8
+Redação, 3º período | Na minha pele | Lázaro Ramos | Companhia das Letras | | 9788547000417
+Matemática | Matemática: compreensão e prática 9 | Ênio Silveira; Cláudio Marques | Moderna | 6ª edição | 9788516120443 | Não é necessário o caderno de atividades.
+Física | Física Conceitual | Paul G. Hewitt | Bookman | 13ª edição | 978-8582605882 | Livro único para todas as séries.
+Química | Conecte Live - Química - Volume único | João Usberco; Philippe Spitaleri | Saraiva | 1ª edição, 2020 | 978-85-4723-720-2
+Biologia | Box Conecte Live: Biologia - Volume único | César da Silva Jr.; Sezar Sasson; Tereza Amorim Costa | Saraiva | 1ª ed., 2020 | 978-85-4723-760-8
+História | História, Sociedade & Cidadania - 9º ano | Alfredo Boulos Júnior | FTD | Edição 2022 | 9788596037235
+Geografia | Geração Alpha Geografia - 9º ano |  | SM | 6ª edição, 2027 | 9788541840293 | Edição atualizada.
+Inglês | Sistema de Ensino Eduall, 9º ano | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 1-serie | 1ª série | 5385b0bfd7ca4e1785e070030e9f9ca2.pdf
+Português | Identidade Saraiva Vol 1 | William Cereja; Carolina Dias Vianna; Christiane Damien | Atual | 2024 | 978-65-5766-450-6
+Gramática | Gramática Reflexiva: Texto, Semântica e Interação - Volume único | William Cereja; Carolina Dias Vianna | Atual | | 978-65-5945-028-2 | Sugestão da escola.
+Dicionário | Minidicionário Soares Amora da Língua Portuguesa | Antônio Soares Amora | Saraiva | 20ª ed., 2014 | 978-85-02-61612-7
+Leitura, 1º período | Vamos comprar um poeta | Afonso Cruz | Dublinense | 2020 | 9788583181408
+Leitura, 2º período | Originárias: uma antologia feminina de literatura indígena | Trudruá Dorrico; Maurício Negro | Companhia das Letrinhas | | 978-65-81776-41-1
+Leitura, 3º período | A cartomante e outros contos | Machado de Assis | Lafonte | 2022 | 9786558702795
+Redação, 1º período | Capitães da areia | Jorge Amado | Companhia das Letras | | 9788535911695
+Redação, 2º período | Cartas para minha avó | Djamila Ribeiro | Companhia das Letras | | 9786559210916
+Redação, 3º período | Contos africanos de Língua Portuguesa | | Ática | | 9788508120536
+Matemática | Moderna Plus Matemática - Volume 1 (Parte 1) | Manoel Paiva | Moderna | 4ª edição | 9788516134570
+Física | Física Conceitual | Paul G. Hewitt | Bookman | 13ª edição | 8582605889 | Livro único para todas as séries. A escola aceita a 12ª edição.
+Química | Conecte Live - Química - Volume único | João Usberco; Philippe Spitaleri | Saraiva | 1ª edição, 2020 | 978-85-4723-720-2
+Biologia | Ser Protagonista Box: Biologia - Volume único | Obra coletiva | SM | 1ª edição, 2014 | 978-85-418-0412-7 | A lista traz também o Box Conecte Live: Biologia. Confirme com a escola se são os dois ou um deles.
+Biologia | Box Conecte Live: Biologia - Volume único | César da Silva Jr.; Sezar Sasson; Tereza Amorim Costa | Saraiva | 1ª ed., 2020 | 978-85-4723-760-8 | A lista traz também o Ser Protagonista Box: Biologia. Confirme com a escola se são os dois ou um deles.
+História | Democracia e Protagonismo - Volume único | Cristiano Campos; Lier Ferreira; Renata Silva (coord.) | Editora do Brasil | 1ª edição, 2024 | 978-85-10-10467-8
+Filosofia | Confluências e Perspectivas - Volume único | Germano Nogueira Prado; Lier Pires Ferreira; Maria Helena Silva Soares (coord.) | Editora do Brasil | 1ª edição, 2024 | 978-85-10-10463-0
+Sociologia | Sociologia para Jovens do Século XXI - Volume único | Luiz Fernandes de Oliveira; Ricardo César Rocha da Costa | Editora do Brasil | 1ª edição, 2024 | 978-85-10-10461-6
+Geografia | Moderna Plus: Geografia - Volume único | Regina Araujo; Lygia Terra; Raul Borges Guimarães | Moderna | 4ª edição | 9788516134549
+Inglês | Sistema de Ensino Eduall, 1ª série | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 2-serie | 2ª série | d1f2aa83237147f48740271b953e9110.pdf
+Português | Linguagens e suas tecnologias - Conecte Live - Língua Portuguesa - Volume único | William Roberto Cereja; Carolina Dias Vianna | Saraiva | | 9788547237301
+Gramática | Gramática Reflexiva: Texto, Semântica e Interação - Volume único | William Cereja; Carolina Dias Vianna | Atual | | 978-65-5945-028-2 | Sugestão da escola.
+Dicionário | Minidicionário Soares Amora da Língua Portuguesa | Antônio Soares Amora | Saraiva | 20ª ed., 2014 | 978-85-02-61612-7
+Leitura, 1º período | Iracema | José de Alencar | | | | A lista não indica editora e informa que as obras podem ser baixadas na internet.
+Leitura, 2º período | Dom Casmurro | Machado de Assis | | | | A lista não indica editora e informa que as obras podem ser baixadas na internet.
+Leitura, 3º período | Vidas Secas | Graciliano Ramos | | | | A lista não indica editora e informa que as obras podem ser baixadas na internet.
+Redação, 1º período | A geração ansiosa | Jonathan Haidt | Companhia das Letras | | 9788535938531
+Redação, 2º período | A vida não é útil | Ailton Krenak | Companhia das Letras
+Redação, 3º período | Opúsculo humanitário | Nísia Floresta | Companhia das Letras | | 9788582852088
+Matemática | Moderna Plus Matemática - Volume 2 (Parte 1 e Parte 2) | Manoel Paiva | Moderna | 4ª edição | 97885161134587
+Física | Física Conceitual | Paul G. Hewitt | Bookman | 13ª edição | 8582605889 | Livro único para todas as séries. A escola aceita a 12ª edição.
+Química | Conecte Live - Química - Volume único | João Usberco; Philippe Spitaleri | Saraiva | 1ª edição, 2020 | 978-85-4723-720-2
+Biologia | Ser Protagonista Box: Biologia - Volume único | Obra coletiva | SM | 1ª edição, 2014 | 978-85-418-0412-7 | A lista traz também o Box Conecte Live: Biologia. Confirme com a escola se são os dois ou um deles.
+Biologia | Box Conecte Live: Biologia - Volume único | César da Silva Jr.; Sezar Sasson; Tereza Amorim Costa | Saraiva | 1ª ed., 2020 | 978-85-4723-760-8 | A lista traz também o Ser Protagonista Box: Biologia. Confirme com a escola se são os dois ou um deles.
+História | Democracia e Protagonismo - Volume único | Cristiano Campos; Lier Ferreira; Renata Silva (coord.) | Editora do Brasil | 1ª edição, 2024 | 978-85-10-10467-8
+Filosofia | Confluências e Perspectivas - Volume único | Germano Nogueira Prado; Lier Pires Ferreira; Maria Helena Silva Soares (coord.) | Editora do Brasil | 1ª edição, 2024 | 978-85-10-10463-0
+Sociologia | Sociologia para Jovens do Século XXI - Volume único | Luiz Fernandes de Oliveira; Ricardo César Rocha da Costa | Editora do Brasil | 1ª edição, 2024 | 978-85-10-10461-6
+Geografia | Moderna Plus: Geografia - Volume único | Regina Araujo; Lygia Terra; Raul Borges Guimarães | Moderna | 4ª edição | 9788516134549
+Inglês | Sistema de Ensino Eduall, 2ª série | | Eduall | | | Vendido em site próprio com chave de acesso da escola.
+
+@ 3-serie | 3ª série | 1078ff40b7f446a2b06d7e5681b87103.pdf
++ Os livros pedidos pela UERJ serão informados quando a universidade divulgar as leituras obrigatórias.
+Português | Linguagens e suas tecnologias - Conecte Live - Língua Portuguesa - Volume único | William Roberto Cereja; Carolina Dias Vianna | Saraiva | | 9788547237301
+Dicionário | Minidicionário Soares Amora da Língua Portuguesa | Antônio Soares Amora | Saraiva | 20ª ed., 2014 | 978-85-02-61612-7
+Leitura, 3º período | Quarto de despejo: diário de uma favelada | Carolina Maria de Jesus
+Geografia | Ser Protagonista (Box) - Volume único | | SM | | 9788541802192 | A escola informa que só alunos novos precisam comprar.
+Filosofia | Confluências e Perspectivas - Volume único | Germano Nogueira Prado; Lier Pires Ferreira; Maria Helena Silva Soares (coord.) | Editora do Brasil | 1ª edição, 2024 | 978-85-10-10463-0 | Mesmo livro usado na 2ª série.
+Física | Física Conceitual | Paul G. Hewitt | Bookman | 13ª edição | 8582605889 | Livro único para todas as séries. A escola aceita a 12ª edição.
+Sociologia | Sociologia para Jovens do Século XXI - Volume único | Luiz Fernandes de Oliveira; Ricardo César Rocha da Costa | Editora do Brasil | 1ª edição, 2024 | 978-85-10-10461-6 | Mesmo livro usado na 2ª série.
+Inglês | Sistema de Ensino Eduall, 3ª série | | Eduall | | | Vendido em site próprio com chave de acesso da escola.

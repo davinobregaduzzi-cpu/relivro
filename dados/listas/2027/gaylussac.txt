@@ -1,0 +1,293 @@
+# escola: gaylussac
+# conferido: 2026-12-22
+# base: https://www.gaylussac.com.br/wp-content/uploads/sites/2/2026/
+# nota: O documento oficial traz também cadernos, papelaria, jaleco e instrumentos musicais, que não transcrevemos. A escola vende o kit de livros completo e avisa que se confira a edição pedida.
+
+@ infantil-1 | Berçário EVA | 11/Lista-de-Material-Bercario-EVA-Espaco-de-Vivencias-Afetivas-2027.pdf | Berçário EVA | link
++ O documento desta etapa pede materiais de uso pessoal. Não lista livros com título definido.
+
+@ infantil-1 | Grupo 1 | 11/Lista-de-Material-Educacao-Infantil-Grupo-1-2027-1.pdf |  | link
++ O documento desta etapa pede só materiais de uso pessoal e livros de história de escolha livre, sem título definido.
+
+@ infantil-2 | Grupo 2 | 11/Lista-de-Material-Educacao-Infantil-Grupo-2-2027.pdf |  | link
++ O documento desta etapa pede só materiais de uso pessoal e livros de história de escolha livre, sem título definido.
+
+@ infantil-2 | Grupo 2 | 11/Lista-de-Material-Programa-Bilingue-GRUPO-2-2027.pdf | Programa Bilíngue | link
++ O documento do programa bilíngue desta etapa pede materiais, sem livro com título definido.
+
+@ infantil-3 | Grupo 3 | 11/Lista-de-Material-Educacao-Infantil-Grupo-3-2027.pdf |  | link
++ O documento desta etapa pede só materiais de uso pessoal e livros de história de escolha livre, sem título definido.
+
+@ infantil-3 | Grupo 3 | 11/Lista-de-Material-Programa-Bilingue-GRUPO-3-2027.pdf | Programa Bilíngue | link
++ O documento do programa bilíngue desta etapa pede materiais, sem livro com título definido.
+
+@ infantil-4 | Grupo 4 | 11/Lista-de-Material-Educacao-Infantil-Grupo-4-2027-1.pdf |  | link
++ O documento desta etapa pede só materiais de uso pessoal e livros de história de escolha livre, sem título definido.
+
+@ infantil-4 | Grupo 4 | 11/Lista-de-Material-Programa-Bilingue-GRUPO-4-2027.pdf | Programa Bilíngue | link
++ O documento do programa bilíngue desta etapa pede materiais, sem livro com título definido.
+
+@ infantil-5 | Grupo 5 | 11/Lista-de-Material-Educacao-Infantil-Grupo-5-2027.pdf |  | link
++ O documento desta etapa pede só materiais de uso pessoal e livros de história de escolha livre, sem título definido.
+
+@ infantil-5 | Grupo 5 | 11/Lista-de-Material-Programa-Bilingue-GRUPO-5-2027.pdf | Programa Bilíngue | link
++ O documento do programa bilíngue desta etapa pede materiais, sem livro com título definido.
+
+@ 1-ano | 1º ano | 11/Lista-de-Material-Ensino-Fundamental-1o-Ano-2027-1.pdf
++ A lista pede também o material de Matemática Innovamat, comprado direto no site da empresa.
+Português | Na ponta da língua - 1° ano | Natércia Rossi; Regina Carvalho | Access | | 9786588533079
+
+@ 2-ano | 2º ano | 11/Lista-de-Material-Ensino-Fundamental-2o-Ano-2027-1.pdf
++ A lista pede também o material de Matemática Innovamat, comprado direto no site da empresa. O livro do projeto literário "Entre na Roda" será pedido no início do ano.
+Português | Na ponta da língua - 2º Ano | Natércia Rossi; Regina Carvalho | Access | | 978-65-88533-09-3
+Dicionário | Dicionário Houaiss | | Objetiva | | 9788516101473
+História e Geografia | A escola, a casa (Coleção Viva a nossa turma) | Aracy do Rego Antunes; Maria de Lourdes Araújo Trindade; Tomoko Paganelli | Access | | 978-65-88533-41-3
+Ciências | Conjunto Faça! Ciências - 2º Ano | Geslie Coelho | FTD | 2ª Edição | | O código impresso na lista (7908439330138) é código de barras da editora, não ISBN.
+Inglês | Next Station - Student's Book with Workbook - 2 | Amanda Cant; Denise Santos; Mary Charrington; Sarah Elizabeth Sprague; Thelma de Carvalho Guimarães | Macmillan | 2nd Edition | 9786685763386
+Inglês | Fantastic Freddy | Donna Shaw | Macmillan Children's Readers | | 978-0-2300-1004-8
+
+@ 3-ano | 3º ano | 11/Lista-de-Material-Ensino-Fundamental-3o-Ano-2027-2.pdf
++ A escola avisa que o material Lego Zoom será detalhado em circular.
+Português | Na ponta da língua 3 - 3º Ano | Natércia Rossi; Regina Carvalho | Access | 9ª edição | 978-65-88533-04-8
+Dicionário | Dicionário Houaiss | | Objetiva | | 9788516101473
+Projeto literário | Lolo Barnabé | Eva Furnari | Moderna | | 978-8516066437
+Projeto literário | Os tesouros de Monifa | Sonia Rosa | Brinque-Book | | 978-8574122601
+Projeto literário | O tempo | Raquel Sarmet | Edição do Autor | | 978-65-87353-08-1
+Projeto literário | Coisas de onça | Daniel Munduruku | Jovem | | 9788572722902
+Matemática | Conjunto Faça Matemática - Saber - 3º Ano | Kátia Stocco Smole; Maria Ignez Diniz; Vlademir Marim | FTD | | | O código impresso na lista (7908439330091) é código de barras da editora, não ISBN.
+História e Geografia | O bairro - Viva a nossa turma | Aracy do Rego Antunes; Maria de Lourdes Araújo Trindade; Tomoko Paganelli | Access | 9ª edição (edição nova) | 978-65-88533-35-2
+Ciências | Conjunto Faça! Ciências - 3º Ano | Geslie Coelho | FTD | | | O código impresso na lista (7908439330145) é código de barras da editora, não ISBN.
+Inglês | Next Station - Student's Book with Workbook - 3 | Amanda Cant; Denise Santos; Mary Charrington; Sarah Elizabeth Sprague; Thelma de Carvalho Guimarães | Macmillan | 2nd Edition | 9786685763393
+Inglês | Endangered Animals / A Safari Adventure | Alex Raynham | Macmillan Children's Readers | | 978-1-3800-3773-2
+
+@ 4-ano | 4º ano | 11/Lista-de-Material-Ensino-Fundamental-4o-Ano-2027-1.pdf
++ A escola avisa que o material Lego Zoom será detalhado em circular. A lista pede ainda o jogo de tabuleiro Napier (Adoleta Jogos).
+Português | Na ponta da língua - 4º Ano | Natércia Rossi; Regina Carvalho | Access | 9ª Edição | 978-65-88533-03-1
+Projeto literário | Marlene - a rainha diferente | Mona Vilardo | Lerconecta | | 978-65-86367-46-1 | A escola informa que este livro será adquirido em atividade na escola.
+Projeto literário | Flores de ébano | Alexandra Lima da Silva | Mazza Edições | | 9786557490037
+Projeto literário | A festa da onça | Wilson Marques | Brinque-Book | | 9786556540467
+Matemática | Conjunto Faça Matemática - Saber - 4º Ano | Kátia Stocco Smole; Maria Ignez Diniz; Vlademir Marim | FTD | | | O código impresso na lista (7908439330107) é código de barras da editora, não ISBN.
+História e Geografia | O município de Niterói - Coleção Viva a nossa turma | Aracy do Rego Antunes; Maria de Lourdes Araújo Trindade; Tomoko Paganelli | Access | 8ª edição | 978-65-88533-42-0
+Ciências | Conjunto Faça! Ciências - 4º ano | Geslie Coelho | FTD | | | O código impresso na lista (7908439330152) é código de barras da editora, não ISBN.
+Inglês | Next Station - Student's Book with Workbook - 4 | Amanda Cant; Denise Santos; Mary Charrington; Sarah Elizabeth Sprague; Thelma de Carvalho Guimarães | Macmillan | 2nd Edition | 9786685763409
+Inglês | Football Crazy / What a Goal! | Amanda Cant | Macmillan Children's Readers | | 978-0-2300-1016-1
+
+@ 5-ano | 5º ano | 12/Lista-de-Material-Ensino-Fundamental-5o-Ano-2027-1.pdf
++ A escola avisa que o material Lego Zoom será detalhado em circular. A lista pede ainda o jogo de tabuleiro Arquimedes (Adoleta Jogos).
+Português | Na ponta da língua - 5º Ano | Natércia Rossi; Regina Carvalho | Access | 8ª edição | 978-65-88533-08-6
+Gramática | Gramática Fundamental 5 | Douglas Tufano | Moderna | 4ª edição | 9788516123451 | Opcional.
+Projeto literário | O poeta e o cavaleiro | Pedro Bandeira | Moderna | | 978-85-16085-39-1
+Projeto literário | Tomoromu, a árvore do mundo | Cristino Wapichana | SM | | 978-65-57443-69-9
+Projeto literário | Quatro contos de sabedoria dos povos africanos | Fabrice Alodjj; Juão Vaz | Alegriô | | 978-65-85735-10-0
+Matemática | Conjunto Faça Matemática - Saber - 5º Ano | Kátia Stocco Smole; Maria Ignez Diniz; Vlademir Marim | FTD | | | O código impresso na lista (7908439330114) é código de barras da editora, não ISBN.
+História e Geografia | O Estado do Rio de Janeiro - Coleção Viva a nossa turma | Aracy do Rego Antunes; Maria de Lourdes de Araújo Trindade; Tomoko Iyda Paganelli | Access | 12ª edição | 978-65-88533-29-1
+Ciências | Conjunto Faça! Ciências - 5º Ano | Geslie Coelho | FTD | | | O código impresso na lista (7908439330169) é código de barras da editora, não ISBN.
+Inglês | Next Station - Student's Book with Workbook - 5 | Viv Lambert; Thelma de Carvalho Guimarães; Denise Santos | Macmillan | 2nd Edition | 9786685763836
+Inglês | New York / Adventure in the Big Apple | Paul Shipton | Macmillan Children's Readers | | 9781380041937
+
+@ 1-ano | 1º ano | 11/Lista-de-Material-Programa-Bilingue-1o-ano-do-Ensino-Fundamental-2027.pdf | Programa Bilíngue | link
++ O documento do programa bilíngue desta série pede materiais, sem livro com título definido.
+
+@ 2-ano | 2º ano | 11/Lista-de-Material-Programa-Bilingue-2o-ano-do-Ensino-Fundamental-2027.pdf | Programa Bilíngue | link
++ O documento do programa bilíngue desta série pede materiais, sem livro com título definido.
+
+@ 3-ano | 3º ano | 11/Lista-de-Material-Programa-Bilingue-3o-ano-do-Ensino-Fundamental-2027.pdf | Programa Bilíngue
+Programa bilíngue | Oxford International Primary English - Student Book - Level 3 | Alison Barber; Izabella Hearn; Myra Murby | Oxford | | 978-1-38-201983-5
+
+@ 4-ano | 4º ano | 11/Lista-de-Material-Programa-Bilingue-4o-ano-do-Ensino-Fundamental-2027.pdf | Programa Bilíngue
+Programa bilíngue | Oxford International Primary English - Student Book - Level 4 | Emma Danihel; Izabella Hearn | Oxford | | 978-1-38-201985-9
+
+@ 5-ano | 5º ano | 11/Lista-de-Material-Programa-Bilingue-5o-ano-do-Ensino-Fundamental-2027.pdf | Programa Bilíngue
+Programa bilíngue | Oxford International Primary English - Student Book - Level 5 | Alison Barber; Izabella Hearn; Myra Murby | Oxford | | 978-1-38-201987-3
+
+@ 6-ano | 6º ano | 11/Lista-de-Material-Ensino-Fundamental-6o-Ano-2027-1.pdf
+Português | Conexões e Vivências - Língua Portuguesa - 6º ano | Lucia Teixeira; Silvia Maia de Sousa; Karla Faria; Nadja Pattresi | Editora do Brasil | 1ª edição, 2024 | 978-8510100618
+Dicionário | Mini Houaiss - Dicionário da Língua Portuguesa Integralmente Adaptado à Reforma Ortográfica | | Moderna | | 978-8516101473
+Gramática | Português Básico e Essencial com Exercícios | Adriano Gama Cury | Lexikon | | 978-8583000341
+Projeto literário | Óculos de cor: ver e não enxergar | Lilia Moritz Schwarcz | Companhia das Letrinhas | | 978-8574069562 | Língua Portuguesa, Produção Textual e História.
+Projeto literário | Contos da floresta | Yaguarê Yamã | Peirópolis | | 978-85-7596-133-9 | Língua Portuguesa, Produção Textual e Geografia. A lista grafa a editora como "Petrópolis".
+Projeto literário | Caderno de rimas do João | Lázaro Ramos | Pallas | | 978-8534705332 | Língua Portuguesa e Produção Textual.
+Projeto literário | Todo mundo, no mundo todo, faz alguma coisa muito bem | Alê Motta | Perabook | | 9786561211512 | Língua Portuguesa e Produção Textual.
+PSHE | Nascemos livres: a Declaração Universal dos Direitos Humanos em imagens | Adaptação de Bartolomeu Campos de Queirós | SM | | 978-85-7675-194-6
+Geografia e Ciências | Aquecimento global não dá rima com legal | César Obeid | Moderna | | 9788516104702
+Matemática | Teláris Matemática - 6º ano | Luiz Roberto Dante; Fernando Viana | Ática/Plural | 3ª edição, 2019 | 978-85-08-19318-9
+História | História, Sociedade & Cidadania - 6º ano | Alfredo Boulos Júnior | FTD | 5ª edição, 2022 | 978-85-96-03717-4
+Ciências | Teláris - Ciências, 6º ano | Fernando Gewandsznajder; Helena Pacca | Ática/Plural | 3ª edição | 978850819322-6
+Geografia | Teláris - Geografia - 6º ano | J. W. Vesentini; Vânia Vlach | Ática/Plural | 3ª edição | 978-8508193066
+Espanhol | Nuevo Reporteros Brasil 1 | | Macmillan Education | | 9788411572637
+Espanhol | Aventura en Machu Picchu | Alonso Santamarina | Edelsa | | 9788477115755
+Inglês | Wider World 2nd Edition (BE) 1 Student Book + Online + Benchmark YLE | | Pearson | Edição Britannica | 9788543029504
+Inglês | Wider World 2nd Edition (BE) Level 1 Workbook | | Pearson | | 9781292422770
+Inglês | Essential Grammar in Use - with key | Raymond Murphy | Cambridge | 4th edition | 9781107480537
+Inglês, dicionário | Dicionário Oxford Escolar (para estudantes brasileiros de inglês) Português-Inglês / Inglês-Português | | Oxford | Nova edição, 2ª edição de 2007, com CD-ROM | 9780194403566
+Inglês | Robin Hood | Beth Reekles | Penguin Readers | Edição 1, 2020 | 9780241463390
+
+@ 7-ano | 7º ano | 11/Lista-de-Material-Ensino-Fundamental-7o-Ano-2027-1.pdf
+Português | Conexões e Vivências - Língua Portuguesa - 7º ano | Lucia Teixeira; Silvia Maia de Sousa; Karla Faria; Nadja Pattresi | Editora do Brasil | 1ª edição, 2024 | 978-8510100632
+Dicionário | Mini Houaiss - Dicionário da Língua Portuguesa Integralmente Adaptado à Reforma Ortográfica | | Moderna | | 978-8516101473
+Gramática | Português Básico e Essencial com Exercícios | Adriano Gama Cury | Lexikon | | 978-8583000341 | Sugestão da escola.
+Ciências | Teláris - Ciências, 7º ano | Fernando Gewandsznajder; Helena Pacca | Ática/Plural | 3ª edição, 2020 | 978-85-08-19324-0
+Matemática | Teláris Matemática - 7º ano | Luiz Roberto Dante; Fernando Viana | Ática/Plural | 3ª edição, 2019 | 978-85-08-19320-2
+Projeto literário | Dom Quixote | Miguel de Cervantes; tradução e adaptação de Walcyr Carrasco | Moderna | | 978-85-16-07944-4 | Língua Portuguesa e História.
+Projeto literário | Viagem ao centro da Terra | Júlio Verne; tradução e adaptação de Walcyr Carrasco | Moderna | | 9788516078898 | Língua Portuguesa.
+Projeto literário | Heroínas negras brasileiras: 15 cordéis | Jarid Arraes | Seguinte | | 978-85-5534-112-0 | Língua Portuguesa, História e Produção Textual.
+Projeto literário | Nariz de vidro | Mário Quintana | Moderna | | 978-8516084561 | Língua Portuguesa e Produção Textual.
+Projeto literário | Nós: uma antologia de literatura indígena | | Companhia das Letrinhas | | 978-85-7406-864-0 | Produção Textual.
+História | História, Sociedade & Cidadania: 7º ano | Alfredo Boulos Júnior | FTD | 5ª edição, 2022 | 978-85-96-03719-8
+Geografia | Teláris - Geografia - 7º ano | J. W. Vesentini; Vânia Vlach | Ática/Plural | 3ª edição | 978-850819308-0
+Espanhol | Nuevo Reporteros Brasil 2 | | Macmillan Education | | 9788411572873
+Espanhol | Cuentos para todo el año | Carles Cano | Anaya | | 978-84-667-5399-9
+Inglês | Wider World 2nd Edition (BE) 2 Student Book + Online + Benchmark YLE | | Pearson | Edição Britannica | 9788543029511
+Inglês | Wider World 2nd Edition (BE) Level 2 Workbook | | Pearson | | 9781292422787
+Inglês | Three Short Stories of Sherlock Holmes | Sir Arthur Conan Doyle | Pearson English Readers | | 9781408277980
+Inglês | Essential Grammar in Use - with key | Raymond Murphy | Cambridge | 4th edition | 9781107480537
+Inglês, dicionário | Dicionário Oxford Escolar (para estudantes brasileiros de inglês) Português-Inglês / Inglês-Português | | Oxford | Nova edição, 2ª edição de 2007, com CD-ROM | 9780194403566
+
+@ 8-ano | 8º ano | 11/Lista-de-Material-Ensino-Fundamental-8o-Ano-2027-1.pdf
+Português | Conexões e Vivências - Língua Portuguesa - 8º ano | Lucia Teixeira; Silvia Maia de Sousa; Karla Faria; Nadja Pattresi | Editora do Brasil | 1ª edição, 2024 | 978-8510100601
+Dicionário | Mini Houaiss - Dicionário da Língua Portuguesa Integralmente Adaptado à Reforma Ortográfica | | Moderna | | 978-8516101473
+Gramática | Português Básico e Essencial com Exercícios | Adriano Gama Cury | Lexikon | | 978-8583000341
+Projeto literário | O santo e a porca | Ariano Suassuna | Nova Fronteira | 35ª edição, 2017 | 9788520941638
+Projeto literário | Os meninos da Rua Paulo | Ferenc Molnár | Companhia das Letras | 2017 | 9788535928464
+Projeto literário | A lua no cinema e outros poemas | Eucanaã Ferraz (org.) | Companhia das Letras | | 9788535919325
+Projeto literário | Contos de Machado de Assis (Clássicos da literatura, versão escolar) | Machado de Assis | Melhoramentos | 2012 | 9788506006863
+Projeto literário | Uma escuridão bonita | Ondjaki | Pallas | 2013 | 9788534705080
+História | História, Sociedade & Cidadania - 8º ano | Alfredo Boulos Júnior | FTD | 5ª edição, 2022 | 978859603721-1
+Geografia | Teláris - Geografia - 8º ano | J. W. Vesentini; Vânia Vlach | Ática/Plural | 3ª edição | 978-8508193103
+Matemática | Teláris Matemática - 8º ano | Luiz Roberto Dante; Fernando Viana | Ática/Plural | 3ª edição, 2019 | 978-85-08-19342-4
+Ciências | Teláris - Ciências, 8º ano | Fernando Gewandsznajder; Helena Pacca | Ática/Plural | 3ª edição, 2019 | 978-85-08-19346-2
+Inglês | Wider World 2nd Edition (BE) 3 Student Book + Online + Benchmark YLE | | Pearson | Edição Britannica | 9788543029528
+Inglês | Wider World 2nd Edition (BE) Level 3 Workbook | | Pearson | | 9781292422794
+Inglês | Mysteries of the Unexplained - Level 3, com MP3 Pack | Kathy Burke | Pearson | | 9781292110387
+Inglês | Essential Grammar in Use - with key | Raymond Murphy | Cambridge | 4th edition | 9781107480537
+Inglês, dicionário | Dicionário Oxford Escolar (para estudantes brasileiros de inglês) Português-Inglês / Inglês-Português | | Oxford | Nova edição, 2ª edição de 2007, com CD-ROM | | A lista desta série não informa o ISBN.
+Espanhol | Nuevo Reporteros Brasil 3 | | Macmillan Education | | 9788411572880
+Espanhol | Gramática básica del estudiante de español - Nueva edición revisada | | Difusión | | 9788418032110 | Usada até a 2ª série do Ensino Médio.
+Espanhol | Don Gil de las calzas verdes - Lectura para adolescentes | Tirso de Molina | ELI | | 9788853621054
+
+@ 9-ano | 9º ano | 11/Lista-de-Material-Ensino-Fundamental-9o-Ano-2027-2.pdf
+Português | Conexões e Vivências - Língua Portuguesa - 9º ano | Lucia Teixeira; Silvia Maia de Sousa; Karla Faria; Nadja Pattresi | Editora do Brasil | 1ª edição, 2024 | 978-8510100588
+Dicionário | Mini Houaiss - Dicionário da Língua Portuguesa Integralmente Adaptado à Reforma Ortográfica | | Moderna | | 978-8516101473
+Gramática | Nova Gramática para o Ensino Médio | Cilene da Cunha Pereira; Edila Vianna da Silva; Maria Aparecida Lino Pauliukonis; Regina Célia Cabral Angelim | Lexikon | | 978-8583000334
+Projeto literário | A revolução dos bichos | George Orwell; tradução de Heitor Aquino Ferreira | Companhia das Letras | | 9788535909555
+Projeto literário | Capitães da areia | Jorge Amado | Companhia das Letras | | 978-85-3591-169-5
+Projeto literário | A lua no cinema e outros poemas | Eucanaã Ferraz (org.) | Companhia das Letras | | 978-85-359-1932-5
+Projeto literário | A tragédia de Hamlet, príncipe da Dinamarca | William Shakespeare | Ubu | | 978-8571262553
+Projeto literário | Cartas para minha avó | Djamila Ribeiro | Companhia das Letras | | 978-6559210916
+Matemática | Teláris Matemática - 9º ano | Luiz Roberto Dante; Fernando Viana | Ática/Plural | 3ª edição, 2019 | 978-85-08-19344-8
+Geografia | Teláris - Geografia - 9º ano | J. W. Vesentini; Vânia Vlach | Ática/Plural | 3ª edição | 978-85-08-19312-7
+Ciências químicas e biológicas | Teláris - Ciências - 9º ano | Fernando Gewandsznajder; Helena Pacca | Ática/Plural | 3ª edição, 2019 | 978-85-08-19348-6
+Ciências físicas | Conecte Live - Tópicos de Física - Volume 1 | Ricardo Helou Doca; Ronaldo Fogo; Newton Villas Boas | Saraiva | 3ª edição | 978-85-472-3372-3
+História | História, Sociedade & Cidadania - 9º ano | Alfredo Boulos Júnior | FTD | 5ª edição, 2022 | 978859603723-5
+Inglês | Wider World 2nd Edition (BE) 4 Student Book + Online + Benchmark YLE | | Pearson | Edição Britannica | 9788543029535
+Inglês | Wider World 2nd Edition (BE) Level 4 Workbook | | Pearson | | 9781292422800
+Inglês | Macbeth - with E-Book and Resources | William Shakespeare; retold by Margaret Tarner | Macmillan Readers | | 9781035160976
+Inglês | Essential Grammar in Use - with key | Raymond Murphy | Cambridge | 4th edition | 9781107480537
+Inglês, dicionário | Dicionário Oxford Escolar (para estudantes brasileiros de inglês) Português-Inglês / Inglês-Português | | Oxford | Nova edição, 2ª edição de 2007, com CD-ROM | | A lista desta série não informa o ISBN.
+Espanhol | Nuevo Reporteros Brasil 4 | | Macmillan Education | | 9788411572897
+Espanhol | Gramática básica del estudiante de español - Nueva edición revisada | | Difusión | | 9788418032110 | Usada até a 2ª série do Ensino Médio.
+Espanhol | Don Juan Tenorio (Colección Clásicos a Medida) | José Zorrilla | Anaya | | 978-84-667-9497-8
+
+@ 1-serie | 1ª série | 12/Lista-de-Material-Ensino-Medio-1a-Serie-2027-3.pdf
+Arte | 360º Arte por toda parte | Solange Utuari; Daniela Libâneo; Fábio Sardo; Pascoal Ferrari | FTD | 1ª edição, 2015 | 978-85-20-00309-1 | Código de barras 7898592130914. A lista avisa que o ISBN não é visível no ato da compra.
+Gramática | Ser Protagonista Box: Gramática - Volume único | Ana Elisa de Arruda Penteado; Lília Santos Abreu-Tardelli; Manuela Prado; Marianka Gonçalves-Santa Bárbara; Mirella L. Cleto | SM | 1ª edição, 2015 | 9788541809931
+Português | Literatura Brasileira: em diálogo com outras literaturas e outras linguagens | William Roberto Cereja; Carolina Dias Vianna | Atual | 6ª edição reformulada, 2013 | 9786559450268
+Português | Texto e interação: uma proposta de produção textual a partir de gêneros e projetos - Volume único | William Roberto Cereja; Carolina Dias Vianna | Atual | 5ª ed., 2021 | 978-65-5945-030-5
+Dicionário | Mini Houaiss - Dicionário da Língua Portuguesa Integralmente Adaptado à Reforma Ortográfica | | Moderna | | 978-8516101473
+Gramática | Nova Gramática para o Ensino Médio | Cilene da Cunha Pereira; Edila Vianna da Silva; Maria Aparecida Lino Pauliukonis; Regina Célia Cabral Angelim | Lexikon | | 978-8583000334
+Projeto literário | Auto da Compadecida | Ariano Suassuna | Agir | 35ª edição, 2005 | 85-220-0658-X
+Projeto literário | O crime do cais do Valongo | Eliana Alves Cruz | Record | 2026 | 8592736277
+Projeto literário | Poemas da recordação e outros movimentos | Conceição Evaristo | Malê | | 9788592736118
+Projeto literário | Contos africanos dos países de língua portuguesa (Série Para Gostar de Ler) | Rita Chaves (org.) | Ática | 1ª edição | 978-8508120536
+Inglês | Expand 2nd Edition Level 2 - Student's Book and Workbook with Digital Resources on Pearson English Portal | | Pearson | 2nd Edition | 9788543035819
+Inglês | British and American Short Stories | D. H. Lawrence | Pearson English Readers | | 9781408276273
+Espanhol | Aula Internacional Plus - Libro del alumno 4 - B2.1 | | Difusión | | 9788419236098
+Espanhol | Gramática básica del estudiante de español - Nueva edición revisada | | Difusión | | 9788418032110 | Usada até a 2ª série do Ensino Médio.
+Espanhol | Lazarillo de Tormes (Colección Clásicos a Medida) | Anónimo; adaptación de Juan Manuel Infante Moraño | Anaya | | 9788466751711
+História | Teias da história geral e do Brasil | José Alves de Freitas Neto; Marcus Vinícius de Moraes | Harbra | 4ª edição | 978 852 940 566 7
+História | História: caderno de revisão - Volume único | Marieta de Moraes Ferreira; Mariana Guglielmo; Renato Franco | Editora do Brasil | | 9788510064378
+Geografia | Projeto Múltiplo | João Carlos Moreira; Eustáquio de Sene | Scipione Didáticos | | 9788526293960
+Filosofia | Conecte Live Filosofia - Volume único | Sílvio Gallo | Saraiva Didáticos | 1ª edição, 2019 | 9788547233853
+Sociologia | Sociologia hoje | Henrique Amorim; Igor Renó; Celso Rocha | Ática | 3ª edição, 2022 | 978-8508197804
+PSHE e Sociologia | Constituição da República Federativa do Brasil | | Saraiva | 61ª Edição | 978-6551771156
+Matemática | Matemática: ciência e aplicações 1 - Conecte Live | Gelson Iezzi; Osvaldo Dolce; David Degenszajn | Saraiva | | 978-85-472-3393-8
+Química | Conecte Live - Química - Volume único | João Usberco | Saraiva | | 9788547237202
+Física | Conecte Live - Tópicos de Física - Volume 2 | Ricardo Helou Doca; Ronaldo Fogo; Newton Villas Boas | Saraiva | 3ª edição | 9788547234713
+Física | Conecte Live - Tópicos de Física - Volume 3 | Ricardo Helou Doca; Ronaldo Fogo; Newton Villas Boas | Saraiva | 3ª edição | 9788547234737
+Biologia | Biologia - Volume único | Sérgio Linhares; Fernando Gewandsznajder; Helena Pacca | Ática | 3ª edição | 978-85-08-18999-1
+Biologia | Antes e depois de Charles Darwin: como a ciência explica a origem das espécies (Col. Tópicos de Biologia) | Nelson Henrique Carvalho de Castro | Harbra | | 9788529403717
+
+@ 2-serie | 2ª série | 12/Lista-de-Material-Ensino-Medio-2a-Serie-2027-1.pdf | Alunos novos
+Gramática | Ser Protagonista Box: Gramática - Volume único | Ana Elisa de Arruda Penteado; Lília Santos Abreu-Tardelli; Manuela Prado; Marianka Gonçalves-Santa Bárbara; Mirella L. Cleto | SM | 1ª edição, 2015 | 9788541809931
+Português | Literatura Brasileira: em diálogo com outras literaturas e outras linguagens | William Roberto Cereja; Carolina Dias Vianna | Atual | 6ª edição reformulada, 2013 | 9786559450268
+Português | Texto e interação: uma proposta de produção textual a partir de gêneros e projetos - Volume único | William Roberto Cereja; Carolina Dias Vianna | Atual | 5ª ed., 2021 | 978-65-5945-030-5
+Dicionário | Mini Houaiss - Dicionário da Língua Portuguesa Integralmente Adaptado à Reforma Ortográfica | | Moderna | | 978-8516101473
+Gramática | Nova Gramática para o Ensino Médio | Cilene da Cunha Pereira; Edila Vianna da Silva; Maria Aparecida Lino Pauliukonis; Regina Célia Cabral Angelim | Lexikon | | 978-8583000334
+Projeto literário | Lucíola (Série Bom Livro) | José de Alencar | Ática | | 9788508145959
+Projeto literário | Dom Casmurro (Série Bom Livro) | Machado de Assis | Ática | | 9788508145607
+Projeto literário | O cortiço (Série Bom Livro) | Aluísio Azevedo | Ática | | 9788508145621
+Projeto literário | Poemas da recordação e outros movimentos | Conceição Evaristo | Malê | | 9788592736118
+Inglês | Expand 2nd Edition Level 3 - Student's Book and Workbook with Digital Resources on Pearson English Portal | | Pearson | 2nd Edition | 9788543035826
+Inglês | British and American Short Stories | D. H. Lawrence | Pearson English Readers | | 9781408276273
+Espanhol | Aula Internacional Plus - Libro del alumno 5 - B2.2 | | Difusión | | 9788419236104
+Espanhol | Gramática básica del estudiante de español - Nueva edición revisada | | Difusión | | 9788418032110 | Usada até a 2ª série do Ensino Médio.
+Espanhol | Don Quijote de la Mancha (Colección Clásicos a Medida) | Miguel de Cervantes; adaptación de Paula López Hortas | Anaya | | 9788466755047
+História | História em curso - Volume único | Marieta de Moraes Ferreira; Mariana Guglielmo; Renato Franco | Editora do Brasil | | 9788510064552
+História | História: caderno de revisão - Volume único | Marieta de Moraes Ferreira; Mariana Guglielmo; Renato Franco | Editora do Brasil | | 9788510064378
+Geografia | Projeto Múltiplo | João Carlos Moreira; Eustáquio de Sene | Scipione Didáticos | | 9788526293960
+Filosofia | Conecte Live Filosofia - Volume único | Sílvio Gallo | Saraiva Didáticos | 1ª edição, 2019 | 9788547233853
+Sociologia | Sociologia hoje | Henrique Amorim; Igor Renó; Celso Rocha | Ática |  | 978-8508197804
+PSHE e Sociologia | Constituição da República Federativa do Brasil | | Saraiva | 61ª Edição | 978-6551771156
+Matemática | Matemática: ciência e aplicações 1 - Conecte Live | Gelson Iezzi; Osvaldo Dolce; David Degenszajn | Saraiva | | 978-85-472-3393-8
+Matemática | Matemática: ciência e aplicações 2 - Conecte Live | Gelson Iezzi; Osvaldo Dolce; David Degenszajn | Saraiva | | 978-85-472-3395-2
+Matemática | Matemática: ciência e aplicações 3 - Conecte Live | Gelson Iezzi; Osvaldo Dolce; David Degenszajn | Saraiva | | 978-85-472-3397-6
+Química | Conecte Live - Química - Volume único | João Usberco | Saraiva | | 9788547237202
+Física | Conecte Live - Tópicos de Física - Volume 1 | Ricardo Helou Doca; Ronaldo Fogo; Newton Villas Boas | Saraiva | 3ª edição | 978-85-472-3372-3
+Biologia | Biologia - Volume único | Sérgio Linhares; Fernando Gewandsznajder; Helena Pacca | Ática | 3ª edição | 978-85-08-18999-1
+Biologia | Meio ambiente. E eu com isso? | Nurit Bensusan | Peirópolis | | 978-85-7596-641-9 | A lista grafa a editora como "Petrópolis".
+
+@ 2-serie | 2ª série | 12/Lista-de-Material-Ensino-Medio-2a-Serie-Renovacao-2027-3.pdf | Renovação
++ Lista só para quem já estudava na escola.
+Projeto literário | Lucíola (Série Bom Livro) | José de Alencar | Ática | | 9788508145959
+Projeto literário | Dom Casmurro (Série Bom Livro) | Machado de Assis | Ática | | 9788508145607
+Projeto literário | O cortiço (Série Bom Livro) | Aluísio Azevedo | Ática | | 9788508145621
+Projeto literário | Poemas da recordação e outros movimentos | Conceição Evaristo | Malê | | 9788592736118
+Inglês | Expand 2nd Edition Level 3 - Student's Book and Workbook with Digital Resources on Pearson English Portal | | Pearson | 2nd Edition | 9788543035826
+Espanhol | Aula Internacional Plus - Libro del alumno 5 - B2.2 | | Difusión | | 9788419236104
+Espanhol | Don Quijote de la Mancha (Colección Clásicos a Medida) | Miguel de Cervantes; adaptación de Paula López Hortas | Anaya | | 9788466755047
+Matemática | Matemática: ciência e aplicações 2 - Conecte Live | Gelson Iezzi; Osvaldo Dolce; David Degenszajn | Saraiva | | 978-85-472-3395-2
+Matemática | Matemática: ciência e aplicações 3 - Conecte Live | Gelson Iezzi; Osvaldo Dolce; David Degenszajn | Saraiva | | 978-85-472-3397-6
+Biologia | Meio ambiente. E eu com isso? | Nurit Bensusan | Peirópolis | | 978-85-7596-641-9 | A lista grafa a editora como "Petrópolis".
+
+@ 3-serie | 3ª série | 11/Lista-de-Material-Ensino-Medio-3a-Serie-2027-1.pdf | Alunos novos
++ A escola informa que o material de Inglês ou Espanhol é entregue em sala de aula.
+Arte | 360º Arte por toda parte | Solange Utuari; Daniela Libâneo; Fábio Sardo; Pascoal Ferrari | FTD | 1ª edição, 2015 | 978-85-20-00309-1 | Código de barras 7898592130914. A lista avisa que o ISBN não é visível no ato da compra.
+Português | Literatura Brasileira: em diálogo com outras literaturas e outras linguagens | William Roberto Cereja; Thereza Cochar Magalhães | Atual | 5ª edição reformulada, 2013 | 978-85-357-1865-2
+Gramática | Nova Gramática para o Ensino Médio | Cilene da Cunha Pereira; Edila Vianna da Silva; Maria Aparecida Lino Pauliukonis; Regina Célia Cabral Angelim | Lexikon | | 978-8583000334
+Dicionário | Mini Houaiss - Dicionário da Língua Portuguesa Integralmente Adaptado à Reforma Ortográfica | | Moderna | | 978-8516101473
+Projeto literário | Vidas secas | Graciliano Ramos | Record | 2003 | 978 850 106 734 0
+Projeto literário | A hora da estrela | Clarice Lispector | Rocco | 1988 | 978 853 250 812 6
+Projeto literário | Torto arado | Itamar Vieira Junior | Todavia | | 978-65-80309-31-3
+Espanhol | Gramática básica del estudiante de español - Nueva edición revisada | | Difusión | | 9788418032110
+História | História Conecte Live - Volume 1 | Ronaldo Vainfas; Sheila de Castro Faria; Jorge Luiz Ferreira; Georgina Silva dos Santos | Saraiva | | 978-854723387-7
+História | História Conecte Live - Volume 2 | Ronaldo Vainfas; Sheila de Castro Faria; Jorge Luiz Ferreira; Georgina Silva dos Santos | Saraiva | | 978-854723389-1
+História | História Conecte Live - Volume 3 | Ronaldo Vainfas; Sheila de Castro Faria; Jorge Luiz Ferreira; Georgina Silva dos Santos | Saraiva | | 978-854723382-1
+Geografia | Projeto Múltiplo | João Carlos Moreira; Eustáquio de Sene | Scipione Didáticos | | 9788526293960
+Filosofia | Conecte Live Filosofia - Volume único | Sílvio Gallo | Saraiva Didáticos | 1ª edição, 2019 | 9788547233853
+Sociologia | Sociologia hoje | Henrique Amorim; Igor Renó; Celso Rocha | Ática |  | 978-8508197804
+PSHE e Sociologia | Constituição da República Federativa do Brasil | | Saraiva | 61ª Edição | 978-6551771156
+Matemática | Matemática em suas mãos | Ricardo Viz | | | | A lista não informa editora nem ISBN.
+Química | Química 1 - Conecte Live | João Usberco; Edgard Salvador; Philippe Spitaleri | Saraiva | 3ª edição, 2018 | 978-85-472-3405-8
+Química | Química 2 - Conecte Live | João Usberco; Edgard Salvador; Philippe Spitaleri | Saraiva | 3ª edição, 2018 | 978-85-472-3407-2
+Química | Química 3 - Conecte Live | João Usberco; Edgard Salvador; Philippe Spitaleri | Saraiva | 3ª edição, 2018 | 978-85-472-3409-6
+Biologia | Biologia - Volume único | Sérgio Linhares; Fernando Gewandsznajder; Helena Pacca | Ática | 3ª edição | 978-85-08-18999-1
+Física | Conecte Live - Tópicos de Física - Volume 1 | Ricardo Helou Doca; Ronaldo Fogo; Newton Villas Boas | Saraiva | 3ª edição | 978-85-472-3372-3
+Física | Conecte Live - Tópicos de Física - Volume 2 | Ricardo Helou Doca; Ronaldo Fogo; Newton Villas Boas | Saraiva | 3ª edição | 9788547234713
+Física | Conecte Live - Tópicos de Física - Volume 3 | Ricardo Helou Doca; Ronaldo Fogo; Newton Villas Boas | Saraiva | 3ª edição | 9788547234737
+
+@ 3-serie | 3ª série | 12/Lista-de-Material-Ensino-Medio-3a-Serie-Renovacao-2027-1.pdf | Renovação
++ Lista só para quem já estudava na escola.
+Projeto literário | Vidas secas | Graciliano Ramos | Record | 2003 | 978 850 106 734 0
+Projeto literário | A hora da estrela | Clarice Lispector | Rocco | 1988 | 978 853 250 812 6
+Projeto literário | Torto arado | Itamar Vieira Junior | Todavia | | 978-65-80309-31-3
+Matemática | Matemática em suas mãos | Ricardo Viz | | | | A lista não informa editora nem ISBN.

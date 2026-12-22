@@ -1,0 +1,32 @@
+# Usado pelo Supabase CLI: "supabase start" (ambiente local) e "supabase db push" (banco em produção).
+# As configurações de Auth em produção são feitas no painel. Veja docs/PUBLICACAO.md.
+project_id = "relivro"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed/*.sql"]
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**"]
+minimum_password_length = 8
+
+[auth.email]
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "Confirme seu e-mail no ReLivro"
+content_path = "./supabase/templates/confirmacao.html"
+
+[auth.email.template.recovery]
+subject = "Crie uma nova senha no ReLivro"
+content_path = "./supabase/templates/recuperacao.html"
+
+[auth.email.template.email_change]
+subject = "Confirme seu novo e-mail no ReLivro"
+content_path = "./supabase/templates/troca-email.html"
+
+[auth.external.google]
+enabled = false
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"

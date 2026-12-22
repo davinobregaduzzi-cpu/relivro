@@ -1,0 +1,39 @@
+# escola: anchieta
+# conferido: 2026-12-22
+# base: https://www.colegioanchietaniteroi.com.br/_files/ugd/
+# nota: O documento oficial traz também papelaria e materiais de arte, que não transcrevemos.
+
+@ 1-ano | 1º ano | f091fa_b806a3bf974142a2af76e3943af49377.pdf
+Didático | Conjunto Saber Mais - Soluções Educacional - 1º ano | | FTD
+Educação tecnológica | Material didático de Educação Tecnológica | | | | | A lista não informa título nem editora.
+
+@ 2-ano | 2º ano | f091fa_2e0666edd3424bae82f91b2e973d9486.pdf
+Didático | Conjunto Saber Mais - Soluções Educacional - 2º ano | | FTD
+Educação tecnológica | Material didático de Educação Tecnológica | | | | | A lista não informa título nem editora.
+
+@ 3-ano | 3º ano | f091fa_125f0202477140ed901ae63b61de816e.pdf
+Didático | Conjunto Saber Mais - Soluções Educacional - 3º ano | | FTD
+Educação tecnológica | Material didático de Educação Tecnológica | | | | | A lista não informa título nem editora.
+
+@ 4-ano | 4º ano | f091fa_5beca168141f4addb9f339dee4f6def1.pdf
+Didático | Conjunto Saber Mais - Soluções Educacional - 4º ano | | FTD
+Educação tecnológica | Material didático de Educação Tecnológica | | | | | A lista não informa título nem editora.
+
+@ 5-ano | 5º ano | f091fa_acbd653cdb17415fb1f4e417a6742cd4.pdf
+Didático | Conjunto Saber Mais - Soluções Educacional - 5º ano | | FTD
+Educação tecnológica | Material didático de Educação Tecnológica | | | | | A lista não informa título nem editora.
+
+@ infantil-2 | Maternal | f091fa_28c92b91cac84bc1a65fb40bb320cdcd.pdf | | link
++ O documento desta etapa pede só materiais. Não lista livros.
+
+@ infantil-3 | Jardim 1 | f091fa_aeabaeb0073d4d97b774ac5b3d8079b3.pdf
+Didático | Kit Quero Saber Mais - Solução Educacional - Educação Infantil - 3 anos | | FTD
+Educação tecnológica | Material didático de Educação Tecnológica | | | | | A lista não informa título nem editora.
+
+@ infantil-4 | Jardim 2 | f091fa_a02457106b414566ada30b8cfb7954f3.pdf
+Didático | Kit Quero Saber Mais - Solução Educacional - Educação Infantil - 4 anos | | FTD
+Educação tecnológica | Material didático de Educação Tecnológica | | | | | A lista não informa título nem editora.
+
+@ infantil-5 | Jardim 3 | f091fa_c8ced57c71824eb88bd72f5b7004831f.pdf
+Didático | Kit Quero Saber Mais - Solução Educacional - Educação Infantil - 5 anos | | FTD
+Educação tecnológica | Material didático de Educação Tecnológica | | | | | A lista não informa título nem editora.

@@ -1,0 +1,248 @@
+import { expect, test, type Page } from '@playwright/test';
+import sharp from 'sharp';
+import { newAdmin, newListing, newUser, service, type User } from '../db/helpers';
+
+// Mailpit recebe os e-mails do Supabase local (8025 aqui, 54324 no `supabase start`).
+const MAIL = process.env.MAILPIT_URL ?? 'http://127.0.0.1:54324';
+const photo = async (color: string) => ({ name: `${color}.png`, mimeType: 'image/png', buffer: await sharp({ create: { width: 1800, height: 2400, channels: 3, background: color } }).png().toBuffer() });
+const id = () => crypto.randomUUID().slice(0, 8);
+
+async function mailLink(to: string): Promise<string> {
+  for (let i = 0; i < 40; i++) {
+    const { messages } = await (await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`)).json();
+    if (messages?.length) { const m = await (await fetch(`${MAIL}/api/v1/message/${messages[0].ID}`)).json(); return m.HTML.match(/href="([^"]+verify[^"]+)"/)[1].replace(/&amp;/g, '&'); }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error('E-mail não chegou');
+}
+async function login(page: Page, u: User, to = '/') {
+  await page.goto(`/entrar?volta=${encodeURIComponent(to)}`);
+  await page.getByLabel('E-mail').fill(u.email);
+  await page.getByLabel('Senha').fill('senha-de-teste');
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${to.replace(/[/?]/g, '\\$&')}$`));
+}
+test.beforeEach(({ page }) => { page.on('pageerror', (e) => { throw e; }); });
+
+test('cadastro, confirmação por e-mail, saída e recuperação de senha', async ({ page }) => {
+  const email = `${id()}@teste.local`;
+  await page.goto('/entrar?modo=cadastrar&volta=/conta');
+  await page.getByLabel('Nome').fill('Família Teste');
+  await page.getByLabel('E-mail').fill(email);
+  await page.getByLabel('Senha').fill('primeira-senha');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Criar conta' }).click();
+  await expect(page.getByText('Enviamos um link de confirmação')).toBeVisible();
+  await page.goto(await mailLink(email));
+  await expect(page.getByRole('heading', { name: 'Minha conta' })).toBeVisible();
+  await expect(page.getByLabel('Nome')).toHaveValue('Família Teste');
+
+  await page.evaluate(() => localStorage.clear());
+  await fetch(`${MAIL}/api/v1/messages`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ IDs: (await (await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`)).json()).messages.map((m: { ID: string }) => m.ID) }) });
+  await page.goto('/entrar');
+  await page.getByRole('button', { name: 'Esqueci a senha' }).click();
+  await page.getByLabel('E-mail').fill(email);
+  await page.waitForTimeout(1100); // intervalo mínimo entre e-mails
+  await page.getByRole('button', { name: 'Enviar link' }).click();
+  await expect(page.getByText('link para criar uma nova senha')).toBeVisible();
+  await page.goto(await mailLink(email));
+  await page.getByLabel('Nova senha', { exact: true }).fill('segunda-senha');
+  await page.getByLabel('Repita a nova senha').fill('segunda-senha');
+  await page.getByRole('button', { name: 'Salvar senha' }).click();
+  await expect(page.getByText('Senha alterada.')).toBeVisible();
+
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('/entrar?volta=/conta');
+  await page.getByLabel('E-mail').fill(email);
+  await page.getByLabel('Senha').fill('primeira-senha');
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('E-mail ou senha incorretos.');
+  await page.getByLabel('Senha').fill('segunda-senha');
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Minha conta' })).toBeVisible();
+});
+
+test('botão do Google leva ao Google com o retorno do Supabase', async ({ page }) => {
+  let asked = '';
+  page.on('request', (r) => { if (!asked && r.url().startsWith('https://accounts.google.com/')) asked = decodeURIComponent(r.url()); });
+  await page.goto('/entrar?volta=/favoritos');
+  await page.getByRole('button', { name: 'Continuar com Google' }).click();
+  await expect.poll(() => asked).toContain('/auth/v1/callback');
+  expect(asked).toContain('client_id=');
+});
+
+test('publicar com fotos, editar, pausar, vender, reativar e excluir', async ({ page }) => {
+  const u = await newUser('Vendedora', ''), title = `Matemática Teste ${id()}`;
+  await login(page, u, '/anunciar');
+  await page.getByRole('button', { name: 'Publicar anúncio' }).click();
+  await expect(page.getByText('Inclua pelo menos uma foto')).toBeVisible();
+  await expect(page.getByText('Escolha o estado do livro.')).toBeVisible();
+  await page.locator('input[type=file]').setInputFiles([await photo('navy'), await photo('red')]);
+  await page.getByLabel('Título').fill(title);
+  await page.getByLabel('ISBN').fill('9780000000001');
+  await page.getByLabel('Série').selectOption('6-ano');
+  await page.getByRole('radio', { name: /Ótimo/ }).check();
+  await page.getByLabel('Preço').fill('45,90');
+  await page.getByLabel('Seu WhatsApp').fill('21 91234-5678');
+  await page.getByRole('button', { name: 'Publicar anúncio' }).click();
+  await expect(page.getByText('Este ISBN não é válido')).toBeVisible();
+  await page.getByLabel('ISBN').fill('0-306-40615-2');
+  await page.getByRole('button', { name: 'Publicar anúncio' }).click();
+  await expect(page).toHaveURL(/\/livro\/matematica-teste-/);
+  await expect(page.getByText('R$ 45,90')).toBeVisible();
+  await expect(page.getByText('9780306406157')).toBeVisible();
+  const main = page.getByRole('img', { name: `Foto 1 do livro ${title}` });
+  await expect.poll(() => main.evaluate((i: HTMLImageElement) => i.naturalHeight)).toBe(1400); // reduzida de 2400
+  await page.getByRole('button', { name: 'Ver foto 2' }).click();
+  await expect(page.getByRole('img', { name: 'Foto 2 do livro' })).toBeVisible();
+  const { data: files } = await service.storage.from('fotos').list(`${u.id}/${(await service.from('listings').select('id').eq('seller_id', u.id).single()).data!.id}`);
+  expect(files).toHaveLength(4); // duas fotos e duas miniaturas
+
+  await page.getByRole('link', { name: 'Editar anúncio' }).click();
+  await page.getByLabel('Preço').fill('40');
+  await page.getByRole('button', { name: 'Tirar foto 2' }).click();
+  await page.getByRole('button', { name: 'Salvar alterações' }).click();
+  await expect(page.getByText('R$ 40,00')).toBeVisible();
+
+  await page.goto('/meus-anuncios');
+  await page.getByRole('button', { name: 'Pausar' }).click();
+  await expect(page.getByText('Anúncio pausado.')).toBeVisible();
+  await page.getByRole('button', { name: 'Reativar' }).click();
+  await page.getByRole('button', { name: 'Marcar como vendido' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Marcar como vendido' }).click();
+  await expect(page.getByText('Livro marcado como vendido.')).toBeVisible();
+  await page.getByRole('button', { name: 'Excluir' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click();
+  await expect(page.getByRole('link', { name: title })).toBeVisible();
+  await page.getByRole('button', { name: 'Excluir' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Excluir anúncio' }).click();
+  await expect(page.getByText('Você ainda não anunciou')).toBeVisible();
+  const left = await service.storage.from('fotos').list(u.id);
+  expect(left.data?.filter((f) => f.id)).toEqual([]);
+});
+
+test('buscar, filtrar, ordenar, favoritar, chamar no WhatsApp, compartilhar e denunciar', async ({ page, context }) => {
+  const seller = await newUser('Carla Vende'), buyer = await newUser('Bruno Compra'), k = `k${id()}`;
+  await newListing(seller, { title: `Barato ${k}`, price_cents: 1000, grade: '6-ano', condition: 'usado' });
+  const caro = await newListing(seller, { title: `Caro ${k}`, price_cents: 9000, grade: '7-ano', condition: 'novo', author: 'Autora Única' });
+  await page.goto('/');
+  await page.getByRole('searchbox').fill(k);
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page.getByText(`2 livros para “${k}”`)).toBeVisible();
+  await page.getByLabel('Ordenar por').selectOption('maior-preco');
+  await expect(page.locator('.book h3').first()).toHaveText(`Caro ${k}`);
+  const filtros = page.getByRole('button', { name: /^Filtros/ });
+  if (await filtros.isVisible()) await filtros.click();
+  await page.getByRole('button', { name: '7º ano' }).click();
+  await expect(page.getByText(`1 livro para “${k}”`)).toBeVisible();
+  await page.getByRole('button', { name: 'Limpar filtros' }).click();
+  await page.getByLabel('Preço máximo').fill('20');
+  await page.getByRole('button', { name: 'Aplicar' }).click();
+  await expect(page.locator('.book h3')).toHaveText([`Barato ${k}`]);
+
+  await login(page, buyer, `/livro/${caro.slug}`);
+  await page.getByRole('button', { name: 'Favoritar' }).click();
+  await expect(page.getByRole('button', { name: 'Nos favoritos', exact: true })).toBeVisible();
+  let wa = '';
+  await context.route('https://wa.me/**', (r) => { wa = r.request().url(); return r.fulfill({ body: 'ok' }); });
+  await page.getByRole('button', { name: 'Chamar no WhatsApp' }).click();
+  await expect.poll(() => wa).toContain('https://wa.me/5521912345678?text=');
+  expect(decodeURIComponent(wa)).toContain(`Caro ${k}`);
+  await page.evaluate(() => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t: string) => { (window as never as { copied: string }).copied = t; return Promise.resolve(); } }, configurable: true }); });
+  await page.getByRole('button', { name: 'Compartilhar' }).click();
+  await expect(page.getByText('Link copiado.')).toBeVisible();
+  expect(await page.evaluate(() => (window as never as { copied: string }).copied)).toContain(`/livro/${caro.slug}`);
+  await page.getByRole('button', { name: 'Denunciar anúncio' }).click();
+  await page.getByLabel('Preço enganoso').check();
+  await page.getByRole('button', { name: 'Enviar denúncia' }).click();
+  await expect(page.getByText('Denúncia enviada.')).toBeVisible();
+  await page.goto('/favoritos');
+  await expect(page.locator('.book h3')).toHaveText([`Caro ${k}`]);
+});
+
+test('admin publica lista, visitante vê correspondência e status', async ({ page, browser }) => {
+  const admin = await newAdmin(), seller = await newUser('Dora Vende'), k = id();
+  const { data: s } = await service.from('schools').insert({ slug: `escola-teste-${k}`, name: `Escola Teste ${k}`, network: 'particular', grades: ['6-ano', '7-ano'] }).select('id').single().throwOnError();
+  try {
+    const exact = await newListing(seller, { title: `Livro Exato ${k}`, isbn: '9780306406157', price_cents: 2500 });
+    await newListing(seller, { title: `Livro Parecido ${k}`, price_cents: 1500 });
+    await login(page, admin, `/admin/escolas/${s!.id}`);
+    await page.getByLabel('Ano letivo').fill('2026');
+    await page.getByRole('combobox', { name: 'Série' }).selectOption('6-ano');
+    await page.getByRole('button', { name: 'Criar lista' }).click();
+    await page.getByText('Colar de uma planilha').click();
+    await page.getByLabel('Linhas da planilha').fill(`titulo;isbn;tipo\nLivro Exato ${k};9780306406157;livro\nLivro Parecido ${k};;livro\nLivro Ausente ${k};;livro\nCaderno;;material`);
+    await page.getByRole('button', { name: 'Conferir' }).click();
+    await page.getByRole('button', { name: 'Adicionar 4 itens' }).click();
+    await page.getByRole('button', { name: 'Salvar itens' }).click();
+    await expect(page.getByText('Itens salvos.')).toBeVisible();
+    await page.getByLabel('Publicada no site').check();
+    await page.getByRole('button', { name: 'Salvar lista' }).click();
+    await expect(page.getByText('Para publicar, informe o link oficial')).toBeVisible();
+    await page.getByLabel('Link do documento oficial').fill('https://escola.exemplo/lista.pdf');
+    await page.getByLabel('Conferida em').fill('2026-12-22');
+    await page.getByLabel('Publicada no site').check();
+    await page.getByRole('button', { name: 'Salvar lista' }).click();
+    await expect(page.getByText('Lista salva.')).toBeVisible();
+
+    const visitor = await browser.newPage();
+    await visitor.goto('/listas');
+    await visitor.getByLabel('Escola', { exact: true }).selectOption({ label: `Escola Teste ${k}` });
+    await visitor.getByLabel('Série').selectOption('6-ano');
+    await visitor.getByRole('button', { name: 'Ver lista' }).click();
+    await expect(visitor.getByText('Estas listas são de 2026, não de 2027.')).toBeVisible();
+    await expect(visitor.getByText('2 de 3 livros têm anúncio')).toBeVisible();
+    await expect(visitor.getByText('Encontrado: mesmo ISBN').first()).toBeVisible();
+    await expect(visitor.getByText('Confirme a edição')).toBeVisible();
+    await expect(visitor.getByText('Indisponível no momento')).toBeVisible();
+    await expect(visitor.getByText('R$ 25,00').first()).toBeVisible();
+    await visitor.getByRole('link', { name: new RegExp(`Livro Exato ${k}`) }).click();
+    await expect(visitor).toHaveURL(new RegExp(exact.slug));
+    await visitor.close();
+  } finally { await service.from('schools').delete().eq('id', s!.id); }
+});
+
+test('admin remove anúncio denunciado; usuário comum não entra no painel', async ({ page, browser }) => {
+  const admin = await newAdmin(), seller = await newUser('Eva Vende'), other = await newUser('Fábio'), k = id();
+  const l = await newListing(seller, { title: `Proibido ${k}` });
+  await other.db.from('reports').insert({ listing_id: l.id, reason: 'improprio' }).throwOnError();
+  await login(page, admin, '/admin/denuncias');
+  await page.getByRole('listitem').filter({ hasText: `Proibido ${k}` }).getByRole('button', { name: 'Remover anúncio' }).click();
+  await page.getByLabel('Motivo').fill('Fere os termos');
+  await page.getByRole('dialog').getByRole('button', { name: 'Remover anúncio' }).click();
+  await expect(page.getByText('Anúncio removido.')).toBeVisible();
+  for (const [path, title] of [['', 'Visão geral'], ['/anuncios', 'Anúncios'], ['/usuarios', 'Usuários'], ['/escolas', 'Escolas e listas'], ['/sugestoes', 'Sugestões de lista'], ['/mensagens', 'Mensagens'], ['/ajustes', 'Ajustes']]) {
+    await page.goto(`/admin${path}`);
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+  }
+  const p2 = await browser.newPage();
+  await login(p2, other, '/admin');
+  await expect(p2.getByText('Área restrita à administração')).toBeVisible();
+  await p2.close();
+});
+
+test('mensagem de contato chega ao banco', async ({ page }) => {
+  const subject = `Assunto ${id()}`;
+  await page.goto('/contato');
+  await page.getByLabel('Nome').fill('Gabi');
+  await page.getByLabel('E-mail').fill(`${id()}@teste.local`);
+  await page.getByLabel('Assunto').fill(subject);
+  await page.getByLabel('Mensagem').fill('Gostaria de tirar uma dúvida.');
+  await page.getByRole('button', { name: 'Enviar mensagem' }).click();
+  await expect(page.getByText('Mensagem enviada.')).toBeVisible();
+  expect((await service.from('contact_messages').select('id').eq('subject', subject)).data).toHaveLength(1);
+});
+
+test('páginas públicas não estouram a largura e rotas têm SEO', async ({ page, request }) => {
+  const u = await newUser('Helena'), l = await newListing(u, { title: `Aspas "<b>" ${id()}` });
+  for (const path of ['/', '/livros', '/listas', '/contato', '/termos', '/privacidade', '/entrar', `/livro/${l.slug}`, `/vendedor/${u.id}`, '/nao-existe']) {
+    await page.goto(path);
+    await expect(page.locator('h1, .empty h2').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
+  }
+  const html = await (await request.get(`/livro/${l.slug}`)).text();
+  expect(html).toContain('og:url');
+  expect(html).toMatch(/<title>Aspas "&lt;b&gt;"/);
+  expect((await request.get('/livro/nao-existe-123')).status()).toBe(404);
+  expect(await (await request.get('/sitemap.xml')).text()).toContain(l.slug);
+});

@@ -1,0 +1,135 @@
+# escola: colegio-niteroi
+# conferido: 2026-12-22
+# nota: O documento oficial traz também cadernos, papelaria e materiais de arte, que não transcrevemos.
+
+@ 1-ano | 1º ano | https://drive.google.com/file/d/1SE4127Hluxhzz42ZC6jpwTRn_GEyQbTx/view
+Didático | Anglo: 1° ano do Ensino Fundamental |  | SOMOS
+
+@ 2-ano | 2º ano | https://drive.google.com/file/d/1g3ZKp7ZOSdN1QtTK77u_xRH5m2K2acVF/view
+Didático | Anglo: 2° ano do Ensino Fundamental |  | SOMOS
+Inglês | Hello! Kids 2º ano | Rita de Brugin de Faria; Eliete Canesi Morino | Ática | 6º edição, 2023
+Filosofia | Cidadania Moral e Ética, 2º ano | Armando Moraes; Maria Doledade da Costa | Construir | 5ª edição, 2026 |  | Marcado como novo na lista.
+
+@ 3-ano | 3º ano | https://drive.google.com/file/d/1vDmhtftl06XbOp9SYLumOgF5IZfRdcYt/view
+Português | Português: linguagens, 3º ano | William Roberto Cereja; Carolina Dias Vianna; Paula Baracat de Grande | Atual | 8ª edição, 2021 | 978-85-5769-235-0
+Matemática | Matemática 3 | Ênio Silveira; Cláudio Marques | Moderna | 5. ed., 2019 | 978-85-16-11978-2
+Ciências | Buriti Plus Ciências 3 |  | Moderna | 1. ed., 2018 | 978-85-16-11289-9
+História | Aprender Juntos história, 3º ano | Mônica Lungov; Raquel dos Santos Funari | SM | 8ª edição, 2024 | 978-85-418-3429-2
+Geografia | Projeto Buriti Plus: Geografia 3 |  | Moderna | 1ª edição, 2018 | 978-85-16-11297-4
+Inglês | Hello! Kids 3º ano | Rita de Brugin de Faria; Eliete Canesi Morino | Ática | 6º edição, 2023
+Filosofia | Cidadania Moral e Ética, 3º ano | Armando Moraes; Maria Doledade da Costa | Construir | 5ª edição, 2026 |  | Marcado como novo na lista.
+Extraclasse, 1º bimestre | Somos iguais mesmo sendo diferentes! | Marcos Ribeiro | Moderna
+Extraclasse, 2º bimestre | O menino que quase morreu afogado no lixo | Ruth Rocha | Salamandra
+Extraclasse, 3º bimestre | Aventuras de uma gota d'água | Samuel Murgel Branco | Moderna
+Extraclasse, 4º bimestre | Uma aventura ao redor do Sol | Samuel Murgel Branco; Luiz Eduardo Ricon; Maya Reyes-Ricon | Moderna
+
+@ 4-ano | 4º ano | https://drive.google.com/file/d/1Nki1OqmefAeb_NqMLDNSlPE8U9svqYrC/view
+Português | Português: linguagens, 4º ano | William Roberto Cereja; Carolina Dias Vianna; Paula Baracat de Grande | Atual | 8ª edição, 2021 | 978-85-5769-236-7
+Matemática | Matemática 4 | Ênio Silveira; Cláudio Marques | Moderna | 5. ed., 2019 | 978-85-16-11981-2
+Ciências | Buriti Plus Ciências 4 |  | Moderna | 1. ed., 2018 | 978-85-16-11291-2
+História | Aprender Juntos história, 4º ano | Mônica Lungov; Raquel dos Santos Funari | SM | 8ª edição, 2024 | 978-85-418-3430-8
+Geografia | Buriti plus Geografia 4 |  | Moderna | 1ª edição, 2018 | 978-85-16-11299-8
+Inglês | Hello! Kids 4º ano | Rita de Brugin de Faria; Eliete Canesi Morino | Ática | 6º edição, 2023
+Filosofia | Cidadania Moral e Ética, 4º ano | Armando Moraes; Maria Doledade da Costa | Construir | 5ª edição, 2026 |  | Marcado como novo na lista.
+Extraclasse, 1º bimestre | O menino que furou o céu | João Anzanello Carrascoza | Scipione
+Extraclasse, 2º bimestre | Capulana: um pano estampado de histórias | Heloisa Pires; Mário Lemos; Vanina Starkoff | Scipione
+Extraclasse, 3º bimestre | História meio ao contrário | Ana Maria Machado | Ática
+Extraclasse, 4º bimestre | Amor inteiro para meio-irmão | Cristina Agostinho | Ática
+
+@ 5-ano | 5º ano | https://drive.google.com/file/d/1G42J0HLAWw8oPT_gfLqETPuczokBRVmJ/view
+Português | Português: linguagens, 5º ano | William Roberto Cereja; Carolina Dias Vianna; Paula Baracat de Grande | Atual | 8ª edição, 2021 | 978-85-5769-237-4
+Matemática | Matemática 5 | Ênio Silveira; Cláudio Marques | Moderna | 5. ed., 2019 | 978-85-16-11984-3
+Ciências | Buriti Plus Ciências 5 |  | Moderna | 1. ed., 2018 | 978-85-16-11293-6
+História | Aprender Juntos história, 5º ano | Mônica Lungov; Raquel dos Santos Funari | SM | 8ª edição, 2024 | 978-85-418-3426-1
+Geografia | Buriti plus Geografia 5 |  | Moderna | 1. ed. | 978-85-16-11301-8
+Inglês | Hello! Kids 5º ano | Rita de Brugin de Faria; Eliete Canesi Morino | Ática | 6º edição, 2023
+Filosofia | Cidadania Moral e Ética, 5º ano | Armando Moraes; Maria Doledade da Costa | Construir | 5ª edição, 2026 |  | Marcado como novo na lista.
+Extraclasse, 1º bimestre | A hora da decisão | Raul Drewnick | Ática
+Extraclasse, 2º bimestre | Caminho de Volta | Luís Fernando Pereira | Ática
+Extraclasse, 3º bimestre | O Livro dos sustos | Rosana Rios | Ática
+Extraclasse, 4º bimestre | Clarice Bean tem um problema | Lauren Child | Ática
+
+@ 6-ano | 6º ano | https://drive.google.com/file/d/1jopHANmpWY78lt1GHI5ngcM8go0XZb6n/view
+Português | Português Linguagens, 6º ano | William Cereja; Carolina Dias Vianna | Atual | 10ª edição, 2022
+Matemática | Teláris Essencial: Matemática 6º ano | Luiz Roberto Dante; Fernando Viana | Ática | 1. ed., 2022 | 978-65-5767-491-8
+Ciências | Teláris Essencial: Ciências: 6º ano | Fernando Gewandsznajder; Helena Pacca | Ática | 1ª Edição, 2022 | 978-65-5767-471-0
+Geografia | Teláris Essencial: Geografia: 6º ano | Anselmo Lázaro Branco; Bruno Silva Prado; Eduardo Campos | Ática | 1ª Edição, 2022 | 978-65-5767-499-4
+História | Amplitude História 6 | Arthur Caser; Cristiano Campos; Gabriel Onofre; Guido Fabiano; Julio Paixão Santos | Editora do Brasil | 1ª edição | 9788510090582
+Inglês | Our Way 1 | Eduardo Amos; Elisabeth Prescher; Ernesto Pasqualin |  | 9ª edição | 9788516123215
+Espanhol | Ventana al español: 1 | Roberta Amendola (editora responsável) | Moderna (Santillana) | 3. ed. | 9786557797792
+Filosofia | Encontro com a Filosofia 6 | Ricardo Melani | Moderna | 3ª ed., 2022
+Extraclasse, 1º bimestre | A voz do Silêncio |  | Scipione |  |  | Coleção Diálogo.
+Extraclasse, 2º bimestre | A Turma da Rua Quinze |  | Ática |  |  | Coleção Vaga-Lume.
+Extraclasse, 3º bimestre | O menino sem imaginação |  | Ática |  |  | Coleção Sinal Aberto.
+Extraclasse, 4º bimestre | E-Mãe: A Internet me aprontou uma |  | Scipione |  |  | Coleção Diálogo.
+
+@ 7-ano | 7º ano | https://drive.google.com/file/d/12w70x0SwXcALTdylfIKCkeNP1sqGy19i/view
+Português | Português Linguagens, 7º ano | William Cereja; Carolina Dias Vianna | Atual | 10ª edição, 2022
+Matemática | Teláris Essencial: Matemática 7º ano | Luiz Roberto Dante; Fernando Viana | Ática | 1. ed., 2022 | 978-65-5767-493-2
+Ciências | Teláris Essencial: Ciências: 7º ano | Fernando Gewandsznajder; Helena Pacca | Ática | 1ª Edição, 2022 | 978-65-5767-473-4
+Geografia | Teláris Essencial: Geografia: 7º ano | Anselmo Lázaro Branco; Bruno Silva Prado; Eduardo Campos | Ática | 1ª Edição, 2022 | 978-65-5767-501-4
+História | Amplitude História 7 | Arthur Caser; Cristiano Campos; Gabriel Onofre; Guido Fabiano; Julio Paixão Santos | Editora do Brasil | 1ª edição | 9788510090131
+Inglês | Our Way 2 | Eduardo Amos; Elisabeth Prescher; Ernesto Pasqualin | Richmond | 9ª edição | 9788516123239
+Espanhol | Ventana al español: 2 | Roberta Amendola (editora responsável) | Moderna (Santillana) | 3. ed. | 9786557797815
+Filosofia | Encontro com a Filosofia 7 | Ricardo Melani | Moderna | 3ª ed., 2022
+Extraclasse, 1º bimestre | Circo de palavras | Millôr Fernandes | Ática
+Extraclasse, 2º bimestre | Histórias divertidas | Stanislaw Ponte Preta; Lima Barreto | Ática
+Extraclasse, 3º bimestre | Um país chamado infância | Moacyr Scliar | Ática
+Extraclasse, 4º bimestre | Varal de Poesia |  | Ática |  |  | Coleção Quero Ler.
+
+@ 8-ano | 8º ano | https://drive.google.com/file/d/1M95n_DFzmvzpOJZlwle4vyRZo-d7rgdN/view
+Português | Português Linguagens, 8º ano | William Cereja; Carolina Dias Vianna | Atual | 10ª edição, 2022
+Matemática | Teláris Essencial: Matemática 8º ano | Luiz Roberto Dante; Fernando Viana | Ática | 1. ed., 2022 | 978-65-5767-495-6
+Ciências | Teláris Essencial: Ciências: 8º ano | Fernando Gewandsznajder; Helena Pacca | Ática | 1ª Edição, 2022 | 978-65-5767-475-8
+Geografia | Teláris Essencial: Geografia: 8º ano | Anselmo Lázaro Branco; Bruno Silva Prado; Eduardo Campos | Ática | 1ª Edição, 2022 | 978-65-5767-503-8
+História | Amplitude História 8 | Arthur Caser; Cristiano Campos; Gabriel Onofre; Guido Fabiano; Julio Paixão Santos | Editora do Brasil | 1ª edição | 9788510089432
+Inglês | Our Way 3 | Eduardo Amos; Elisabeth Prescher; Ernesto Pasqualin | Richmond | 9ª edição | 9788516123277
+Espanhol | Ventana al español: 3 | Roberta Amendola (editora responsável) | Moderna (Santillana) | 3. ed. | 9786557797839
+Filosofia | Encontro com a Filosofia 8 | Ricardo Melani | Moderna | 3ª ed., 2022
+Extraclasse, 1º bimestre | Revolução em mim | Marcia Kupstas | Ática
+Extraclasse, 2º bimestre | Diário do outro |  | Atual |  |  | Coleção Entre Linhas.
+Extraclasse, 3º bimestre | A face oculta: Uma história de bullying e cyberbullying | Maria Tereza Maldonado | Saraiva
+Extraclasse, 4º bimestre | Cenas de intolerância | Caio Fernando Abreu; Carlos Queiroz Telles; Dias Gomes; Gianfrancesco Guarnieri; Joracy Camargo; Plínio Marcos | Ática
+
+@ 9-ano | 9º ano | https://drive.google.com/file/d/1oStU_GVTdICrs-KxEh7qoZ-x2N1pHgps/view
+Português | Português Linguagens, 9º ano | William Cereja; Carolina Dias Vianna | Atual | 10ª edição, 2022
+Matemática | Teláris Essencial: Matemática 9º ano | Luiz Roberto Dante; Fernando Viana | Ática | 1. ed., 2022 | 978-65-5767-497-0
+Ciências | Teláris Essencial: Ciências: 9º ano | Fernando Gewandsznajder; Helena Pacca | Ática | 1ª Edição, 2022 | 978-65-5767-477-2
+Geografia | Teláris Essencial: Geografia: 9º ano | Anselmo Lázaro Branco; Bruno Silva Prado; Eduardo Campos | Ática | 1ª Edição, 2022 | 978-65-5767-505-2
+História | Amplitude História 9 | Arthur Caser; Cristiano Campos; Gabriel Onofre; Guido Fabiano; Julio Paixão Santos | Editora do Brasil | 1ª edição | 9788510089401
+Inglês | Our Way 4 | Eduardo Amos; Elisabeth Prescher; Ernesto Pasqualin | Richmond | 9ª edição | 9788516103477
+Espanhol | Ventana al español: 4 | Roberta Amendola (editora responsável) | Moderna (Santillana) | 3. ed. | 9786557797853
+Filosofia | Encontro com a Filosofia 9 | Ricardo Melani | Moderna | 3ª ed., 2022
+Extraclasse, 1º bimestre | Quarto de despejo: Teatro Baseado no Diário de Carolina |  | Ática |  |  | Coleção Avulso.
+Extraclasse, 2º bimestre | Contos Brasileiros 2 |  | Ática |  |  | Coleção Para Gostar de Ler.
+Extraclasse, 3º bimestre | Uma Garota Bonita |  | Ática |  |  | Coleção Descobrindo Os Clássicos.
+Extraclasse, 4º bimestre | Aluísio de Azevedo e O Cortiço |  |  |  |  | Coleção Obra prima.
+
+@ 1-serie | 1ª série | https://drive.google.com/file/d/1t9TcSiUBe90n66IfTLUNA8qMX9KX8sDA/view | | completa
+Didático | Anglo: 1° ano do Ensino Médio |  | SOMOS
+Extraclasse, 1º bimestre | Trago na boca a memória do meu fim | Marcia Kupstas | Ática
+Extraclasse, 2º bimestre | Além do ponto e outros contos | Caio Fernando Abreu | Ática
+Extraclasse, 3º bimestre | Irmãos de Guerra | Daniel Lafrance; Sharon E. McKay | Ática
+Extraclasse, 4º bimestre | Iracema | José de Alencar | Ática
+
+@ 2-serie | 2ª série | https://drive.google.com/file/d/11T-CNT7qy4BgGzW4DLSigCg07PggZgaG/view | | completa
+Didático | Anglo: 2° ano do Ensino Médio |  | SOMOS
+Extraclasse, 1º bimestre | Assassinato da rua Morgue e outras histórias | Edgar Allan Poe | Saraiva
+Extraclasse, 2º bimestre | Alienista | Luiz Antonio Aguiar; Machado de Assis; Cesar Lobo | Ática
+Extraclasse, 3º bimestre | Vozes do retrato | Dalton Trevisan | Ática
+Extraclasse, 4º bimestre | Penélope manda lembranças | Marina Colasanti | Ática
+
+@ 3-serie | 3ª série | https://drive.google.com/file/d/1ABlfXYW8v1vhCP6JiR2GNxpN-z8eIlQi/view | | completa
+Didático | Anglo: 3° ano do Ensino Médio |  | SOMOS
+
+@ infantil-2 | Grupo 1 (G1) | https://drive.google.com/file/d/1dWFpytxQsmnFIi4MHnbwWh6HlWFreLjR/view
+Didático | Anglo: Educação Infantil - Infantil 1 | | Somos
+
+@ infantil-3 | Grupo 2 (G2) | https://drive.google.com/file/d/10tqb8dyzhHVmchCHa3DO2sOJMSgKY46n/view
+Didático | Anglo: Educação Infantil - Infantil 2 | | Somos
+
+@ infantil-4 | Grupo 3 (G3) | https://drive.google.com/file/d/1FJO7AMPNigjahIi11f5R-Cj4W1tm_DCp/view
+Didático | Anglo: Educação Infantil - Infantil 3 | | Somos
+
+@ infantil-5 | Grupo 4 (G4) | https://drive.google.com/file/d/13xasYhgiHA894j7bEvYxeOMerzs-qtyf/view
+Didático | Anglo: Educação Infantil - Infantil 4 | | Somos
