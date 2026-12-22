@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { BookEntry, FavoriteButton } from '../components/Books';
+import { BookEntry, FavoriteButton, Initial } from '../components/Books';
 import { Dialog, Empty, Failure, Field, Loading, useFeedback, useMeta } from '../components/ui';
 import { track, useListing, useSearch } from '../lib/api';
 import { loginPath, useAuth } from '../lib/auth';
@@ -40,12 +40,12 @@ function BookView({ b }: { b: Listing }) {
     setBusy(true);
     try {
       const phone = await run<string>(db.rpc('get_listing_contact', { p_listing: b.id }));
-      const wa = `https://wa.me/${phone}?text=${encodeURIComponent(`Olá! Vi no ReLivro o anúncio de “${b.title}” por ${money(b.price_cents)}. Ainda está disponível?\n${url}`)}`;
+      const wa = `https://wa.me/${phone}?text=${encodeURIComponent(`Olá! Vi no ReLê o anúncio de “${b.title}” por ${money(b.price_cents)}. Ainda está disponível?\n${url}`)}`;
       if (tab) { tab.opener = null; tab.location.replace(wa); } else location.href = wa;
     } catch (e) { tab?.close(); toast(errorText(e), true); } finally { setBusy(false); }
   };
   const share = async () => {
-    const data = { title: b.title, text: `${b.title}, ${money(b.price_cents)} no ReLivro`, url };
+    const data = { title: b.title, text: `${b.title}, ${money(b.price_cents)} no ReLê`, url };
     try {
       if (navigator.share) await navigator.share(data);
       else { await navigator.clipboard.writeText(url); toast('Link copiado.'); }
@@ -64,6 +64,7 @@ function BookView({ b }: { b: Listing }) {
   };
   return (
     <div className="wrap page">
+      <p className="crumb"><Link to="/livros">Livros</Link>{b.grade && <> <span aria-hidden="true">/</span> <Link to={`/livros?serie=${b.grade}`}>{gradeLabel(b.grade)}</Link></>}</p>
       {b.status !== 'ativo' && <p className="notice">{b.status === 'vendido' ? `Este livro foi vendido${b.sold_at ? ` em ${date(b.sold_at)}` : ''}.` : b.status === 'pausado' ? 'Este anúncio está pausado. Só você consegue vê-lo.' : `Este anúncio foi removido pela moderação. Motivo: ${b.removal_reason}`}</p>}
       <article className="detail">
         <div className="gallery" onTouchStart={(e) => { touch.current = e.touches.length === 1 ? e.touches[0].clientX : undefined; }} onTouchEnd={(e) => swipe(e.changedTouches[0].clientX)}>
@@ -79,15 +80,14 @@ function BookView({ b }: { b: Listing }) {
             {!own && <FavoriteButton id={b.id} title={b.title} wide />}
             <button className="btn btn-line" onClick={share}>Compartilhar</button>
           </div>
-          {b.description && <p className="detail-desc">{b.description}</p>}
+          <Link className="seller-line" to={`/vendedor/${b.seller_id}`}><Initial name={b.profiles?.name} /><span><strong>{b.profiles?.name}</strong>{b.neighborhood ? `Entrega em ${b.neighborhood}` : 'Local de entrega a combinar'}</span></Link>
+          {b.description && <><h2 className="h-small">Sobre este exemplar</h2><p className="detail-desc">{b.description}</p></>}
           <dl className="facts">
             {facts.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             {b.schools && <div><dt>Usado na escola</dt><dd><Link to={`/listas/${b.schools.slug}`}>{b.schools.name}</Link></dd></div>}
-            <div><dt>Vendedor</dt><dd><Link to={`/vendedor/${b.seller_id}`}>{b.profiles?.name}</Link></dd></div>
-            {b.neighborhood && <div><dt>Bairro</dt><dd>{b.neighborhood}</dd></div>}
             <div><dt>Anunciado</dt><dd>{ago(b.created_at)}</dd></div>
           </dl>
-          <p className="quiet">Confira o livro antes de pagar e combine a entrega em local movimentado.</p>
+          <p className="care">Confira o livro antes de pagar e combine a entrega em local movimentado.</p>
           {!own && <button className="linkish" onClick={() => (session ? setReporting(true) : nav(loginPath(loc.pathname)))}>Denunciar anúncio</button>}
         </div>
       </article>

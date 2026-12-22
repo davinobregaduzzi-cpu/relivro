@@ -31,5 +31,5 @@ function publicFiles(env: Record<string, string>) {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), publicFiles(loadEnv(mode, process.cwd(), 'VITE_'))],
-  build: { target: 'es2022' },
+  build: { target: 'es2022', assetsInlineLimit: 0 }, // a CSP não aceita fontes embutidas como data:,
 }));

@@ -9,7 +9,7 @@ export const onRequestGet: PagesFunction<Env, 'slug'> = async (ctx) => {
   const price = b.price_cents ? `R$ ${(b.price_cents / 100).toFixed(2).replace('.', ',')}` : 'Doação';
   const image = b.listing_photos[0] && `${ctx.env.VITE_SUPABASE_URL}/storage/v1/object/public/fotos/${b.listing_photos[0].path}`;
   return withMeta(ctx, {
-    title: `${b.title}, ${price} | ReLivro`,
+    title: `${b.title}, ${price} | ReLê`,
     description: `${b.status === 'vendido' ? 'Vendido. ' : ''}${b.title}${b.author ? `, de ${b.author}` : ''}. Livro usado em Niterói.`,
     image,
     jsonLd: { '@context': 'https://schema.org', '@type': 'Product', name: b.title, image, gtin13: b.isbn ?? undefined, category: 'Livro escolar usado',

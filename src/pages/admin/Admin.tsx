@@ -16,8 +16,8 @@ export default function Admin() {
   if (!isAdmin) return <div className="wrap page"><Empty title="Área restrita à administração" action={{ to: '/', label: 'Ir para o início' }} /></div>;
   return (
     <div className="wrap page admin">
-      <nav className="tabs" aria-label="Administração">{TABS.map(([to, label]) => <NavLink key={to} end={!to} to={`/admin${to && `/${to}`}`}>{label}</NavLink>)}</nav>
-      <Routes>
+      <nav className="admin-nav" aria-label="Administração">{TABS.map(([to, label]) => <NavLink key={to} end={!to} to={`/admin${to && `/${to}`}`}>{label}</NavLink>)}</nav>
+      <div className="admin-main"><Routes>
         <Route index element={<Overview />} />
         <Route path="denuncias" element={<Reports />} />
         <Route path="anuncios" element={<AdminListings />} />
@@ -29,7 +29,7 @@ export default function Admin() {
         <Route path="mensagens" element={<Messages />} />
         <Route path="ajustes" element={<Settings />} />
         <Route path="*" element={<Empty title="Seção não encontrada" action={{ to: '/admin', label: 'Visão geral' }} />} />
-      </Routes>
+      </Routes></div>
     </div>
   );
 }

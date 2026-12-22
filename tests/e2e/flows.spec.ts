@@ -298,3 +298,30 @@ test('no celular: barra de atalhos, filtros em tela cheia e WhatsApp sempre à v
   await expect(page.getByRole('button', { name: 'Chamar no WhatsApp' })).toBeInViewport({ ratio: 1 });
   await expect(bar).toBeHidden();
 });
+
+test('etapas, filtros ativos, busca pelo cabeçalho, "como funciona" e sair', async ({ page, isMobile }) => {
+  const u = await newUser('Nina Vende'), k = `e${id()}`;
+  await newListing(u, { title: `Sexto ${k}`, grade: '6-ano' });
+  await newListing(u, { title: `Primeiro ${k}`, grade: '1-ano' });
+  await page.goto('/contato');
+  await page.getByRole('link', { name: 'Ir para a busca de livros' }).click();
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  await page.getByRole('searchbox').fill(k);
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(`2 livros para “${k}”`)).toBeVisible();
+  await page.getByRole('button', { name: 'Fundamental II', exact: true }).click();
+  await expect(page.locator('.book h3')).toHaveText([`Sexto ${k}`]);
+  await page.goto(`/livros?q=${k}&serie=1-ano&min=10`);
+  await expect(page.locator('.book h3')).toHaveText([`Primeiro ${k}`]);
+  await page.getByRole('button', { name: 'Tirar filtro: 1º ano' }).click();
+  await expect(page.getByText(`2 livros para “${k}”`)).toBeVisible();
+  await page.getByRole('button', { name: /^Filtros/ }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Fechar' })).toBeHidden();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Como funciona' }).click();
+  await expect(page.getByText('Encontre ou anuncie')).toBeInViewport();
+  await login(page, u, '/conta');
+  if (isMobile) { await page.getByRole('button', { name: 'Menu' }).click(); await page.getByRole('navigation', { name: 'Mais opções' }).getByRole('button', { name: 'Sair' }).click(); }
+  else await page.getByRole('navigation', { name: 'Sua conta' }).getByRole('button', { name: 'Sair' }).click();
+  await expect(page.getByRole('link', { name: 'Entrar', exact: true }).first()).toBeVisible();
+});

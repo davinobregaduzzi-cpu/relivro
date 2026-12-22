@@ -5,7 +5,7 @@ import { useAuth } from '../lib/auth';
 import { db } from '../lib/supabase';
 
 export default function Contact() {
-  useMeta('Contato', 'Fale com a equipe do ReLivro.');
+  useMeta('Contato', 'Fale com a equipe do ReLê.');
   const { session } = useAuth();
   const mail = useSettings().data?.contact_email;
   const [state, setState] = useState<{ sent?: boolean; busy?: boolean; error?: unknown }>({});

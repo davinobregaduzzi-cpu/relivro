@@ -1,15 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { errorText } from '../lib/supabase';
+import { Tent } from './Brand';
 
 export const Loading = ({ label = 'Carregando' }: { label?: string }) => (
-  <div className="loading" role="status"><span className="loading-books" aria-hidden="true"><i /><i /><i /></span>{label}…</div>
+  <div className="loading" role="status"><Tent />{label}…</div>
 );
 export const Failure = ({ error, retry }: { error: unknown; retry?: () => void }) => (
   <div className="notice notice-error" role="alert"><p>{errorText(error)}</p>{retry && <button className="btn btn-line" onClick={retry}>Tentar de novo</button>}</div>
 );
 export const Empty = ({ title, children, action }: { title: string; children?: ReactNode; action?: { to: string; label: string } }) => (
-  <div className="empty"><h2>{title}</h2>{children && <p>{children}</p>}{action && <Link className="btn" to={action.to}>{action.label}</Link>}</div>
+  <div className="empty"><Tent /><h2>{title}</h2>{children && <p>{children}</p>}{action && <Link className="btn" to={action.to}>{action.label}</Link>}</div>
 );
 
 /** Rótulo, campo, dica e erro ligados entre si para leitores de tela. */
@@ -77,7 +78,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
 
 export function useMeta(title: string, description?: string) {
   useEffect(() => {
-    document.title = title === 'ReLivro' ? 'ReLivro: livros escolares usados em Niterói' : `${title} | ReLivro`;
+    document.title = title === 'ReLê' ? 'ReLê: livros escolares usados em Niterói' : `${title} | ReLê`;
     if (description) document.querySelector('meta[name=description]')?.setAttribute('content', description);
   }, [title, description]);
 }

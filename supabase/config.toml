@@ -15,19 +15,19 @@ minimum_password_length = 8
 enable_confirmations = true
 
 [auth.email.template.confirmation]
-subject = "Confirme seu e-mail no ReLivro"
+subject = "Confirme seu e-mail no ReLê"
 content_path = "./supabase/templates/confirmacao.html"
 
 [auth.email.template.recovery]
-subject = "Crie uma nova senha no ReLivro"
+subject = "Crie uma nova senha no ReLê"
 content_path = "./supabase/templates/recuperacao.html"
 
 [auth.email.template.magic_link]
-subject = "Seu link para entrar no ReLivro"
+subject = "Seu link para entrar no ReLê"
 content_path = "./supabase/templates/acesso.html"
 
 [auth.email.template.email_change]
-subject = "Confirme seu novo e-mail no ReLivro"
+subject = "Confirme seu novo e-mail no ReLê"
 content_path = "./supabase/templates/troca-email.html"
 
 [auth.external.google]

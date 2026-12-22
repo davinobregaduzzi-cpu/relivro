@@ -25,7 +25,7 @@ export default function NewPassword() {
     nav('/conta');
   };
   return (
-    <div className="wrap page auth"><h1>Nova senha</h1>
+    <div className="wrap page narrow auth-form"><h1>Nova senha</h1>
       <form onSubmit={submit}>
         <Field label="Nova senha" hint="Pelo menos 8 caracteres">{(p) => <input {...p} name="a" type="password" autoComplete="new-password" required minLength={8} />}</Field>
         <Field label="Repita a nova senha" error={error}>{(p) => <input {...p} name="b" type="password" autoComplete="new-password" required minLength={8} />}</Field>

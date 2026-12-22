@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AccountNav } from '../components/AccountNav';
 import { Failure, Field, Loading, useFeedback, useMeta } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { NEIGHBORHOODS } from '../lib/constants';
@@ -54,8 +55,8 @@ export default function Account() {
     } catch (err) { toast(errorText(err), true); }
   };
   return (
-    <div className="wrap page form-page">
-      <header><h1>Minha conta</h1><p>{session!.user.email}</p><p className="account-links"><Link to="/meus-anuncios">Meus anúncios</Link><Link to="/favoritos">Favoritos</Link></p><p><Link to={`/vendedor/${uid}`}>Ver meu perfil público</Link></p><p><Link to="/nova-senha">Trocar senha</Link></p></header>
+    <div className="wrap page"><AccountNav /><div className="form-page">
+      <header><h1>Minha conta</h1><p>{session!.user.email}</p><p><Link to={`/vendedor/${uid}`}>Ver meu perfil público</Link></p><p><Link to="/nova-senha">Trocar senha</Link></p></header>
       <div>
         <form onSubmit={save}>
           <Field label="Nome" hint="Aparece nos seus anúncios">{(p) => <input {...p} name="name" defaultValue={q.data.name} required minLength={2} maxLength={80} />}</Field>
@@ -64,8 +65,8 @@ export default function Account() {
           <Field label="Sobre você" optional>{(p) => <textarea {...p} name="bio" rows={4} maxLength={400} defaultValue={q.data.bio ?? ''} />}</Field>
           <button className="btn" disabled={busy}>Salvar perfil</button>
         </form>
-        <section className="danger-zone"><h2>Excluir conta</h2><p>Apaga seus dados e anúncios do ReLivro de forma definitiva.</p><button className="btn btn-danger" onClick={remove}>Excluir conta</button></section>
+        <section className="danger-zone"><h2>Excluir conta</h2><p>Apaga seus dados e anúncios do ReLê de forma definitiva.</p><button className="btn btn-danger" onClick={remove}>Excluir conta</button></section>
       </div>
-    </div>
+    </div></div>
   );
 }

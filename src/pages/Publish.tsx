@@ -5,7 +5,7 @@ import { Empty, Failure, Field, Loading, useFeedback, useMeta } from '../compone
 import { useListing, useSchools } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { CATEGORIES, CONDITIONS, NEIGHBORHOODS, STAGES, gradesOf, type Stage } from '../lib/constants';
-import { isbn13, parseMoney, parseWhatsapp, showWhatsapp } from '../lib/format';
+import { isbn13, money, parseMoney, parseWhatsapp, showWhatsapp } from '../lib/format';
 import { PhotoError, removePhotos, uploadPhoto } from '../lib/images';
 import { db, errorText, run, thumbUrl } from '../lib/supabase';
 import type { Listing } from '../lib/types';
@@ -101,8 +101,10 @@ function Editor({ listing }: { listing?: Listing }) {
 
   return (
     <div className="wrap page form-page">
-      <header><h1>{listing ? 'Editar anúncio' : 'Anunciar livro'}</h1><p>O ISBN fica na contracapa, perto do código de barras. Com ele, seu livro aparece automaticamente nas listas das escolas que o pedem.</p></header>
+      <header><h1>{listing ? 'Editar anúncio' : 'Anunciar livro'}</h1><p>O ISBN fica na contracapa, perto do código de barras. Com ele, seu livro aparece automaticamente nas listas das escolas que o pedem.</p>
+        <div className="preview" aria-hidden="true"><p>Como vai aparecer</p>{photos[0] ? <img className="cover" src={photos[0].url} alt="" /> : <span className="cover cover-none">Capa do livro</span>}<strong>{f.title || 'Título do livro'}</strong><span className="book-price">{parseMoney(f.price) === null ? 'R$' : money(parseMoney(f.price)!)}</span></div></header>
       <form ref={form} onSubmit={submit} noValidate>
+        <section className="part"><h2>O livro</h2>
         <div className={errors.photos ? 'field field-bad' : 'field'}>
           <span className="label" id="fotos-l">Fotos</span>
           <div className="photo-row">
@@ -123,6 +125,8 @@ function Editor({ listing }: { listing?: Listing }) {
           <Field label="Série" optional={f.category !== 'didatico'} error={errors.grade}>{(p) => <select {...p} {...bind('grade')}><option value="">Selecione</option>{(Object.keys(STAGES) as Stage[]).map((s) => <optgroup key={s} label={STAGES[s]}>{gradesOf(s).map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}</optgroup>)}</select>}</Field>
         </div>
         <Field label="Escola em que foi usado" optional>{(p) => <select {...p} {...bind('school_id')}><option value="">Não informar</option>{schools.data?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>}</Field>
+        </section>
+        <section className="part"><h2>Estado e preço</h2>
         <fieldset className={errors.condition ? 'field-bad' : ''}><legend>Estado de conservação</legend>
           <div className="conditions">{Object.entries(CONDITIONS).map(([k, c]) => <label key={k}><input type="radio" {...bind('condition')} value={k} checked={f.condition === k} /><span><strong>{c.label}</strong>{c.hint}</span></label>)}</div>
           {errors.condition && <p className="field-note">{errors.condition}</p>}
@@ -132,7 +136,10 @@ function Editor({ listing }: { listing?: Listing }) {
           <Field label="Bairro para entrega" optional>{(p) => <select {...p} {...bind('neighborhood')}><option value="">Combinar depois</option>{NEIGHBORHOODS.map((n) => <option key={n}>{n}</option>)}</select>}</Field>
         </div>
         <Field label="Descrição" optional hint="Conte sobre anotações, páginas soltas ou se acompanha caderno de atividades.">{(p) => <textarea {...p} {...bind('description')} rows={5} maxLength={1500} />}</Field>
-        <Field label="Seu WhatsApp" error={errors.whatsapp} hint="Só pessoas com conta no ReLivro conseguem vê-lo, ao clicar para falar com você.">{(p) => <input {...p} name="whatsapp" type="tel" autoComplete="tel-national" value={phone} disabled={contact.isPending} onChange={(e) => { setWhats(e.target.value); setErrors({ ...errors, whatsapp: '' }); }} />}</Field>
+        </section>
+        <section className="part"><h2>Contato</h2>
+        <Field label="Seu WhatsApp" error={errors.whatsapp} hint="Só pessoas com conta no ReLê conseguem vê-lo, ao clicar para falar com você.">{(p) => <input {...p} name="whatsapp" type="tel" autoComplete="tel-national" value={phone} disabled={contact.isPending} onChange={(e) => { setWhats(e.target.value); setErrors({ ...errors, whatsapp: '' }); }} />}</Field>
+        </section>
         <button className="btn" disabled={Boolean(busy)}>{busy || (listing ? 'Salvar alterações' : 'Publicar anúncio')}</button>
       </form>
     </div>

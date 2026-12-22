@@ -1,4 +1,4 @@
-# Publicar o ReLivro
+# Publicar o ReLê
 
 Você vai precisar de contas gratuitas no Supabase, na Cloudflare, no Google Cloud e em um serviço de envio de e-mail (Brevo, Resend ou outro com SMTP), e de Node.js 22 ou mais novo no computador.
 

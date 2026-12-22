@@ -7,7 +7,7 @@ export const onRequestGet: PagesFunction<Env, 'slug'> = async (ctx) => {
   if (!s) return withMeta(ctx, null, false);
   const year = Math.max(0, ...s.lists.map((l) => l.school_year));
   return withMeta(ctx, {
-    title: `${year ? `Lista de material ${year}` : 'Lista de material'}: ${s.name} | ReLivro`,
-    description: `${year ? `Lista de livros e materiais de ${year}` : 'Situação da lista de materiais'} do ${s.name}${s.neighborhood ? `, ${s.neighborhood}` : ''}, Niterói, com os livros usados à venda no ReLivro.`,
+    title: `${year ? `Lista de material ${year}` : 'Lista de material'}: ${s.name} | ReLê`,
+    description: `${year ? `Lista de livros e materiais de ${year}` : 'Situação da lista de materiais'} do ${s.name}${s.neighborhood ? `, ${s.neighborhood}` : ''}, Niterói, com os livros usados à venda no ReLê.`,
   }, true);
 };

@@ -12,11 +12,11 @@ export const stateText = (state: ListState, year: number | undefined, target: nu
 })[state];
 const FEW = 8;
 /** Grupos longos mostram o começo; a busca e os filtros continuam valendo para todas as escolas. */
-function Group({ label, count, children }: { label: string; count: number; children: ReactNode[] }) {
+function Group({ label, count, main, children }: { label: string; count: number; main: boolean; children: ReactNode[] }) {
   const [all, setAll] = useState(false);
   const long = count > FEW + 2;
   return (
-    <section className="net"><h2>{label}</h2><ul className="school-rows">{long && !all ? children.slice(0, FEW) : children}</ul>
+    <section className={main ? 'net net-main' : 'net'}><h2>{label}</h2><ul className="school-rows">{long && !all ? children.slice(0, FEW) : children}</ul>
       {long && !all && <button className="btn btn-line net-more" onClick={() => setAll(true)}>Mostrar as {count} escolas</button>}</section>
   );
 }
@@ -35,7 +35,7 @@ export default function Lists() {
   const err = schools.error ?? settings.error;
   return (
     <div className="wrap page">
-      <header className="lists-head"><div><h1>Listas escolares de Niterói</h1><p>Consulte a lista da escola e veja quais livros já estão à venda no ReLivro. Só publicamos lista com fonte oficial, sempre com o ano letivo e a data da conferência.</p></div><div className="paper"><SchoolPicker /></div></header>
+      <header className="lists-head"><div><h1>Listas escolares de Niterói</h1><p>Consulte a lista da escola e veja quais livros já estão à venda no ReLê. Só publicamos lista com fonte oficial, sempre com o ano letivo e a data da conferência.</p></div><div className="panel"><SchoolPicker /></div></header>
       {err ? <Failure error={err} retry={() => { schools.refetch(); settings.refetch(); }} /> : schools.isPending || settings.isPending ? <Loading label="Carregando escolas" /> : <>
         <div className="filter-line">
           <input type="search" aria-label="Buscar escola ou bairro" placeholder="Escola ou bairro" value={text} onChange={(e) => setText(e.target.value)} />
@@ -45,7 +45,7 @@ export default function Lists() {
         </div>
         <p className="quiet" aria-live="polite">{plural(rows.length, 'escola', 'escolas')}. O ano letivo de referência é {target}.{unknown > 0 && ` Este filtro não inclui ${plural(unknown, 'escola', 'escolas')} sem etapa informada na fonte.`}</p>
         {rows.length ? groups.map(([label, g]) => g.length > 0 && (
-          <Group key={label} label={label} count={g.length}>{g.map(({ s, state, year }) => (
+          <Group key={label} label={label} count={g.length} main={has(g[0])}>{g.map(({ s, state, year }) => (
             <li key={s.id}><Link to={`/listas/${s.slug}`}>{s.name}</Link><span>{s.neighborhood ?? 'Bairro não informado'}</span><span className={`state state-${state}`}>{stateText(state, year, target)}</span></li>))}</Group>))
           : <Empty title="Nenhuma escola encontrada">Confira a grafia ou limpe os filtros. Se a escola não está aqui, avise a equipe abaixo.</Empty>}
         <SuggestList target={target} />

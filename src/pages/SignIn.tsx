@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import pilhas from '../assets/pilhas.webp';
 import { Field, Loading, useMeta } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { safePath } from '../lib/format';
@@ -60,6 +61,7 @@ export default function SignIn() {
   };
   return (
     <div className="wrap page auth">
+      <div className="auth-form">
       <h1>{TITLE[mode]}</h1>
       {sent ? <div className="notice"><p>{sent}</p><p>Não chegou? Veja a caixa de spam.</p><button className="linkish" onClick={() => go('entrar')}>Voltar para entrar</button></div> : <>
         {withGoogle.data && (mode === 'entrar' || mode === 'cadastrar') && <><button className="btn btn-line btn-google" onClick={google}>
@@ -79,6 +81,8 @@ export default function SignIn() {
           {mode === 'entrar' ? <><button className="linkish" onClick={() => go('cadastrar')}>Criar conta</button><button className="linkish" onClick={() => go('recuperar')}>Esqueci a senha</button></> : <button className="linkish" onClick={() => go('entrar')}>{mode === 'cadastrar' ? 'Já tenho conta' : 'Entrar com senha'}</button>}
         </p>
       </>}
+      </div>
+      <img className="auth-photo tent" src={pilhas} width={900} height={675} alt="" />
     </div>
   );
 }

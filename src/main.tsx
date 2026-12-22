@@ -1,8 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import '@fontsource/young-serif/latin-400.css';
-import '@fontsource-variable/schibsted-grotesk/index.css';
+import '@fontsource/dm-serif-display/latin-400.css';
+import '@fontsource-variable/manrope/index.css';
 import './styles.css';
 import { App } from './App';
 import { FeedbackProvider } from './components/ui';

@@ -1,6 +1,6 @@
-# ReLivro
+# ReLê
 
-Marketplace de livros escolares usados em Niterói. *Livro bom não termina na primeira leitura.*
+Marketplace de livros escolares usados em Niterói. *Livro bom a gente relê.*
 
 - **Site**: React, TypeScript e Vite, na Cloudflare Pages. As funções em `functions/` montam título, imagem e sitemap de livros e escolas.
 - **Dados**: Supabase (Postgres, Auth e Storage), com RLS em todas as tabelas.

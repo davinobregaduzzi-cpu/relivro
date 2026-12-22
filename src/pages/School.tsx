@@ -12,7 +12,7 @@ export default function SchoolPage() {
   const { slug = '' } = useParams();
   const q = useSchool(slug), settings = useSettings();
   const s = q.data;
-  useMeta(s ? `Lista escolar: ${s.name}` : 'Escola', s ? `Lista de livros e materiais do ${s.name}, em Niterói, com os livros usados disponíveis no ReLivro.` : undefined);
+  useMeta(s ? `Lista escolar: ${s.name}` : 'Escola', s ? `Lista de livros e materiais do ${s.name}, em Niterói, com os livros usados disponíveis no ReLê.` : undefined);
   const err = q.error ?? settings.error;
   if (err) return <div className="wrap page"><Failure error={err} retry={() => { q.refetch(); settings.refetch(); }} /></div>;
   if (q.isPending || settings.isPending) return <Loading />;
@@ -38,7 +38,7 @@ function View({ s, target }: { s: School & { lists: SchoolList[] }; target: numb
     if (on) strip.current!.scrollLeft = on.offsetLeft - strip.current!.clientWidth / 2 + on.offsetWidth / 2;
   }, [grade]);
   return (
-    <div className="wrap page">
+    <><div className="school-band"><div className="wrap">
       <p className="crumb"><Link to="/listas">Listas escolares</Link></p>
       <header className="school-head">
         <h1>{s.name}</h1>
@@ -51,7 +51,8 @@ function View({ s, target }: { s: School & { lists: SchoolList[] }; target: numb
           {updated && <div><dt>Conferido em</dt><dd>{date(updated)}</dd></div>}
           {s.data_source_url && <div><dt>Dados da escola</dt><dd><a href={s.data_source_url} target="_blank" rel="noopener">Ver fonte</a></dd></div>}
         </dl></details>
-      </header>
+      </header></div></div>
+      <div className="wrap page">
       <StatusNote s={s} state={state} year={year} target={target} />
       {known.length > 0 && <nav ref={strip} className="grade-nav" aria-label="Escolha a série">{known.map((g) => <button key={g.id} className="chip" aria-pressed={g.id === grade} onClick={() => pick({ serie: g.id })}>{g.short}{gradesWithList.includes(g) && <span className="dot" title="Com lista" ><span className="sr"> (com lista)</span></span>}</button>)}</nav>}
       {options.length > 1 && <label className="variant">Lista <select value={list?.id} onChange={(e) => pick({ serie: grade, lista: e.target.value })}>{options.map((l) => <option key={l.id} value={l.id}>{l.school_year}{l.variant && `, ${l.variant}`}</option>)}</select></label>}
@@ -59,7 +60,7 @@ function View({ s, target }: { s: School & { lists: SchoolList[] }; target: numb
         : <div className="empty"><h2>{gradeLabel(grade)}: sem lista publicada</h2><p>Não localizamos uma lista oficial desta série. Peça à secretaria e, se tiver o link, envie para nós.</p><Link className="btn btn-line" to={`/livros?serie=${grade}`}>Ver livros de {gradeLabel(grade)} à venda</Link></div>
         : gradesWithList.length > 0 && <p className="lead">Escolha a série para abrir a lista. As marcadas com um ponto têm lista.</p>}
       <SuggestList target={target} schoolId={s.id} />
-    </div>
+    </div></>
   );
 }
 
@@ -94,9 +95,9 @@ function ListView({ list, target, school }: { list: SchoolList; target: number; 
         {list.notes && <p className="quiet">{list.notes}</p>}
       </div>
       {list.transcription === 'link' ? <p className="lead">Consulte os itens no documento oficial, pelo link acima.</p> : books.length > 0 && <>
-        <div className="list-sum"><p aria-live="polite">{matches.isPending ? 'Comparando com os anúncios…' : matches.error ? '' : `${found.length} de ${plural(books.length, 'livro tem', 'livros têm')} anúncio no ReLivro.`}</p>{found.length > 0 && <label className="check"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} />Só com anúncio</label>}</div>
+        <div className="list-sum"><p aria-live="polite">{matches.isPending ? 'Comparando com os anúncios…' : matches.error ? '' : `${found.length} de ${plural(books.length, 'livro tem', 'livros têm')} anúncio no ReLê.`}</p>{found.length > 0 && <label className="check"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} />Só com anúncio</label>}</div>
         {matches.error && <Failure error={matches.error} retry={() => matches.refetch()} />}
-        <div className="pairs-head" aria-hidden="true"><span>Livro pedido pela escola</span><span>À venda no ReLivro</span></div>
+        <div className="pairs-head" aria-hidden="true"><span>Livro pedido pela escola</span><span>À venda no ReLê</span></div>
         <ul className="pairs">{shown.map((b) => <Pair key={b.id} item={b} ads={byItem.get(b.id)} loading={matches.isPending} failed={Boolean(matches.error)} list={list} school={school} />)}</ul>
       </>}
       {supplies.length > 0 && <div className="supplies"><h3>Outros materiais</h3><ul>{supplies.map((m) => <li key={m.id}>{m.quantity && <strong>{m.quantity} </strong>}{m.title}{m.notes && <small> {m.notes}</small>}</li>)}</ul></div>}

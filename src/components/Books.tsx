@@ -6,6 +6,7 @@ import { CONDITIONS, gradeLabel } from '../lib/constants';
 import { money } from '../lib/format';
 import { errorText, thumbUrl } from '../lib/supabase';
 import type { ListingCard } from '../lib/types';
+import { Tent } from './Brand';
 import { useFeedback } from './ui';
 
 export const Cover = ({ path, title, eager }: { path: string | null; title: string; eager?: boolean }) =>
@@ -38,12 +39,15 @@ export const BookEntry = ({ book: b, eager }: { book: ListingCard; eager?: boole
       <Cover path={b.photo} title={b.title} eager={eager} />
       {b.status === 'vendido' && <span className="sold-tag">Vendido</span>}
       <h3>{b.title}</h3>
-      <p className="book-by">{[b.author, b.publisher].filter(Boolean).join(', ') || 'Autor não informado'}</p>
-      <p className="book-foot"><strong>{money(b.price_cents)}</strong><span>{CONDITIONS[b.condition]?.label}{b.grade && `, ${gradeLabel(b.grade)}`}</span></p>
+      <p className="book-price">{money(b.price_cents)}</p>
+      <p className="book-by">{CONDITIONS[b.condition]?.label}{b.grade && `, ${gradeLabel(b.grade)}`}</p>
     </Link>
     <FavoriteButton id={b.id} title={b.title} />
   </article>
 );
+export const Initial = ({ name }: { name?: string }) => <span className="initial" aria-hidden="true">{(name ?? '?').trim().charAt(0).toUpperCase()}</span>;
+/** Espaço vago na estante: convida a anunciar no mesmo formato de uma capa. */
+export const SlotCard = ({ children }: { children: string }) => <Link className="slot" to="/anunciar"><Tent />{children}</Link>;
 export const BookSkeletons = ({ n = 8 }: { n?: number }) => (
   <div className="book-grid" role="status" aria-label="Carregando livros">{Array.from({ length: n }, (_, i) => <div className="book skeleton" key={i}><span className="cover" /><i /><i /></div>)}</div>
 );
