@@ -34,7 +34,11 @@ export default function Explore() {
   const set = (k: string, v: string) => update((p) => (v ? p.set(k, v) : p.delete(k)));
   const flip = (k: string, v: string) => update((p) => { const all = p.getAll(k); p.delete(k); (all.includes(v) ? all.filter((x) => x !== v) : [...all, v]).forEach((x) => p.append(k, x)); });
   const [text, setText] = useState(q), [lo, setLo] = useState(params.get('min') ?? ''), [hi, setHi] = useState(params.get('max') ?? '');
-  useEffect(() => { setText(q); setLo(params.get('min') ?? ''); setHi(params.get('max') ?? ''); }, [params, q]);
+  const urlLo = params.get('min') ?? '', urlHi = params.get('max') ?? '';
+  // Só acompanha o próprio valor: tocar numa série não apaga o preço que a pessoa acabou de digitar.
+  useEffect(() => setText(q), [q]);
+  useEffect(() => setLo(urlLo), [urlLo]);
+  useEffect(() => setHi(urlHi), [urlHi]);
   const priceBad = [lo, hi].some((v) => v.trim() && parseMoney(v) === null);
   const applyPrice = () => { if (!priceBad) update((p) => { lo.trim() ? p.set('min', lo.trim()) : p.delete('min'); hi.trim() ? p.set('max', hi.trim()) : p.delete('max'); }); };
   const submitPrice = (e: FormEvent) => { e.preventDefault(); applyPrice(); };
@@ -96,10 +100,12 @@ export default function Explore() {
             <label><span>Ordenar por </span><select value={sort} onChange={(e) => set('ordem', e.target.value === 'recentes' ? '' : e.target.value)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           </div>
           {chips.length > 0 && <ul className="active-chips" aria-label="Filtros ativos">{chips.map(([label, off]) => <li key={label}>{label}<button aria-label={`Tirar filtro: ${label}`} onClick={off}>×</button></li>)}</ul>}
+          {search.data?.[0]?.similar && <p className="notice">Não achamos exatamente “{q}”. Estes são os mais parecidos.</p>}
           {search.isPending ? <BookSkeletons /> : search.error ? <Failure error={search.error} retry={() => search.refetch()} />
             : search.data.length ? <div className="book-grid">{search.data.map((b, i) => <BookEntry key={b.id} book={b} eager={i < 4} />)}</div>
             : page > 1 ? <Empty title="Esta página não tem livros" action={{ to: '/livros', label: 'Voltar ao início' }} />
-            : q || active ? <Empty title="Nenhum livro com esses critérios">Tente menos palavras, busque pelo ISBN da contracapa ou limpe algum filtro.</Empty>
+            : q || active ? <><Empty title={active ? 'Nenhum livro com esses critérios' : 'Este livro ainda não está à venda'}>{active ? 'Limpe algum filtro para ver mais livros.' : 'Confira a grafia ou busque pelo ISBN da contracapa. Os anúncios mudam todo dia: vale voltar.'}</Empty>
+              <p className="next-steps">{active > 0 && <button className="btn" onClick={() => setParams(q ? { q } : {})}>Limpar filtros</button>}{q && <Link className="btn btn-line" to="/livros">Ver todos os livros</Link>}<Link className="btn btn-line" to="/listas">Ver a lista da escola</Link></p></>
             : <Empty title="Nenhum livro anunciado ainda" action={{ to: '/anunciar', label: 'Anunciar livro' }}>Seja a primeira pessoa a colocar um livro na estante.</Empty>}
           {total > PAGE && <nav className="pager" aria-label="Páginas">{page > 1 ? <Link className="btn btn-line" to={pageLink(page - 1)}>Anterior</Link> : <span />}<span>Página {page} de {Math.ceil(total / PAGE)}</span>{page * PAGE < total ? <Link className="btn btn-line" to={pageLink(page + 1)}>Próxima</Link> : <span />}</nav>}
         </section>

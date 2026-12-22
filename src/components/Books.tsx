@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import { useEffect, type MouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useFavorites } from '../lib/api';
 import { loginPath, useAuth } from '../lib/auth';
@@ -13,6 +13,20 @@ export const Cover = ({ path, title, eager }: { path: string | null; title: stri
   path ? <img className="cover" src={thumbUrl(path)} alt={`Foto do livro ${title}`} loading={eager ? 'eager' : 'lazy'} width={360} height={480} />
     : <span className="cover cover-none">{title}</span>;
 
+/** Favorito pedido antes do login. Fica no aparelho por uma hora, porque o link do e-mail abre outra aba. */
+const KEY = 'favoritar';
+const pending = {
+  set: (id: string) => { try { localStorage.setItem(KEY, `${id} ${Date.now()}`); } catch { /* sem armazenamento, a pessoa toca de novo */ } },
+  take: (id: string) => {
+    try {
+      const [want, at] = (localStorage.getItem(KEY) ?? '').split(' ');
+      if (want !== id) return false;
+      localStorage.removeItem(KEY);
+      return Date.now() - Number(at) < 36e5;
+    } catch { return false; }
+  },
+};
+
 export function FavoriteButton({ id, title, wide }: { id: string; title: string; wide?: boolean }) {
   const { session } = useAuth();
   const { ids, toggle } = useFavorites();
@@ -20,11 +34,14 @@ export function FavoriteButton({ id, title, wide }: { id: string; title: string;
   const nav = useNavigate();
   const loc = useLocation();
   const on = ids.includes(id);
+  const save = (value: boolean) => toggle.mutate({ id, on: value }, { onError: (err) => toast(errorText(err), true) });
   const click = (e: MouseEvent) => {
     e.preventDefault();
-    if (!session) return nav(loginPath(loc.pathname + loc.search));
-    toggle.mutate({ id, on: !on }, { onError: (err) => toast(errorText(err), true) });
+    if (!session) { pending.set(id); return nav(loginPath(loc.pathname + loc.search)); }
+    save(!on);
   };
+  // Quem tocou em favoritar antes de entrar não precisa tocar de novo na volta.
+  useEffect(() => { if (session && pending.take(id)) save(true); }, [session, id]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <button className={wide ? 'btn btn-line fav-wide' : 'fav'} aria-pressed={on} onClick={click} aria-label={wide ? undefined : `${on ? 'Tirar' : 'Guardar'} ${title} ${on ? 'dos' : 'nos'} favoritos`}>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" fill={on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>

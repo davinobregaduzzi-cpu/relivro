@@ -1,9 +1,9 @@
 export const money = (cents: number) =>
   cents === 0 ? 'Doação' : (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-/** "35", "35,5", "1.200,00" ou "35.90" em centavos. null se não for um valor válido. */
+/** "35", "35,5", "1.200,00", "35.90" ou "35 reais" em centavos. null se não for um valor válido. */
 export function parseMoney(s: string): number | null {
-  let t = s.replace(/[R$\s]/g, '');
+  let t = s.replace(/\s|r\$|reais|real/gi, '').replace(/[,.]-?$/, '');
   if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
   else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
   return /^\d+(\.\d{1,2})?$/.test(t) ? Math.round(Number(t) * 100) : null;
@@ -19,9 +19,10 @@ export function ago(iso: string) {
   return days < 30 ? `há ${days} dias` : `em ${date(iso)}`;
 }
 
-/** Celular brasileiro no formato 55DDD9XXXXXXXX. null se for inválido. */
+/** Celular brasileiro no formato 55DDD9XXXXXXXX. Sem DDD, vale o 21, de Niterói. null se for inválido. */
 export function parseWhatsapp(s: string): string | null {
-  let d = s.replace(/\D/g, '');
+  let d = s.replace(/\D/g, '').replace(/^0+/, '');
+  if (/^9\d{8}$/.test(d)) d = `21${d}`;
   if (d.length === 11) d = `55${d}`;
   return /^55[1-9][0-9]9[0-9]{8}$/.test(d) ? d : null;
 }

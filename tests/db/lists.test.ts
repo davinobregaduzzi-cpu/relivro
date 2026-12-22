@@ -81,3 +81,35 @@ describe('busca', () => {
     expect(await find({ p_query: "%'; drop table xyzw --" })).toEqual([]);
   });
 });
+
+describe('busca do jeito que as pessoas escrevem', () => {
+  const k = `q${crypto.randomUUID().slice(0, 5).replace(/[0-9]/g, 'x')}`; // palavra única, para não cruzar com outros anúncios
+  const find = async (q: string) => ((await anon.rpc('search_listings', { p_query: q }).throwOnError()).data as { title: string; similar: boolean }[]).map((r) => [r.title, r.similar]);
+  beforeAll(async () => {
+    await newListing(ana, { title: `Descobrindo ${k} geografia`, grade: '7-ano' });
+    await newListing(ana, { title: `Descobrindo ${k} geografia especial`, grade: '8-ano' });
+  });
+  it('entende a série e ignora palavras soltas', async () => {
+    expect(await find(`livro de geografia ${k} 7º ano`)).toEqual([[`Descobrindo ${k} geografia`, false]]);
+    expect(await find(`${k} 7 ano`)).toEqual([[`Descobrindo ${k} geografia`, false]]);
+  });
+  it('acha pela matéria da lista da escola, pelo ISBN em comum', async () => {
+    const l = await newListing(ana, { title: `Caminhos ${k}`, isbn: '9788502616127', grade: '6-ano' });
+    await admin.db.rpc('admin_replace_items', { p_list: list, p_items: [{ title: `Caminhos ${k}`, isbn: '9788502616127', subject: `Filosofia ${k}z` }] }).throwOnError();
+    await admin.db.from('school_lists').update({ is_published: true, source_url: 'https://escola.exemplo/lista.pdf', last_verified_at: '2026-12-22' }).eq('id', list).throwOnError();
+    expect(await find(`filosofia ${k}z 6 ano`)).toEqual([[`Caminhos ${k}`, false]]);
+    await ana.db.from('listings').delete().eq('id', l.id).throwOnError();
+  });
+  it('pelo ISBN, traz também o anúncio sem ISBN com o mesmo título, avisando', async () => {
+    await admin.db.rpc('admin_replace_items', { p_list: list, p_items: [{ title: `Mapas ${k}`, isbn: '9788516123277' }] }).throwOnError();
+    await newListing(ana, { title: `Mapas ${k}` });
+    expect(await find('978-85-16-12327-7')).toEqual([[`Mapas ${k}`, true]]);
+    await admin.db.rpc('admin_replace_items', { p_list: list, p_items: [{ title: `Mapas ${k}`, subject: `Bilíngue ${k}y` }] }).throwOnError();
+    expect(await find(`livro de bilingue ${k}y 6 ano`)).toEqual([[`Mapas ${k}`, false]]);
+  });
+  it('tolera erro de digitação e avisa que é parecido', async () => {
+    const r = await find(`descobrnido ${k} geogarfia especial`);
+    expect(r[0]).toEqual([`Descobrindo ${k} geografia especial`, true]);
+    expect(await find(`zzyyxxww ${k}vvuu qqppooii`)).toEqual([]);
+  });
+});

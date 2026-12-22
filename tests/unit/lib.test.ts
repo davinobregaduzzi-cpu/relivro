@@ -14,12 +14,14 @@ describe('formatos', () => {
   });
   it('lê preços brasileiros', () => {
     expect([ '35', '35,9', 'R$ 1.200,50', '1.200', '35.90', '0' ].map(parseMoney)).toEqual([3500, 3590, 120050, 120000, 3590, 0]);
+    expect(['35 reais', 'R$40,00', '35,', '35,-', '60 REAIS'].map(parseMoney)).toEqual([3500, 4000, 3500, 3500, 6000]);
     expect(['', 'abc', '-5', '3,999'].map(parseMoney)).toEqual([null, null, null, null]);
   });
   it('só aceita celular com DDD', () => {
     expect(parseWhatsapp('(21) 91234-5678')).toBe('5521912345678');
     expect(parseWhatsapp('+55 21 91234 5678')).toBe('5521912345678');
-    expect(parseWhatsapp('2612-3456')).toBeNull();
+    expect(['021 91234-5678', '91234-5678', '0 21 912345678'].map(parseWhatsapp)).toEqual(Array(3).fill('5521912345678'));
+    expect(['2612-3456', '1234-5678', '21 2612-3456'].map(parseWhatsapp)).toEqual([null, null, null]);
   });
   it('não redireciona para fora do site', () => {
     expect(['/conta', '//mal.com', '/\\mal.com', 'https://mal.com', null].map(safePath)).toEqual(['/conta', '/', '/', '/', '/']);

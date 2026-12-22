@@ -57,6 +57,7 @@ function Editor({ listing }: { listing?: Listing }) {
   const [found, setFound] = useState('');
   const digits = f.isbn.replace(/[^\dXx]/g, '');
   const code = digits.length === 10 && /^97[89]/.test(digits) ? null : isbn13(f.isbn); // 13 números ainda sendo digitados
+  const wrongIsbn = !code && (digits.length >= 13 || (digits.length === 10 && !/^97[89]/.test(digits)));
   const asked = useRef(listing?.isbn ?? null);
   useEffect(() => {
     if (!code || code === asked.current) return;
@@ -140,7 +141,7 @@ function Editor({ listing }: { listing?: Listing }) {
       <form ref={form} onSubmit={submit} noValidate>
         <section className="part"><h2>O livro</h2>
         <Field label="ISBN" optional error={errors.isbn} hint="10 ou 13 números">{(p) => <input {...p} {...bind('isbn')} inputMode="numeric" autoComplete="off" maxLength={20} />}</Field>
-        <p className="isbn-found" role="status">{code ? found : ''}</p>
+        <p className="isbn-found" role="status">{code ? found : wrongIsbn ? 'Este ISBN não confere. Compare os números com os da contracapa.' : ''}</p>
         <div className={errors.photos ? 'field field-bad' : 'field'}>
           <span className="label" id="fotos-l">Fotos</span>
           <div className="photo-row">
@@ -173,7 +174,7 @@ function Editor({ listing }: { listing?: Listing }) {
         <Field label="Descrição" optional hint="Conte sobre anotações, páginas soltas ou se acompanha caderno de atividades.">{(p) => <textarea {...p} {...bind('description')} rows={5} maxLength={1500} />}</Field>
         </section>
         <section className="part"><h2>Contato</h2>
-        <Field label="Seu WhatsApp" error={errors.whatsapp} hint="Só pessoas com conta no ReLê conseguem vê-lo, ao clicar para falar com você.">{(p) => <input {...p} name="whatsapp" type="tel" autoComplete="tel-national" value={phone} disabled={contact.isPending} onChange={(e) => { setWhats(e.target.value); setErrors({ ...errors, whatsapp: '' }); }} />}</Field>
+        <Field label="Seu WhatsApp" error={errors.whatsapp} hint="Só pessoas com conta no ReLê conseguem vê-lo, ao clicar para falar com você.">{(p) => <input {...p} name="whatsapp" type="tel" autoComplete="tel-national" value={phone} disabled={contact.isPending} onBlur={() => { const n = parseWhatsapp(phone); if (n) setWhats(showWhatsapp(n)); }} onChange={(e) => { setWhats(e.target.value); setErrors({ ...errors, whatsapp: '' }); }} />}</Field>
         </section>
         <button className="btn" disabled={Boolean(busy)}>{busy || (listing ? 'Salvar alterações' : 'Publicar anúncio')}</button>
       </form>

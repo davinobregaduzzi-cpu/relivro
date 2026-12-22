@@ -387,3 +387,46 @@ test('ISBN preenche os dados e a capa, sem apagar o que a pessoa escreveu', asyn
     await expect(page.getByText('Capa de catálogo, não é foto do exemplar.')).toBeVisible();
   } finally { await service.from('schools').delete().eq('id', s!.id); }
 });
+
+test('favorito pedido antes de entrar fica guardado na volta do login', async ({ page }) => {
+  const [seller, buyer] = await Promise.all([newUser('Vera Vende'), newUser('Caio Compra')]);
+  const book = await newListing(seller, { title: `Guardado ${id()}` });
+  await page.goto(`/livro/${book.slug}`);
+  await page.getByRole('button', { name: 'Favoritar' }).click();
+  await page.getByLabel('E-mail').fill(buyer.email);
+  await page.getByLabel('Senha').fill('senha-de-teste');
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Nos favoritos', exact: true })).toBeVisible();
+});
+
+test('busca com erro de digitação, preço que não se perde e saída quando não há livro', async ({ page }) => {
+  const k = id().replace(/\d/g, 'x'), seller = await newUser('Téo Vende');
+  await newListing(seller, { title: `Matemática ${k}`, price_cents: 3000 });
+  await page.goto(`/livros?q=${encodeURIComponent(`matmeatica ${k}`)}`);
+  await expect(page.getByText('Estes são os mais parecidos')).toBeVisible();
+  await expect(page.getByRole('heading', { name: `Matemática ${k}` })).toBeVisible();
+
+  await page.getByRole('button', { name: /^Filtros/ }).click();
+  await page.getByLabel('Preço máximo').fill('20 reais');
+  await page.getByRole('button', { name: '9º ano', exact: true }).click();
+  await expect(page).toHaveURL(/serie=9-ano/);
+  await expect(page.getByLabel('Preço máximo')).toHaveValue('20 reais');
+  await page.getByRole('button', { name: /^Mostrar/ }).click();
+  await expect(page).toHaveURL(/max=20/);
+  await page.getByRole('button', { name: 'Limpar filtros' }).last().click();
+  await expect(page.getByRole('heading', { name: `Matemática ${k}` })).toBeVisible();
+
+  await page.goto('/livros?q=zzqqwwyyxx');
+  await expect(page.getByRole('heading', { name: 'Este livro ainda não está à venda' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ver a lista da escola' })).toBeVisible();
+});
+
+test('letra em 160% não estoura a tela estreita', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ['/', '/listas', '/livros', '/privacidade']) {
+    await page.goto(path);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '160%'; });
+    await page.waitForLoadState('networkidle');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(1);
+  }
+});
