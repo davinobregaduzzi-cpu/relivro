@@ -169,7 +169,7 @@ function Editor({ listing }: { listing?: Listing }) {
         </fieldset>
         <div className="cols">
           <Field label="Preço (R$)" error={errors.price} hint="Use 0 para doar">{(p) => <input {...p} {...bind('price')} inputMode="decimal" maxLength={10} />}</Field>
-          <Field label="Bairro para entrega" optional>{(p) => <select {...p} {...bind('neighborhood')}><option value="">Combinar depois</option>{NEIGHBORHOODS.map((n) => <option key={n}>{n}</option>)}</select>}</Field>
+          <Field label="Bairro para retirada" optional>{(p) => <select {...p} {...bind('neighborhood')}><option value="">Combinar depois</option>{NEIGHBORHOODS.map((n) => <option key={n}>{n}</option>)}</select>}</Field>
         </div>
         <Field label="Descrição" optional hint="Conte sobre anotações, páginas soltas ou se acompanha caderno de atividades.">{(p) => <textarea {...p} {...bind('description')} rows={5} maxLength={1500} />}</Field>
         </section>

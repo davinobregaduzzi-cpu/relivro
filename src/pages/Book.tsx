@@ -84,14 +84,14 @@ function BookView({ b }: { b: Listing }) {
             {!own && <FavoriteButton id={b.id} title={b.title} wide />}
             <button className="btn btn-line" onClick={share}>Compartilhar</button>
           </div>
-          <Link className="seller-line" to={`/vendedor/${b.seller_id}`}><Initial name={b.profiles?.name} /><span><strong>{b.profiles?.name}</strong>{b.neighborhood ? `Entrega em ${b.neighborhood}` : 'Local de entrega a combinar'}</span></Link>
+          <Link className="seller-line" to={`/vendedor/${b.seller_id}`}><Initial name={b.profiles?.name} /><span><strong>{b.profiles?.name}</strong>{b.neighborhood ? `Retirada em ${b.neighborhood}` : 'Local de retirada a combinar'}</span></Link>
           {b.description && <><h2 className="h-small">Sobre este exemplar</h2><p className="detail-desc">{b.description}</p></>}
           <dl className="facts">
             {facts.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             {b.schools && <div><dt>Usado na escola</dt><dd><Link to={`/listas/${b.schools.slug}`}>{b.schools.name}</Link></dd></div>}
             <div><dt>Anunciado</dt><dd>{ago(b.created_at)}</dd></div>
           </dl>
-          <p className="care">Confira o livro antes de pagar e combine a entrega em local movimentado.</p>
+          <p className="care">Confira o livro antes de pagar e combine a retirada em local movimentado.</p>
           {!own && <button className="linkish" onClick={() => (session ? setReporting(true) : nav(loginPath(loc.pathname)))}>Denunciar anúncio</button>}
         </div>
       </article>

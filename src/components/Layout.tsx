@@ -62,7 +62,7 @@ export function Layout() {
           <div className="foot-brand"><Logo height={58} /><p>Livro bom não termina na primeira leitura.</p></div>
           <nav aria-label="Livros"><h2>Livros</h2><Link to="/livros">Explorar livros</Link><Link to="/listas">Listas escolares</Link><Link to="/anunciar">Anunciar livro</Link></nav>
           <nav aria-label="ReLê"><h2>ReLê</h2><Link to="/#como-funciona">Como funciona</Link><Link to="/contato">Contato</Link><Link to="/termos">Termos de uso</Link><Link to="/privacidade">Privacidade</Link></nav>
-          <div className="foot-note"><p>O ReLê aproxima quem vende e quem compra em Niterói. Pagamento e entrega são combinados direto entre as pessoas. O site não representa nem é vinculado às escolas citadas.</p>
+          <div className="foot-note"><p>O ReLê aproxima quem vende e quem compra em Niterói. Pagamento e retirada são combinados direto entre as pessoas. O site não representa nem é vinculado às escolas citadas.</p>
             <p>Fotos recortadas de <Out href="https://www.flickr.com/photos/chasblackman/6869969531">Chase Elliott Clark</Out>, <Out href="https://www.flickr.com/photos/saltygal/1289079855">Saltygal</Out> e <Out href="https://www.flickr.com/photos/paullyoung/324330957">Paull Young</Out>, licença <Out href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</Out>.</p></div>
         </div>
       </footer>

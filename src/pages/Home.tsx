@@ -78,7 +78,7 @@ export default function Home() {
         <ol>
           <li><h3>Encontre ou anuncie</h3><p>Busque pelo ISBN ou pela lista da escola. Para vender, tire fotos do livro e escolha o preço.</p></li>
           <li><h3>Converse no WhatsApp</h3><p>Entre na sua conta para falar com quem vende. Confirme a edição e peça mais fotos se precisar.</p></li>
-          <li><h3>Combinem a entrega</h3><p>Vocês acertam pagamento e local. Prefira lugares movimentados e pague só depois de ver o livro.</p></li>
+          <li><h3>Combinem a retirada</h3><p>Vocês acertam pagamento e local. Prefira lugares movimentados e pague só depois de ver o livro.</p></li>
         </ol>
       </section>
 
