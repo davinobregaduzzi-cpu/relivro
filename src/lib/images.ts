@@ -17,13 +17,18 @@ async function resize(source: ImageBitmap, max: number, quality: number): Promis
   return blob;
 }
 
-export async function uploadPhoto(file: File, userId: string, listingId: string): Promise<string> {
+/** Capa vinda de uma base de livros, não fotografada por quem vende. A marca é o início fixo do nome
+    do arquivo, porque o banco só aceita nomes no formato UUID. */
+const CATALOG = 'ca9a0000';
+export const isCatalog = (path: string) => path.split('/')[2]?.startsWith(`${CATALOG}-`) ?? false;
+
+export async function uploadPhoto(file: File, userId: string, listingId: string, catalog = false): Promise<string> {
   let bitmap: ImageBitmap;
   try { bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
   catch { throw new PhotoError(`Não foi possível ler “${file.name}”. Use uma foto JPG, PNG ou WebP.`); }
   const [full, thumb] = await Promise.all([resize(bitmap, 1400, 0.8), resize(bitmap, 480, 0.75)]);
   bitmap.close();
-  const path = `${userId}/${listingId}/${crypto.randomUUID()}.${full.type === 'image/webp' ? 'webp' : 'jpg'}`;
+  const path = `${userId}/${listingId}/${catalog ? CATALOG + crypto.randomUUID().slice(8) : crypto.randomUUID()}.${full.type === 'image/webp' ? 'webp' : 'jpg'}`;
   const opts = { contentType: full.type, cacheControl: '31536000' };
   const results = await Promise.all([
     db.storage.from('fotos').upload(path, full, opts),

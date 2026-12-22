@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { isbn13, parseMoney, parseWhatsapp, safePath } from '../../src/lib/format';
 import { parseItems } from '../../src/lib/importItems';
+import { categoryOf, combine, gradeIn } from '../../src/lib/bookInfo';
+import { fromBrasil, fromGoogle, fromOpenLibrary } from '../../functions/_isbn';
 
 describe('formatos', () => {
   it('normaliza ISBN-10 e 13 e recusa inválidos', () => {
@@ -33,5 +35,34 @@ describe('importação de listas', () => {
     const r = parseItems('titulo\tisbn\nLivro A\t9780000000001');
     expect(r.items[0].isbn).toBeNull();
     expect(r.errors[0]).toMatch(/Linha 2.*inválido/);
+  });
+});
+
+describe('livro pelo ISBN', () => {
+  const row = (grade: string, over = {}) => ({ title: 'Teláris Matemática - 6º ano', author: null, publisher: 'Ática', subject: 'Matemática', school_lists: { grade, school_year: 2027 }, ...over });
+  const ext = { title: 'TELARIS', author: 'Luiz Roberto Dante', publisher: 'Editora Ática', subjects: ['Ensino Fundamental'], cover: true };
+  it('dá preferência às listas das escolas e completa com a base externa', () => {
+    expect(combine([row('6-ano')], ext)).toMatchObject({ title: 'Teláris Matemática - 6º ano', author: 'Luiz Roberto Dante', publisher: 'Ática', category: 'didatico', grade: '6-ano', cover: true });
+    expect(combine([], null)).toBeNull();
+  });
+  it('não escolhe a série quando o livro serve a várias', () => {
+    const b = combine([row('1-serie', { title: 'Física Volume único' }), row('2-serie', { title: 'Física Volume único' })], null)!;
+    expect([b.grade, b.grades]).toEqual(['', ['1-serie', '2-serie']]);
+  });
+  it('lê a série no texto', () => {
+    expect(['Geografia 6º ano', 'História 9° Ano', 'Química, 2ª série, ensino médio', 'Biologia 1º ano Ensino Médio', 'Infantil 4', '1º ao 5º ano', 'Volume 3', 'Cem anos de solidão', '1º ano e 2º ano'].map(gradeIn))
+      .toEqual(['6-ano', '9-ano', '2-serie', '1-serie', 'infantil-4', '', '', '', '']);
+  });
+  it('classifica sem adivinhar', () => {
+    expect(categoryOf('Dom Casmurro', ['Projeto literário'], true)).toBe('literatura');
+    expect(categoryOf('Minidicionário Houaiss', ['Dicionário'], true)).toBe('referencia');
+    expect(categoryOf('Own it! Level 2 Workbook', ['Inglês'], true)).toBe('idiomas');
+    expect(categoryOf('Memórias Póstumas de Brás Cubas', ['Produção textual, 1º período'], true)).toBe('literatura');
+    expect(categoryOf('Um livro qualquer', [], false)).toBe('');
+  });
+  it('interpreta as respostas das bases', () => {
+    expect(fromBrasil({ title: 'DOM CASMURRO', subtitle: null, authors: ['ASSIS, MACHADO DE'], publisher: 'EDITORA ATICA LTDA', subjects: ['Literatura'], cover_url: null })).toEqual({ title: 'Dom Casmurro', author: 'Machado de Assis', publisher: 'Editora Atica', subjects: ['Literatura'], covers: [] });
+    expect(fromOpenLibrary({})).toBeNull();
+    expect(fromGoogle('var _GBSBookInfo = {"ISBN:1":{"thumbnail_url":"https://books.google.com/books/content?id\\u003dA\\u0026zoom=5\\u0026edge=curl"}};')?.covers).toHaveLength(1);
   });
 });

@@ -6,6 +6,11 @@ import { newAdmin, newListing, newUser, service, type User } from '../db/helpers
 const MAIL = process.env.MAILPIT_URL ?? 'http://127.0.0.1:54324';
 const photo = async (color: string) => ({ name: `${color}.png`, mimeType: 'image/png', buffer: await sharp({ create: { width: 1800, height: 2400, channels: 3, background: color } }).png().toBuffer() });
 const id = () => crypto.randomUUID().slice(0, 8);
+/** ISBN válido e só deste teste: o banco local guarda anúncios de outras rodadas. */
+const newIsbn = () => {
+  const d = `979${String(Math.floor(Math.random() * 1e9)).padStart(9, '0')}`;
+  return d + ((10 - ([...d].reduce((a, c, i) => a + Number(c) * (i % 2 ? 3 : 1), 0) % 10)) % 10);
+};
 
 async function mailLink(to: string): Promise<string> {
   for (let i = 0; i < 40; i++) {
@@ -118,6 +123,7 @@ test('publicar com fotos, editar, pausar, vender, reativar e excluir', async ({ 
   await page.getByLabel('Seu WhatsApp').fill('21 91234-5678');
   await page.getByRole('button', { name: 'Publicar anúncio' }).click();
   await expect(page.getByText('Este ISBN não é válido')).toBeVisible();
+  await page.route('**/api/isbn/*', (r) => r.fulfill({ status: 404, json: {} }));
   await page.getByLabel('ISBN').fill('0-306-40615-2');
   await page.getByRole('button', { name: 'Publicar anúncio' }).click();
   await expect(page).toHaveURL(/\/livro\/matematica-teste-/);
@@ -193,17 +199,17 @@ test('buscar, filtrar, ordenar, favoritar, chamar no WhatsApp, compartilhar e de
 });
 
 test('admin publica lista, visitante vê correspondência e status', async ({ page, browser }) => {
-  const admin = await newAdmin(), seller = await newUser('Dora Vende'), k = id();
+  const admin = await newAdmin(), seller = await newUser('Dora Vende'), k = id(), isbn = newIsbn();
   const { data: s } = await service.from('schools').insert({ slug: `escola-teste-${k}`, name: `Escola Teste ${k}`, network: 'particular', grades: ['6-ano', '7-ano'] }).select('id').single().throwOnError();
   try {
-    const exact = await newListing(seller, { title: `Livro Exato ${k}`, isbn: '9780306406157', price_cents: 2500 });
+    const exact = await newListing(seller, { title: `Livro Exato ${k}`, isbn, price_cents: 2500 });
     await newListing(seller, { title: `Livro Parecido ${k}`, price_cents: 1500 });
     await login(page, admin, `/admin/escolas/${s!.id}`);
     await page.getByLabel('Ano letivo').fill('2026');
     await page.getByRole('combobox', { name: 'Série' }).selectOption('6-ano');
     await page.getByRole('button', { name: 'Criar lista' }).click();
     await page.getByText('Colar de uma planilha').click();
-    await page.getByLabel('Linhas da planilha').fill(`titulo;isbn;tipo\nLivro Exato ${k};9780306406157;livro\nLivro Parecido ${k};;livro\nLivro Ausente ${k};;livro\nCaderno;;material`);
+    await page.getByLabel('Linhas da planilha').fill(`titulo;isbn;tipo\nLivro Exato ${k};${isbn};livro\nLivro Parecido ${k};;livro\nLivro Ausente ${k};;livro\nCaderno;;material`);
     await page.getByRole('button', { name: 'Conferir' }).click();
     await page.getByRole('button', { name: 'Adicionar 4 itens' }).click();
     await page.getByRole('button', { name: 'Salvar itens' }).click();
@@ -324,4 +330,50 @@ test('etapas, filtros ativos, busca pelo cabeçalho, "como funciona" e sair', as
   if (isMobile) { await page.getByRole('button', { name: 'Menu' }).click(); await page.getByRole('navigation', { name: 'Mais opções' }).getByRole('button', { name: 'Sair' }).click(); }
   else await page.getByRole('navigation', { name: 'Sua conta' }).getByRole('button', { name: 'Sair' }).click();
   await expect(page.getByRole('link', { name: 'Entrar', exact: true }).first()).toBeVisible();
+});
+
+test('ISBN preenche os dados e a capa, sem apagar o que a pessoa escreveu', async ({ page }) => {
+  const u = await newUser('Iara Vende'), admin = await newAdmin(), k = id();
+  const listed = newIsbn(), known = newIsbn(), unknown = newIsbn();
+  const { data: s } = await service.from('schools').insert({ slug: `escola-isbn-${k}`, name: `Escola ISBN ${k}`, network: 'particular', grades: ['7-ano'] }).select('id').single().throwOnError();
+  try {
+    const { data: l } = await admin.db.from('school_lists').insert({ school_id: s!.id, school_year: 2027, grade: '7-ano', is_published: true, source_url: 'https://escola.exemplo/lista.pdf', last_verified_at: '2026-12-22' }).select('id').single().throwOnError();
+    await admin.db.rpc('admin_replace_items', { p_list: l!.id, p_items: [{ kind: 'livro', title: `Ciências da Lista ${k}`, publisher: 'Editora da Lista', isbn: listed, subject: 'Ciências' }] }).throwOnError();
+    await page.route('**/api/isbn/*', (r) => r.request().url().endsWith(known)
+      ? r.fulfill({ json: { title: `Dom Casmurro ${k}`, author: 'Machado de Assis', publisher: 'Ática', subjects: ['Literatura brasileira'], cover: true } })
+      : r.fulfill({ status: 404, json: {} }));
+    await page.route('**/api/capa/*', async (r) => r.fulfill({ contentType: 'image/png', body: (await photo('teal')).buffer }));
+    await login(page, u, '/anunciar');
+    const field = (n: string) => page.getByRole('textbox', { name: n });
+
+    await field('ISBN').fill(known.replace(/^(...)(..)(.*)(.)$/, '$1-$2-$3-$4'));
+    await expect(page.getByText(`Encontramos “Dom Casmurro ${k}”`)).toBeVisible();
+    await expect(field('Título')).toHaveValue(`Dom Casmurro ${k}`);
+    await expect(field('Autor')).toHaveValue('Machado de Assis');
+    await expect(page.getByLabel('Categoria')).toHaveValue('literatura');
+    await expect(page.getByRole('img', { name: 'Foto 1' })).toBeVisible();
+
+    // Outro livro: troca o que veio da busca, sai a capa anterior e fica o que a pessoa escreveu
+    await field('Autor').fill('Autora que eu escrevi');
+    await field('ISBN').fill(listed);
+    await expect(field('Título')).toHaveValue(`Ciências da Lista ${k}`);
+    await expect(field('Editora')).toHaveValue('Editora da Lista');
+    await expect(field('Autor')).toHaveValue('Autora que eu escrevi');
+    await expect(page.getByLabel('Série')).toHaveValue('7-ano');
+    await expect(page.getByLabel('Categoria')).toHaveValue('didatico');
+    await expect(page.getByRole('img', { name: 'Foto 1' })).toBeHidden();
+    await expect(page.getByText('Não achamos a capa')).toBeVisible();
+
+    await field('ISBN').fill(unknown);
+    await expect(page.getByText('Não encontramos este ISBN')).toBeVisible();
+    await expect(field('Título')).toHaveValue('');
+
+    await field('ISBN').fill(known);
+    await expect(page.getByRole('img', { name: 'Foto 1' })).toBeVisible();
+    await page.getByRole('radio', { name: /Ótimo/ }).check();
+    await page.getByLabel('Preço').fill('20');
+    await page.getByRole('button', { name: 'Publicar anúncio' }).click();
+    await expect(page).toHaveURL(/\/livro\/dom-casmurro-/);
+    await expect(page.getByText('Capa de catálogo, não é foto do exemplar.')).toBeVisible();
+  } finally { await service.from('schools').delete().eq('id', s!.id); }
 });

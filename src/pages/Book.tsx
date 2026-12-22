@@ -7,6 +7,7 @@ import { loginPath, useAuth } from '../lib/auth';
 import { CATEGORIES, CONDITIONS, REPORT_REASONS, gradeLabel } from '../lib/constants';
 import { ago, date, money } from '../lib/format';
 import { db, errorText, photoUrl, run, thumbUrl } from '../lib/supabase';
+import { isCatalog } from '../lib/images';
 import type { Listing } from '../lib/types';
 
 export default function Book() {
@@ -69,6 +70,7 @@ function BookView({ b }: { b: Listing }) {
       <article className="detail">
         <div className="gallery" onTouchStart={(e) => { touch.current = e.touches.length === 1 ? e.touches[0].clientX : undefined; }} onTouchEnd={(e) => swipe(e.changedTouches[0].clientX)}>
           {main && <a href={photoUrl(main.path)} target="_blank" rel="noopener" aria-label="Abrir foto em tamanho maior"><img src={photoUrl(main.path)} alt={`Foto ${photo + 1} do livro ${b.title}`} width={900} height={1200} /></a>}
+          {main && isCatalog(main.path) && <p className="photo-note">Capa de catálogo, não é foto do exemplar.{b.listing_photos.every((p) => isCatalog(p.path)) && ' Peça fotos a quem vende antes de combinar.'}</p>}
           {b.listing_photos.length > 1 && <div className="thumbs">{b.listing_photos.map((p, i) => <button key={p.path} aria-label={`Ver foto ${i + 1}`} aria-pressed={i === photo} onClick={() => setPhoto(i)}><img src={thumbUrl(p.path)} alt="" loading="lazy" width={72} height={96} /></button>)}</div>}
         </div>
         <div className="detail-text">
