@@ -7,8 +7,8 @@ export interface Found { title: string; author: string; publisher: string; subje
 type Raw = Partial<Found> | null;
 const FAIL = Symbol('falha');
 
-const get = (url: string, type: string) => fetch(url, {
-  headers: { Accept: type, 'User-Agent': 'Mozilla/5.0 (compatible; livros-usados)' }, signal: AbortSignal.timeout(6000),
+const get = (url: string, type: string, wait = 6000) => fetch(url, {
+  headers: { Accept: type, 'User-Agent': 'Mozilla/5.0 (compatible; livros-usados)' }, signal: AbortSignal.timeout(wait),
   cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 604800, '404': 86400, '500-599': 0 } },
 } as RequestInit);
 
@@ -46,26 +46,52 @@ export function fromStore(d: any, isbn: string): Raw {
   return null;
 }
 /** A Editora do Brasil não tem busca por ISBN: capas das páginas dela que trazem o ISBN do livro, conferidas em 22/12/2026. */
-const EDITORA_DO_BRASIL: Record<string, string> = {
-  '9788510104678': '2026/08/4-INHIS_M26_LE_capa_PF_150dpi.jpg',
-  '9788510104630': '2026/08/6-INFIL_M26_LE_capa_PF_150dpi.jpg',
-  '9788510104616': '2026/08/7-INSOC_M26_LE_capa_PF_150dpi.jpg',
-  '9788510100618': '2025/06/mockup_conexoes_e_vivencias_comp_lp6.png',
-  '9788510100632': '2025/06/mockup_conexoes_e_vivencias_comp_lp7.png',
-  '9788510100601': '2025/06/mockup_conexoes_e_vivencias_comp_lp8.png',
-  '9788510100588': '2025/06/mockup_conexoes_e_vivencias_comp_lp9.png',
-  '9788510090582': '2023/08/Amplitude-HISTORIA_6oAno.png',
-  '9788510090131': '2023/08/Amplitude-HISTORIA_7oAno.png',
-  '9788510089432': '2023/08/Amplitude-HISTORIA_8oAno.png',
-  '9788510089401': '2023/08/Amplitude-HISTORIA_9oAno.png',
-  '9788510089678': '2023/08/BMQ_GEOGRAFIA_4oAno_650x810.jpg',
-  '9788510089647': '2023/08/BMQ_GEOGRAFIA_5oAno_650x810-1.jpg',
+/** Capas conferidas uma a uma pelo ISBN, para livros que as livrarias consultadas ao vivo não têm. */
+const KNOWN: Record<string, string> = {
+  '9788510104678': 'https://www.editoradobrasil.com.br/wp-content/uploads/2026/08/4-INHIS_M26_LE_capa_PF_150dpi.jpg',
+  '9788510104630': 'https://www.editoradobrasil.com.br/wp-content/uploads/2026/08/6-INFIL_M26_LE_capa_PF_150dpi.jpg',
+  '9788510104616': 'https://www.editoradobrasil.com.br/wp-content/uploads/2026/08/7-INSOC_M26_LE_capa_PF_150dpi.jpg',
+  '9788510100618': 'https://www.editoradobrasil.com.br/wp-content/uploads/2025/06/mockup_conexoes_e_vivencias_comp_lp6.png',
+  '9788510100632': 'https://www.editoradobrasil.com.br/wp-content/uploads/2025/06/mockup_conexoes_e_vivencias_comp_lp7.png',
+  '9788510100601': 'https://www.editoradobrasil.com.br/wp-content/uploads/2025/06/mockup_conexoes_e_vivencias_comp_lp8.png',
+  '9788510100588': 'https://www.editoradobrasil.com.br/wp-content/uploads/2025/06/mockup_conexoes_e_vivencias_comp_lp9.png',
+  '9788510090582': 'https://www.editoradobrasil.com.br/wp-content/uploads/2023/08/Amplitude-HISTORIA_6oAno.png',
+  '9788510090131': 'https://www.editoradobrasil.com.br/wp-content/uploads/2023/08/Amplitude-HISTORIA_7oAno.png',
+  '9788510089432': 'https://www.editoradobrasil.com.br/wp-content/uploads/2023/08/Amplitude-HISTORIA_8oAno.png',
+  '9788510089401': 'https://www.editoradobrasil.com.br/wp-content/uploads/2023/08/Amplitude-HISTORIA_9oAno.png',
+  '9788510089678': 'https://www.editoradobrasil.com.br/wp-content/uploads/2023/08/BMQ_GEOGRAFIA_4oAno_650x810.jpg',
+  '9788510089647': 'https://www.editoradobrasil.com.br/wp-content/uploads/2023/08/BMQ_GEOGRAFIA_5oAno_650x810-1.jpg',
+  '9786557798287': 'https://scolados.vteximg.com.br/arquivos/ids/222554/capa.jpg',
+  '9786557798300': 'https://scolados.vteximg.com.br/arquivos/ids/222545/capa.jpg',
+  '9786588533031': 'https://scolados.vteximg.com.br/arquivos/ids/176713/capa.jpg',
+  '9786588533048': 'https://scolados.vteximg.com.br/arquivos/ids/176712/capa.jpg',
+  '9786588533086': 'https://scolados.vteximg.com.br/arquivos/ids/209442/capa.jpg',
+  '9786588533093': 'https://scolados.vteximg.com.br/arquivos/ids/221957/capa.jpg',
+  '9786588533291': 'https://scolados.vteximg.com.br/arquivos/ids/209441/capa.jpg',
+  '9786588533352': 'https://scolados.vteximg.com.br/arquivos/ids/225237/capa.jpg',
+  '9788516123239': 'https://scolados.vteximg.com.br/arquivos/ids/158144/capa.jpg',
+  '9788516134570': 'https://scolados.vteximg.com.br/arquivos/ids/223896/capa.jpg',
+  '9788516134587': 'https://scolados.vteximg.com.br/arquivos/ids/223898/capa.jpg',
+  '9788516134600': 'https://scolados.vteximg.com.br/arquivos/ids/222165/capa.jpg',
+  '9788516134617': 'https://scolados.vteximg.com.br/arquivos/ids/222180/capa.jpg',
+  '9788516134624': 'https://scolados.vteximg.com.br/arquivos/ids/222179/capa.jpg',
+  '9788552724575': 'https://scolados.vteximg.com.br/arquivos/ids/224513/capa.jpg',
+  '9788596051217': 'https://scolados.vteximg.com.br/arquivos/ids/225262/capa.jpg',
+  '9788596051231': 'https://scolados.vteximg.com.br/arquivos/ids/225264/capa.jpg',
+  '9788596052634': 'https://scolados.vteximg.com.br/arquivos/ids/225257/capa.jpg',
+  '9788596052658': 'https://scolados.vteximg.com.br/arquivos/ids/225261/capa.jpg',
+  '9788596052672': 'https://scolados.vteximg.com.br/arquivos/ids/225263/capa.jpg',
+  '9788516123215': 'https://www.richmond.com.br/data/files/6B/50/9A/F3/56114710C39A014728A808A8/capa_la_9ow1_460x620.jpg',
+  '9786588533420': 'https://img.travessa.com.br/livro/BA/1e/1e1d2297-32e6-4286-966a-1d165d0fadc1.jpg',
+  '9786557674932': 'https://imagens.disal.com.br/produtos/ampliada/8964394.jpg',
+  '9786557674970': 'https://imagens.disal.com.br/produtos/ampliada/8964424.jpg',
+  '9788552724469': 'https://www.acfdistribuidora.com.br/uploads/images/2026/10/12257-porjeto-presente-historia-geografia-ciencias-1-ano-1792690627.jpg',
+  '9786586833430': 'https://static.wixstatic.com/media/5a4139_b4356734932a470db708456bdeafefec~mv2.jpg/v1/fit/w_700,h_900,q_85/capa.jpg',
+  '9786586833409': 'https://static.wixstatic.com/media/5a4139_ecc2165c23144d689f2652f6a548a849~mv2.jpg/v1/fit/w_700,h_900,q_85/capa.jpg',
+  '9786586833362': 'https://static.wixstatic.com/media/5a4139_cdc5c62ede23432188cff9e93591e560~mv2.jpg/v1/fit/w_700,h_900,q_85/capa.jpg',
 };
 /** Capas guardadas por ISBN, sem dados do livro. Só entram quando as livrarias não têm a imagem. */
-export const byIsbn = (isbn: string) => [
-  ...(EDITORA_DO_BRASIL[isbn] ? [`https://www.editoradobrasil.com.br/wp-content/uploads/${EDITORA_DO_BRASIL[isbn]}`] : []),
-  `https://capas.leitura.com.br/600/${isbn}.jpg`,
-];
+export const byIsbn = (isbn: string) => [...(KNOWN[isbn] ? [KNOWN[isbn]] : []), `https://capas.leitura.com.br/600/${isbn}.jpg`];
 const STORES = ['www.martinsfontespaulista.com.br', 'www.livrariadavila.com.br', 'www.livrariascuritiba.com.br'];
 
 async function ask(url: string, read: (r: Response) => Promise<Raw>): Promise<Raw | typeof FAIL> {
@@ -96,7 +122,7 @@ export async function lookup(isbn: string): Promise<Found | null | 'falha'> {
 export async function cover(urls: string[]): Promise<Response | null> {
   for (const u of urls) {
     try {
-      const r = await get(u, 'image/*');
+      const r = await get(u, 'image/*', 12000);
       const type = r.headers.get('Content-Type')?.split(';')[0] ?? '';
       if (!r.ok || !/^image\/(jpeg|png|webp)$/.test(type)) continue;
       const body = await r.arrayBuffer();

@@ -64,6 +64,7 @@ describe('livro pelo ISBN', () => {
     expect(fromBrasil({ title: 'DOM CASMURRO', subtitle: null, authors: ['ASSIS, MACHADO DE'], publisher: 'EDITORA ATICA LTDA', subjects: ['Literatura'], cover_url: null })).toEqual({ title: 'Dom Casmurro', author: 'Machado de Assis', publisher: 'Editora Atica', subjects: ['Literatura'], covers: [] });
     expect(fromOpenLibrary({})).toBeNull();
     expect(byIsbn('9788510089678')[0]).toContain('BMQ_GEOGRAFIA_4oAno');
+    expect(byIsbn('9788516123215')).toEqual([expect.stringContaining('capa_la_9ow1'), 'https://capas.leitura.com.br/600/9788516123215.jpg']);
     expect(byIsbn('9788508193103')).toEqual(['https://capas.leitura.com.br/600/9788508193103.jpg']);
     const kit = [{ productName: 'KIT TELÁRIS', items: [{ ean: '1', images: [{ imageUrl: 'https://a/kit.jpg' }] }] }];
     expect(fromStore(kit, '9788508193103')).toBeNull();
