@@ -45,6 +45,27 @@ export function fromStore(d: any, isbn: string): Raw {
   }
   return null;
 }
+/** A Editora do Brasil não tem busca por ISBN: capas das páginas dela que trazem o ISBN do livro, conferidas em 22/12/2026. */
+const EDITORA_DO_BRASIL: Record<string, string> = {
+  '9788510104678': '2026/08/4-INHIS_M26_LE_capa_PF_150dpi.jpg',
+  '9788510104630': '2026/08/6-INFIL_M26_LE_capa_PF_150dpi.jpg',
+  '9788510104616': '2026/08/7-INSOC_M26_LE_capa_PF_150dpi.jpg',
+  '9788510100618': '2025/06/mockup_conexoes_e_vivencias_comp_lp6.png',
+  '9788510100632': '2025/06/mockup_conexoes_e_vivencias_comp_lp7.png',
+  '9788510100601': '2025/06/mockup_conexoes_e_vivencias_comp_lp8.png',
+  '9788510100588': '2025/06/mockup_conexoes_e_vivencias_comp_lp9.png',
+  '9788510090582': '2023/08/Amplitude-HISTORIA_6oAno.png',
+  '9788510090131': '2023/08/Amplitude-HISTORIA_7oAno.png',
+  '9788510089432': '2023/08/Amplitude-HISTORIA_8oAno.png',
+  '9788510089401': '2023/08/Amplitude-HISTORIA_9oAno.png',
+  '9788510089678': '2023/08/BMQ_GEOGRAFIA_4oAno_650x810.jpg',
+  '9788510089647': '2023/08/BMQ_GEOGRAFIA_5oAno_650x810-1.jpg',
+};
+/** Capas guardadas por ISBN, sem dados do livro. Só entram quando as livrarias não têm a imagem. */
+export const byIsbn = (isbn: string) => [
+  ...(EDITORA_DO_BRASIL[isbn] ? [`https://www.editoradobrasil.com.br/wp-content/uploads/${EDITORA_DO_BRASIL[isbn]}`] : []),
+  `https://capas.leitura.com.br/600/${isbn}.jpg`,
+];
 const STORES = ['www.martinsfontespaulista.com.br', 'www.livrariadavila.com.br', 'www.livrariascuritiba.com.br'];
 
 async function ask(url: string, read: (r: Response) => Promise<Raw>): Promise<Raw | typeof FAIL> {
@@ -65,8 +86,9 @@ export async function lookup(isbn: string): Promise<Found | null | 'falha'> {
   ]);
   const ok = got.filter((x): x is Partial<Found> => Boolean(x) && x !== FAIL);
   const first = (k: 'title' | 'author' | 'publisher') => ok.map((x) => x[k]).find(Boolean) ?? '';
-  const covers = [...got.slice(3), ...got.slice(0, 3)].filter((x): x is Partial<Found> => Boolean(x) && x !== FAIL).flatMap((x) => x.covers ?? []).filter((u) => u.startsWith('https://'));
-  if (!first('title') && !covers.length) return got.every((x) => x === FAIL) ? 'falha' : null;
+  const from = (xs: (typeof got)[number][]) => xs.flatMap((x) => (x && x !== FAIL ? x.covers ?? [] : [])).filter((u) => u.startsWith('https://'));
+  const covers = [...from(got.slice(3)), ...byIsbn(isbn), ...from(got.slice(0, 3))];
+  if (!ok.length) return got.every((x) => x === FAIL) ? 'falha' : null;
   return { title: first('title'), author: first('author'), publisher: first('publisher'), subjects: [...new Set(ok.flatMap((x) => x.subjects ?? []))].slice(0, 20), covers };
 }
 

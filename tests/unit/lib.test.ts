@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isbn13, parseMoney, parseWhatsapp, safePath } from '../../src/lib/format';
 import { parseItems } from '../../src/lib/importItems';
 import { categoryOf, combine, gradeIn } from '../../src/lib/bookInfo';
-import { fromBrasil, fromGoogle, fromOpenLibrary, fromStore } from '../../functions/_isbn';
+import { byIsbn, fromBrasil, fromGoogle, fromOpenLibrary, fromStore } from '../../functions/_isbn';
 
 describe('formatos', () => {
   it('normaliza ISBN-10 e 13 e recusa inválidos', () => {
@@ -40,9 +40,9 @@ describe('importação de listas', () => {
 
 describe('livro pelo ISBN', () => {
   const row = (grade: string, over = {}) => ({ title: 'Teláris Matemática - 6º ano', author: null, publisher: 'Ática', subject: 'Matemática', school_lists: { grade, school_year: 2027 }, ...over });
-  const ext = { title: 'TELARIS', author: 'Luiz Roberto Dante', publisher: 'Editora Ática', subjects: ['Ensino Fundamental'], cover: true };
+  const ext = { title: 'TELARIS', author: 'Luiz Roberto Dante', publisher: 'Editora Ática', subjects: ['Ensino Fundamental'] };
   it('dá preferência às listas das escolas e completa com a base externa', () => {
-    expect(combine([row('6-ano')], ext)).toMatchObject({ title: 'Teláris Matemática - 6º ano', author: 'Luiz Roberto Dante', publisher: 'Ática', category: 'didatico', grade: '6-ano', cover: true });
+    expect(combine([row('6-ano')], ext)).toMatchObject({ title: 'Teláris Matemática - 6º ano', author: 'Luiz Roberto Dante', publisher: 'Ática', category: 'didatico', grade: '6-ano' });
     expect(combine([], null)).toBeNull();
   });
   it('não escolhe a série quando o livro serve a várias', () => {
@@ -63,6 +63,8 @@ describe('livro pelo ISBN', () => {
   it('interpreta as respostas das bases', () => {
     expect(fromBrasil({ title: 'DOM CASMURRO', subtitle: null, authors: ['ASSIS, MACHADO DE'], publisher: 'EDITORA ATICA LTDA', subjects: ['Literatura'], cover_url: null })).toEqual({ title: 'Dom Casmurro', author: 'Machado de Assis', publisher: 'Editora Atica', subjects: ['Literatura'], covers: [] });
     expect(fromOpenLibrary({})).toBeNull();
+    expect(byIsbn('9788510089678')[0]).toContain('BMQ_GEOGRAFIA_4oAno');
+    expect(byIsbn('9788508193103')).toEqual(['https://capas.leitura.com.br/600/9788508193103.jpg']);
     const kit = [{ productName: 'KIT TELÁRIS', items: [{ ean: '1', images: [{ imageUrl: 'https://a/kit.jpg' }] }] }];
     expect(fromStore(kit, '9788508193103')).toBeNull();
     expect(fromStore([...kit, { productName: 'TELÁRIS GEOGRAFIA', items: [{ ean: '9788508193103', images: [{ imageUrl: 'https://a/1.jpg' }] }] }], '9788508193103')).toEqual({ title: 'Teláris Geografia', covers: ['https://a/1.jpg'] });

@@ -348,9 +348,11 @@ test('ISBN preenche os dados e a capa, sem apagar o que a pessoa escreveu', asyn
     const { data: l } = await admin.db.from('school_lists').insert({ school_id: s!.id, school_year: 2027, grade: '7-ano', is_published: true, source_url: 'https://escola.exemplo/lista.pdf', last_verified_at: '2026-12-22' }).select('id').single().throwOnError();
     await admin.db.rpc('admin_replace_items', { p_list: l!.id, p_items: [{ kind: 'livro', title: `Ciências da Lista ${k}`, publisher: 'Editora da Lista', isbn: listed, subject: 'Ciências' }] }).throwOnError();
     await page.route('**/api/isbn/*', (r) => r.request().url().endsWith(known)
-      ? r.fulfill({ json: { title: `Dom Casmurro ${k}`, author: 'Machado de Assis', publisher: 'Ática', subjects: ['Literatura brasileira'], cover: true } })
+      ? r.fulfill({ json: { title: `Dom Casmurro ${k}`, author: 'Machado de Assis', publisher: 'Ática', subjects: ['Literatura brasileira'] } })
       : r.fulfill({ status: 404, json: {} }));
-    await page.route('**/api/capa/*', async (r) => r.fulfill({ contentType: 'image/png', body: (await photo('teal')).buffer }));
+    await page.route('**/api/capa/*', async (r) => r.request().url().endsWith(known)
+      ? r.fulfill({ contentType: 'image/png', body: (await photo('teal')).buffer })
+      : r.fulfill({ status: 404, json: {} }));
     await login(page, u, '/anunciar');
     const field = (n: string) => page.getByRole('textbox', { name: n });
 

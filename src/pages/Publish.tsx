@@ -74,10 +74,10 @@ function Editor({ listing }: { listing?: Listing }) {
         setErrors((x) => ({ ...x, ...Object.fromEntries(fresh.filter((k) => b[k]).map((k) => [k, ''])) }));
         const several = !b.grade && b.grades.length > 1 ? ` É usado em ${b.grades.map(gradeLabel).join(', ')}: escolha a série.` : '';
         const text = b.title ? `Encontramos “${b.title}”. Confira os dados antes de publicar.${several}` : 'Encontramos só a capa. Preencha os outros dados.';
-        setFound(b.cover ? `${text} Buscando a capa…` : text);
-        const file = b.cover ? await findCover(code) : null;
+        setFound(`${text} Buscando a capa…`);
+        const file = await findCover(code);
         if (!live) return;
-        setFound(file || !b.title ? text : `${text} Não achamos a capa: tire uma foto dela.`);
+        setFound(file ? text : b.title ? `${text} Não achamos a capa: tire uma foto dela.` : 'Não encontramos este ISBN. Confira os números ou preencha os dados abaixo.');
         if (file) setPhotos((x) => { if (x.length) return x; const url = URL.createObjectURL(file); urls.current.push(url); return [{ key: crypto.randomUUID(), file, url, catalog: true }]; });
       } catch { if (live) setFound('A busca pelo ISBN não respondeu. Preencha os dados abaixo.'); }
     }, 400);

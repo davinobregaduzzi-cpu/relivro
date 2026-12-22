@@ -6,5 +6,5 @@ export const onRequestGet: PagesFunction = async ({ params }) => {
   const b = await lookup(isbn);
   if (b === 'falha') return json({ erro: 'As bases de livros não responderam' }, 503);
   if (!b) return json({ erro: 'Livro não encontrado' }, 404);
-  return json({ title: b.title, author: b.author, publisher: b.publisher, subjects: b.subjects, cover: b.covers.length > 0 });
+  return json({ title: b.title, author: b.author, publisher: b.publisher, subjects: b.subjects });
 };

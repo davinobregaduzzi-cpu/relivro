@@ -1,9 +1,9 @@
 import { GRADES } from './constants';
 import { db } from './supabase';
 
-export interface External { title: string; author: string; publisher: string; subjects: string[]; cover: boolean }
+export interface External { title: string; author: string; publisher: string; subjects: string[] }
 export interface ListRow { title: string; author: string | null; publisher: string | null; subject: string | null; school_lists: { grade: string; school_year: number } }
-export interface BookInfo { title: string; author: string; publisher: string; category: string; grade: string; grades: string[]; cover: boolean }
+export interface BookInfo { title: string; author: string; publisher: string; category: string; grade: string; grades: string[] }
 
 const plain = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -39,7 +39,7 @@ export function combine(rows: ListRow[], ext: External | null): BookInfo | null 
   return {
     title: title.slice(0, 200), author: pick('author').slice(0, 200), publisher: pick('publisher').slice(0, 120),
     category: categoryOf(title, subjects, rows.length > 0), grades,
-    grade: grades.length ? (grades.length === 1 ? grades[0] : gradeIn(title)) : gradeIn([title, ...subjects].join(' | ')), cover: Boolean(ext?.cover),
+    grade: grades.length ? (grades.length === 1 ? grades[0] : gradeIn(title)) : gradeIn([title, ...subjects].join(' | ')),
   };
 }
 
