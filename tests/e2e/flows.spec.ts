@@ -62,6 +62,29 @@ test('cadastro, confirmação por e-mail, saída e recuperação de senha', asyn
   await expect(page.getByRole('heading', { name: 'Minha conta' })).toBeVisible();
 });
 
+test('entrar com link por e-mail, sem senha e sem criar conta nova', async ({ page }) => {
+  const user = await newUser('Clara Link'), stranger = `${id()}@teste.local`;
+  const ask = async (email: string) => {
+    await page.goto('/entrar?volta=/conta');
+    await page.getByLabel('E-mail').fill(email);
+    await page.getByRole('button', { name: 'Receber link por e-mail' }).click();
+    await expect(page.getByLabel('E-mail')).toHaveValue(email);
+    await page.getByRole('button', { name: 'Enviar link' }).click();
+    await expect(page.getByText(`Se houver uma conta com ${email}`)).toBeVisible();
+  };
+  await ask(stranger);
+  await ask(user.email);
+  const link = await mailLink(user.email);
+  await page.goto(link);
+  await expect(page.getByRole('heading', { name: 'Minha conta' })).toBeVisible();
+  await expect(page.getByLabel('Nome')).toHaveValue('Clara Link');
+  const { total } = await (await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:${stranger}`)}`)).json().then((r) => ({ total: r.messages.length }));
+  expect(total).toBe(0);
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(link); // só vale uma vez
+  await expect(page.getByRole('alert')).toContainText('venceu ou já foi usado');
+});
+
 test('botão do Google leva ao Google com o retorno do Supabase', async ({ page }) => {
   let asked = '';
   page.on('request', (r) => { if (!asked && r.url().startsWith('https://accounts.google.com/')) asked = decodeURIComponent(r.url()); });

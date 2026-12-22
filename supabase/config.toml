@@ -22,6 +22,10 @@ content_path = "./supabase/templates/confirmacao.html"
 subject = "Crie uma nova senha no ReLivro"
 content_path = "./supabase/templates/recuperacao.html"
 
+[auth.email.template.magic_link]
+subject = "Seu link para entrar no ReLivro"
+content_path = "./supabase/templates/acesso.html"
+
 [auth.email.template.email_change]
 subject = "Confirme seu novo e-mail no ReLivro"
 content_path = "./supabase/templates/troca-email.html"

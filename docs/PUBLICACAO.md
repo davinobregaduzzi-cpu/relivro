@@ -38,7 +38,7 @@ Sem SMTP próprio, o Supabase só entrega mensagens para membros da equipe do pr
 
 1. Crie uma conta no serviço de e-mail e valide o remetente ou o domínio.
 2. No Supabase, em **Authentication > Emails > SMTP Settings**, preencha servidor, porta, usuário e senha.
-3. Em **Templates**, cole os modelos em português de `supabase/templates/`: `confirmacao.html` em *Confirm signup*, `recuperacao.html` em *Reset password* e `troca-email.html` em *Change email address*. Os assuntos estão em `supabase/config.toml`.
+3. Em **Templates**, cole os modelos em português de `supabase/templates/`: `confirmacao.html` em *Confirm signup*, `acesso.html` em *Magic link*, `recuperacao.html` em *Reset password* e `troca-email.html` em *Change email address*. Os assuntos estão em `supabase/config.toml`.
 4. O limite inicial é de 30 e-mails por hora. Ajuste em **Authentication > Rate Limits** antes de divulgar o site.
 
 ## 4. Login com Google
