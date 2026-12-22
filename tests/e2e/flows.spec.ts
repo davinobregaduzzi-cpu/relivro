@@ -136,6 +136,14 @@ test('publicar com fotos, editar, pausar, vender, reativar e excluir', async ({ 
   const { data: files } = await service.storage.from('fotos').list(`${u.id}/${(await service.from('listings').select('id').eq('seller_id', u.id).single()).data!.id}`);
   expect(files).toHaveLength(4); // duas fotos e duas miniaturas
 
+  await page.getByRole('button', { name: 'Marcar como vendido' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Marcar como vendido' }).click();
+  await expect(page.getByText('Este livro foi vendido')).toBeVisible();
+  const search = await u.db.rpc('search_listings', { p_query: title });
+  expect(search.data).toEqual([]); // vendido sai da busca
+  await page.getByRole('button', { name: 'Reativar anúncio' }).click();
+  await expect(page.getByText('Este livro foi vendido')).toBeHidden();
+
   await page.getByRole('link', { name: 'Editar anúncio' }).click();
   await page.getByLabel('Preço').fill('40');
   await page.getByRole('button', { name: 'Tirar foto 2' }).click();

@@ -54,12 +54,34 @@ export async function findBook(isbn: string): Promise<BookInfo | null> {
   return combine(rows, ext.status === 'fulfilled' ? ext.value : null);
 }
 
+/** Área que não é margem branca. null se não houver margem que valha cortar. */
+function trim(bmp: ImageBitmap) {
+  const { width: w, height: h } = bmp, c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const ctx = c.getContext('2d', { willReadFrequently: true })!;
+  ctx.drawImage(bmp, 0, 0);
+  const px = ctx.getImageData(0, 0, w, h).data;
+  let l = w, t = h, r = -1, b = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    if (px[i + 3] > 20 && Math.min(px[i], px[i + 1], px[i + 2]) < 235) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y; }
+  }
+  const box = { x: l, y: t, w: r - l + 1, h: b - t + 1 };
+  return box.w >= 90 && box.h >= 120 && (box.w < w * 0.96 || box.h < h * 0.96) ? box : null;
+}
+
 export async function findCover(isbn: string): Promise<File | null> {
   try {
     const r = await fetch(`/api/capa/${isbn}`, { signal: AbortSignal.timeout(15000) });
     if (!r.ok) return null;
-    const blob = await r.blob(), bmp = await createImageBitmap(blob), ok = bmp.width >= 90 && bmp.height >= 120;
-    bmp.close();
-    return ok ? new File([blob], 'capa', { type: blob.type }) : null;
+    const blob = await r.blob(), bmp = await createImageBitmap(blob);
+    const { width: w, height: h } = bmp;
+    if (w < 90 || h < 120) return null;
+    const cutBox = trim(bmp); // vitrines põem a capa sobre fundo branco; capa branca com margem pequena fica como está
+    const box = cutBox && (w / h > 0.85 || (cutBox.w < w * 0.7 && cutBox.h < h * 0.8)) ? cutBox : null;
+    if (!box) return new File([blob], 'capa', { type: blob.type });
+    const c = Object.assign(document.createElement('canvas'), { width: box.w, height: box.h });
+    c.getContext('2d')!.drawImage(bmp, -box.x, -box.y);
+    const cut = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/png'));
+    return new File([cut ?? blob], 'capa', { type: (cut ?? blob).type });
   } catch { return null; }
 }

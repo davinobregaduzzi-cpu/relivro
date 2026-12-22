@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BookEntry, FavoriteButton, Initial } from '../components/Books';
 import { Dialog, Empty, Failure, Field, Loading, useFeedback, useMeta } from '../components/ui';
+import { useStatus } from '../components/useStatus';
 import { track, useListing, useSearch } from '../lib/api';
 import { loginPath, useAuth } from '../lib/auth';
 import { CATEGORIES, CONDITIONS, REPORT_REASONS, gradeLabel } from '../lib/constants';
@@ -30,6 +31,7 @@ function BookView({ b }: { b: Listing }) {
   const [photo, setPhoto] = useState(0);
   const [busy, setBusy] = useState(false);
   const [reporting, setReporting] = useState(false);
+  const st = useStatus();
   const own = session?.user.id === b.seller_id;
   const more = useSearch({ p_seller: b.seller_id, p_limit: 5 });
   const others = more.data?.filter((o) => o.id !== b.id).slice(0, 4) ?? [];
@@ -78,7 +80,7 @@ function BookView({ b }: { b: Listing }) {
           {b.author && <p className="detail-by">{b.author}</p>}
           <p className="detail-price">{money(b.price_cents)}</p>
           <div className="actions">
-            {own ? <Link className="btn" to={`/anunciar/${b.slug}`}>Editar anúncio</Link> : b.status === 'ativo' && <div className="buy"><strong aria-hidden="true">{money(b.price_cents)}</strong><button className="btn btn-green" onClick={contact} disabled={busy}>{busy ? 'Abrindo…' : session ? 'Chamar no WhatsApp' : 'Entrar para chamar no WhatsApp'}</button></div>}
+            {own ? <>{b.status === 'ativo' ? <button className="btn btn-sell" disabled={Boolean(st.busy)} onClick={() => st.sell(b)}>Marcar como vendido</button> : b.status !== 'removido' && <button className="btn btn-sell" disabled={Boolean(st.busy)} onClick={() => st.reopen(b)}>Reativar anúncio</button>}{b.status !== 'removido' && <Link className="btn btn-line" to={`/anunciar/${b.slug}`}>Editar anúncio</Link>}</> : b.status === 'ativo' && <div className="buy"><strong aria-hidden="true">{money(b.price_cents)}</strong><button className="btn btn-green" onClick={contact} disabled={busy}>{busy ? 'Abrindo…' : session ? 'Chamar no WhatsApp' : 'Entrar para chamar no WhatsApp'}</button></div>}
             {!own && <FavoriteButton id={b.id} title={b.title} wide />}
             <button className="btn btn-line" onClick={share}>Compartilhar</button>
           </div>

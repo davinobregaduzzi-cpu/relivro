@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isbn13, parseMoney, parseWhatsapp, safePath } from '../../src/lib/format';
 import { parseItems } from '../../src/lib/importItems';
 import { categoryOf, combine, gradeIn } from '../../src/lib/bookInfo';
-import { fromBrasil, fromGoogle, fromOpenLibrary } from '../../functions/_isbn';
+import { fromBrasil, fromGoogle, fromOpenLibrary, fromStore } from '../../functions/_isbn';
 
 describe('formatos', () => {
   it('normaliza ISBN-10 e 13 e recusa inválidos', () => {
@@ -63,6 +63,9 @@ describe('livro pelo ISBN', () => {
   it('interpreta as respostas das bases', () => {
     expect(fromBrasil({ title: 'DOM CASMURRO', subtitle: null, authors: ['ASSIS, MACHADO DE'], publisher: 'EDITORA ATICA LTDA', subjects: ['Literatura'], cover_url: null })).toEqual({ title: 'Dom Casmurro', author: 'Machado de Assis', publisher: 'Editora Atica', subjects: ['Literatura'], covers: [] });
     expect(fromOpenLibrary({})).toBeNull();
+    const kit = [{ productName: 'KIT TELÁRIS', items: [{ ean: '1', images: [{ imageUrl: 'https://a/kit.jpg' }] }] }];
+    expect(fromStore(kit, '9788508193103')).toBeNull();
+    expect(fromStore([...kit, { productName: 'TELÁRIS GEOGRAFIA', items: [{ ean: '9788508193103', images: [{ imageUrl: 'https://a/1.jpg' }] }] }], '9788508193103')).toEqual({ title: 'Teláris Geografia', covers: ['https://a/1.jpg'] });
     expect(fromGoogle('var _GBSBookInfo = {"ISBN:1":{"thumbnail_url":"https://books.google.com/books/content?id\\u003dA\\u0026zoom=5\\u0026edge=curl"}};')?.covers).toHaveLength(1);
   });
 });

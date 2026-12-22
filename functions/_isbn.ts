@@ -1,5 +1,6 @@
 // Identifica um livro pelo ISBN em fontes públicas e gratuitas, sem chave:
 // BrasilAPI (Câmara Brasileira do Livro e Mercado Editorial), Open Library e Google Livros (só a capa).
+// As capas de didáticos vêm da busca pública de livrarias, que as outras bases quase não cobrem.
 import { isbn13 } from '../src/lib/format';
 
 export interface Found { title: string; author: string; publisher: string; subjects: string[]; covers: string[] }
@@ -36,6 +37,16 @@ export function fromGoogle(text: string): Raw {
   return url ? { covers: [(JSON.parse(`"${url}"`) as string).replace(/^http:/, 'https:').replace(/&edge=curl/, '').replace(/zoom=\d/, 'zoom=1') + '&fife=w600'] } : null;
 }
 
+/** Vitrine de livrarias (VTEX). Só vale o item com exatamente este ISBN, para não pegar kits nem outra edição. */
+export function fromStore(d: any, isbn: string): Raw {
+  for (const p of list(d) as any[]) {
+    const it = (list(p?.items) as any[]).find((x) => String(x?.ean) === isbn);
+    if (it) return { title: tidy(p.productName), covers: list(it.images).map((x: any) => String(x?.imageUrl ?? '')).filter(Boolean).slice(0, 1) };
+  }
+  return null;
+}
+const STORES = ['www.martinsfontespaulista.com.br', 'www.livrariadavila.com.br', 'www.livrariascuritiba.com.br'];
+
 async function ask(url: string, read: (r: Response) => Promise<Raw>): Promise<Raw | typeof FAIL> {
   try {
     const r = await get(url, 'application/json');
@@ -50,11 +61,12 @@ export async function lookup(isbn: string): Promise<Found | null | 'falha'> {
     ask(`https://brasilapi.com.br/api/isbn/v1/${isbn}`, async (r) => fromBrasil(await r.json())),
     ask(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&jscmd=data&format=json`, async (r) => fromOpenLibrary(await r.json())),
     ask(`https://books.google.com/books?bibkeys=ISBN:${isbn}&jscmd=viewapi`, async (r) => fromGoogle(await r.text())),
+    ...STORES.map((h) => ask(`https://${h}/api/catalog_system/pub/products/search?fq=alternateIds_Ean:${isbn}`, async (r) => fromStore(await r.json(), isbn))),
   ]);
   const ok = got.filter((x): x is Partial<Found> => Boolean(x) && x !== FAIL);
   const first = (k: 'title' | 'author' | 'publisher') => ok.map((x) => x[k]).find(Boolean) ?? '';
-  const covers = ok.flatMap((x) => x.covers ?? []).filter((u) => u.startsWith('https://'));
-  if (!first('title') && !covers.length) return got.slice(0, 2).every((x) => x === FAIL) ? 'falha' : null;
+  const covers = [...got.slice(3), ...got.slice(0, 3)].filter((x): x is Partial<Found> => Boolean(x) && x !== FAIL).flatMap((x) => x.covers ?? []).filter((u) => u.startsWith('https://'));
+  if (!first('title') && !covers.length) return got.every((x) => x === FAIL) ? 'falha' : null;
   return { title: first('title'), author: first('author'), publisher: first('publisher'), subjects: [...new Set(ok.flatMap((x) => x.subjects ?? []))].slice(0, 20), covers };
 }
 
