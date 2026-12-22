@@ -1,9 +1,10 @@
+import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Field, Loading, useMeta } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { safePath } from '../lib/format';
-import { db, errorText } from '../lib/supabase';
+import { db, errorText, googleEnabled } from '../lib/supabase';
 
 type Mode = 'entrar' | 'cadastrar' | 'recuperar';
 const TITLE: Record<Mode, string> = { entrar: 'Entrar', cadastrar: 'Criar conta', recuperar: 'Recuperar senha' };
@@ -22,6 +23,7 @@ export default function SignIn() {
   });
   const [sent, setSent] = useState('');
   const [busy, setBusy] = useState(false);
+  const withGoogle = useQuery({ queryKey: ['google'], queryFn: googleEnabled, staleTime: Infinity });
   useMeta(TITLE[mode]);
   useEffect(() => { if (session) nav(back, { replace: true }); }, [session, back, nav]);
   if (!ready || session) return <Loading />;
@@ -55,7 +57,7 @@ export default function SignIn() {
     <div className="wrap page auth">
       <h1>{TITLE[mode]}</h1>
       {sent ? <div className="notice"><p>{sent}</p><p>Não chegou? Veja a caixa de spam.</p><button className="linkish" onClick={() => go('entrar')}>Voltar para entrar</button></div> : <>
-        {mode !== 'recuperar' && <><button className="btn btn-line btn-google" onClick={google}>
+        {withGoogle.data && mode !== 'recuperar' && <><button className="btn btn-line btn-google" onClick={google}>
           <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.200-.2-1.700H9v3.300h4.800a4.100 4.100 0 0 1-1.800 2.700v2.200h2.900c1.700-1.600 2.700-3.900 2.700-6.500z"/><path fill="#34A853" d="M9 18c2.400 0 4.500-.8 6-2.200l-2.900-2.300a5.400 5.400 0 0 1-8.100-2.800H1v2.300A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M4 10.700a5.400 5.400 0 0 1 0-3.400V5H1a9 9 0 0 0 0 8.100z"/><path fill="#EA4335" d="M9 3.600c1.300 0 2.500.5 3.400 1.300L15 2.300A9 9 0 0 0 1 5l3 2.300a5.400 5.400 0 0 1 5-3.700z"/></svg>
           Continuar com Google</button><p className="or">ou use seu e-mail</p></>}
         <form onSubmit={submit}>

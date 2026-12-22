@@ -71,6 +71,15 @@ test('botão do Google leva ao Google com o retorno do Supabase', async ({ page 
   expect(asked).toContain('client_id=');
 });
 
+test('botão do Google some quando o provedor está desativado', async ({ page }) => {
+  await page.route('**/auth/v1/settings', (r) => r.fulfill({ json: { external: { google: false } }, headers: { 'Access-Control-Allow-Origin': '*' } }));
+  const settings = page.waitForResponse('**/auth/v1/settings');
+  await page.goto('/entrar');
+  await settings;
+  await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continuar com Google' })).toHaveCount(0);
+});
+
 test('publicar com fotos, editar, pausar, vender, reativar e excluir', async ({ page }) => {
   const u = await newUser('Vendedora', ''), title = `Matemática Teste ${id()}`;
   await login(page, u, '/anunciar');

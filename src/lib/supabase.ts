@@ -6,6 +6,12 @@ export const isConfigured = Boolean(url && key && !url.includes('SEU-PROJETO'));
 
 export const db = createClient(isConfigured ? url! : 'http://localhost', isConfigured ? key! : 'sem-chave');
 
+// O botão do Google só aparece depois que o provedor é ativado no Supabase.
+export const googleEnabled = async (): Promise<boolean> => {
+  const r = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key! } });
+  return r.ok && Boolean((await r.json()).external?.google);
+};
+
 export const photoUrl = (path: string) => db.storage.from('fotos').getPublicUrl(path).data.publicUrl;
 export const thumbPath = (path: string) => path.replace(/(\.\w+)$/, '-p$1');
 export const thumbUrl = (path: string) => photoUrl(thumbPath(path));
