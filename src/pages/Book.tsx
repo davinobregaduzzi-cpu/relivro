@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BookEntry, FavoriteButton } from '../components/Books';
 import { Dialog, Empty, Failure, Field, Loading, useFeedback, useMeta } from '../components/ui';
@@ -57,11 +57,16 @@ function BookView({ b }: { b: Listing }) {
     ['Categoria', CATEGORIES[b.category]], ['Conservação', `${CONDITIONS[b.condition].label}. ${CONDITIONS[b.condition].hint}.`],
   ];
   const main = b.listing_photos[photo];
+  const touch = useRef<number>(undefined);
+  const swipe = (x: number) => {
+    const d = x - (touch.current ?? x);
+    if (Math.abs(d) > 45) setPhoto(Math.min(b.listing_photos.length - 1, Math.max(0, photo + (d < 0 ? 1 : -1))));
+  };
   return (
     <div className="wrap page">
       {b.status !== 'ativo' && <p className="notice">{b.status === 'vendido' ? `Este livro foi vendido${b.sold_at ? ` em ${date(b.sold_at)}` : ''}.` : b.status === 'pausado' ? 'Este anúncio está pausado. Só você consegue vê-lo.' : `Este anúncio foi removido pela moderação. Motivo: ${b.removal_reason}`}</p>}
       <article className="detail">
-        <div className="gallery">
+        <div className="gallery" onTouchStart={(e) => { touch.current = e.touches.length === 1 ? e.touches[0].clientX : undefined; }} onTouchEnd={(e) => swipe(e.changedTouches[0].clientX)}>
           {main && <a href={photoUrl(main.path)} target="_blank" rel="noopener" aria-label="Abrir foto em tamanho maior"><img src={photoUrl(main.path)} alt={`Foto ${photo + 1} do livro ${b.title}`} width={900} height={1200} /></a>}
           {b.listing_photos.length > 1 && <div className="thumbs">{b.listing_photos.map((p, i) => <button key={p.path} aria-label={`Ver foto ${i + 1}`} aria-pressed={i === photo} onClick={() => setPhoto(i)}><img src={thumbUrl(p.path)} alt="" loading="lazy" width={72} height={96} /></button>)}</div>}
         </div>
@@ -70,7 +75,7 @@ function BookView({ b }: { b: Listing }) {
           {b.author && <p className="detail-by">{b.author}</p>}
           <p className="detail-price">{money(b.price_cents)}</p>
           <div className="actions">
-            {own ? <Link className="btn" to={`/anunciar/${b.slug}`}>Editar anúncio</Link> : b.status === 'ativo' && <button className="btn btn-green" onClick={contact} disabled={busy}>{busy ? 'Abrindo…' : session ? 'Chamar no WhatsApp' : 'Entrar para chamar no WhatsApp'}</button>}
+            {own ? <Link className="btn" to={`/anunciar/${b.slug}`}>Editar anúncio</Link> : b.status === 'ativo' && <div className="buy"><strong aria-hidden="true">{money(b.price_cents)}</strong><button className="btn btn-green" onClick={contact} disabled={busy}>{busy ? 'Abrindo…' : session ? 'Chamar no WhatsApp' : 'Entrar para chamar no WhatsApp'}</button></div>}
             {!own && <FavoriteButton id={b.id} title={b.title} wide />}
             <button className="btn btn-line" onClick={share}>Compartilhar</button>
           </div>

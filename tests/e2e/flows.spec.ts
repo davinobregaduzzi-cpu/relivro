@@ -255,3 +255,23 @@ test('páginas públicas não estouram a largura e rotas têm SEO', async ({ pag
   expect((await request.get('/livro/nao-existe-123')).status()).toBe(404);
   expect(await (await request.get('/sitemap.xml')).text()).toContain(l.slug);
 });
+
+test('no celular: barra de atalhos, filtros em tela cheia e WhatsApp sempre à vista', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Só no celular');
+  const seller = await newUser('Paula Vende'), buyer = await newUser('Igor Compra'), k = `m${id()}`;
+  const book = await newListing(seller, { title: `Celular ${k}`, price_cents: 5000, grade: '7-ano' });
+  await page.goto('/');
+  const bar = page.getByRole('navigation', { name: 'Atalhos' });
+  await bar.getByRole('link', { name: 'Listas' }).click();
+  await expect(page.getByRole('heading', { name: 'Listas escolares de Niterói' })).toBeVisible();
+  await page.goto(`/livros?q=${k}`);
+  await page.getByRole('button', { name: 'Filtros', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Fechar' })).toBeFocused();
+  await page.getByLabel('Preço máximo').fill('40'); // vale mesmo sem tocar em Aplicar
+  await page.getByRole('button', { name: /^Mostrar/ }).click();
+  await expect(page.getByText(`0 livros para “${k}”`)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Fechar' })).toBeHidden();
+  await login(page, buyer, `/livro/${book.slug}`);
+  await expect(page.getByRole('button', { name: 'Chamar no WhatsApp' })).toBeInViewport({ ratio: 1 });
+  await expect(bar).toBeHidden();
+});

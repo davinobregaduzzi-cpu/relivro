@@ -109,7 +109,7 @@ function Editor({ listing }: { listing?: Listing }) {
             {photos.map((p, i) => (
               <figure key={p.key}><img src={p.url} alt={`Foto ${i + 1}`} /><figcaption>{i === 0 ? <span>Capa</span> : <button type="button" className="linkish" onClick={() => makeCover(i)}>Usar como capa</button>}<button type="button" className="linkish" aria-label={`Tirar foto ${i + 1}`} onClick={() => setPhotos(photos.filter((x) => x.key !== p.key))}>Tirar</button></figcaption></figure>
             ))}
-            {photos.length < MAX && <label className="photo-add"><input type="file" accept="image/*" multiple aria-labelledby="fotos-l" aria-describedby="fotos-n" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} /><span>Adicionar fotos</span></label>}
+            {photos.length < MAX && <label className={photos.length ? 'photo-add' : 'photo-add photo-first'}><input type="file" accept="image/*" multiple aria-labelledby="fotos-l" aria-describedby="fotos-n" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} /><span>Adicionar fotos</span></label>}
           </div>
           <p className="field-note" id="fotos-n">{errors.photos || 'Até 6 fotos: capa, contracapa e páginas marcadas. A localização gravada na foto é apagada.'}</p>
         </div>

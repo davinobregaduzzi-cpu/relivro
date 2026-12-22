@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { SchoolPicker } from '../components/SchoolPicker';
 import { SuggestList } from '../components/SuggestList';
@@ -10,6 +10,16 @@ import { plural } from '../lib/format';
 export const stateText = (state: ListState, year: number | undefined, target: number) => ({
   atual: `Lista oficial de ${year}`, anterior: `Só lista de ${year}`, nao_encontrada: `Lista de ${target} não encontrada`, solicitar: 'Pedir à escola',
 })[state];
+const FEW = 8;
+/** Grupos longos mostram o começo; a busca e os filtros continuam valendo para todas as escolas. */
+function Group({ label, count, children }: { label: string; count: number; children: ReactNode[] }) {
+  const [all, setAll] = useState(false);
+  const long = count > FEW + 2;
+  return (
+    <section className="net"><h2>{label}</h2><ul className="school-rows">{long && !all ? children.slice(0, FEW) : children}</ul>
+      {long && !all && <button className="btn btn-line net-more" onClick={() => setAll(true)}>Mostrar as {count} escolas</button>}</section>
+  );
+}
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export default function Lists() {
@@ -35,8 +45,8 @@ export default function Lists() {
         </div>
         <p className="quiet" aria-live="polite">{plural(rows.length, 'escola', 'escolas')}. O ano letivo de referência é {target}.{unknown > 0 && ` Este filtro não inclui ${plural(unknown, 'escola', 'escolas')} sem etapa informada na fonte.`}</p>
         {rows.length ? groups.map(([label, g]) => g.length > 0 && (
-          <section key={label} className="net"><h2>{label}</h2><ul className="school-rows">{g.map(({ s, state, year }) => (
-            <li key={s.id}><Link to={`/listas/${s.slug}`}>{s.name}</Link><span>{s.neighborhood ?? 'Bairro não informado'}</span><span className={`state state-${state}`}>{stateText(state, year, target)}</span></li>))}</ul></section>))
+          <Group key={label} label={label} count={g.length}>{g.map(({ s, state, year }) => (
+            <li key={s.id}><Link to={`/listas/${s.slug}`}>{s.name}</Link><span>{s.neighborhood ?? 'Bairro não informado'}</span><span className={`state state-${state}`}>{stateText(state, year, target)}</span></li>))}</Group>))
           : <Empty title="Nenhuma escola encontrada">Confira a grafia ou limpe os filtros. Se a escola não está aqui, avise a equipe abaixo.</Empty>}
         <SuggestList target={target} />
       </>}

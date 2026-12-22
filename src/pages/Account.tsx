@@ -55,7 +55,7 @@ export default function Account() {
   };
   return (
     <div className="wrap page form-page">
-      <header><h1>Minha conta</h1><p>{session!.user.email}</p><p><Link to={`/vendedor/${uid}`}>Ver meu perfil público</Link></p><p><Link to="/nova-senha">Trocar senha</Link></p></header>
+      <header><h1>Minha conta</h1><p>{session!.user.email}</p><p className="account-links"><Link to="/meus-anuncios">Meus anúncios</Link><Link to="/favoritos">Favoritos</Link></p><p><Link to={`/vendedor/${uid}`}>Ver meu perfil público</Link></p><p><Link to="/nova-senha">Trocar senha</Link></p></header>
       <div>
         <form onSubmit={save}>
           <Field label="Nome" hint="Aparece nos seus anúncios">{(p) => <input {...p} name="name" defaultValue={q.data.name} required minLength={2} maxLength={80} />}</Field>

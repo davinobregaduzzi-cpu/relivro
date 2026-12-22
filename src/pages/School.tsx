@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { SuggestList } from '../components/SuggestList';
 import { Empty, Failure, Loading, useMeta } from '../components/ui';
@@ -31,12 +31,18 @@ function View({ s, target }: { s: School & { lists: SchoolList[] }; target: numb
   const list = options.find((l) => l.id === params.get('lista')) ?? options[0];
   const updated = s.lists.map((l) => l.last_verified_at).filter(Boolean).sort().at(-1) ?? s.verified_at;
   const pick = (p: Record<string, string>) => setParams(p, { preventScrollReset: true });
+  // No celular as séries ficam numa faixa: a escolhida precisa estar à vista.
+  const strip = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const on = strip.current?.querySelector<HTMLElement>('[aria-pressed=true]');
+    if (on) strip.current!.scrollLeft = on.offsetLeft - strip.current!.clientWidth / 2 + on.offsetWidth / 2;
+  }, [grade]);
   return (
     <div className="wrap page">
       <p className="crumb"><Link to="/listas">Listas escolares</Link></p>
       <header className="school-head">
         <h1>{s.name}</h1>
-        <dl className="facts">
+        <details className="school-facts" open={!matchMedia('(max-width: 52rem)').matches}><summary>Endereço, contato e fonte</summary><dl className="facts">
           <div><dt>Rede</dt><dd>{NETWORKS[s.network]}</dd></div>
           <div><dt>Endereço</dt><dd>{[s.address, s.neighborhood].filter(Boolean).join(', ') || 'Não informado na fonte consultada'}</dd></div>
           <div><dt>Atende</dt><dd>{s.stages.length ? (Object.keys(STAGES) as Stage[]).filter((x) => s.stages.includes(x)).map((x) => STAGES[x]).join(', ') : 'Não informado na fonte consultada'}</dd></div>
@@ -44,10 +50,10 @@ function View({ s, target }: { s: School & { lists: SchoolList[] }; target: numb
           {s.website && <div><dt>Site</dt><dd><a href={s.website} target="_blank" rel="noopener">{new URL(s.website).hostname.replace(/^www\./, '')}</a></dd></div>}
           {updated && <div><dt>Conferido em</dt><dd>{date(updated)}</dd></div>}
           {s.data_source_url && <div><dt>Dados da escola</dt><dd><a href={s.data_source_url} target="_blank" rel="noopener">Ver fonte</a></dd></div>}
-        </dl>
+        </dl></details>
       </header>
       <StatusNote s={s} state={state} year={year} target={target} />
-      {known.length > 0 && <nav className="grade-nav" aria-label="Escolha a série">{known.map((g) => <button key={g.id} className="chip" aria-pressed={g.id === grade} onClick={() => pick({ serie: g.id })}>{g.short}{gradesWithList.includes(g) && <span className="dot" title="Com lista" ><span className="sr"> (com lista)</span></span>}</button>)}</nav>}
+      {known.length > 0 && <nav ref={strip} className="grade-nav" aria-label="Escolha a série">{known.map((g) => <button key={g.id} className="chip" aria-pressed={g.id === grade} onClick={() => pick({ serie: g.id })}>{g.short}{gradesWithList.includes(g) && <span className="dot" title="Com lista" ><span className="sr"> (com lista)</span></span>}</button>)}</nav>}
       {options.length > 1 && <label className="variant">Lista <select value={list?.id} onChange={(e) => pick({ serie: grade, lista: e.target.value })}>{options.map((l) => <option key={l.id} value={l.id}>{l.school_year}{l.variant && `, ${l.variant}`}</option>)}</select></label>}
       {grade ? list ? <ListView key={list.id} list={list} target={target} school={s} />
         : <div className="empty"><h2>{gradeLabel(grade)}: sem lista publicada</h2><p>Não localizamos uma lista oficial desta série. Peça à secretaria e, se tiver o link, envie para nós.</p><Link className="btn btn-line" to={`/livros?serie=${grade}`}>Ver livros de {gradeLabel(grade)} à venda</Link></div>

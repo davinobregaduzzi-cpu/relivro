@@ -26,7 +26,7 @@ export default function Home() {
             <p>Livros escolares usados, de família para família, em Niterói.</p>
             <form role="search" className="search" onSubmit={submit}>
               <label htmlFor="busca" className="sr">Buscar por título, autor, editora ou ISBN</label>
-              <input id="busca" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Título, autor, editora ou ISBN" />
+              <input id="busca" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Título, autor ou ISBN" />
               <button className="btn btn-coral">Buscar</button>
             </form>
           </div>

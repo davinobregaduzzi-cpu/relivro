@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BookEntry, BookSkeletons } from '../components/Books';
 import { Empty, Failure, useMeta } from '../components/ui';
@@ -36,11 +36,16 @@ export default function Explore() {
   const [text, setText] = useState(q), [lo, setLo] = useState(params.get('min') ?? ''), [hi, setHi] = useState(params.get('max') ?? '');
   useEffect(() => { setText(q); setLo(params.get('min') ?? ''); setHi(params.get('max') ?? ''); }, [params, q]);
   const priceBad = [lo, hi].some((v) => v.trim() && parseMoney(v) === null);
-  const submitPrice = (e: FormEvent) => { e.preventDefault(); if (!priceBad) update((p) => { lo.trim() ? p.set('min', lo.trim()) : p.delete('min'); hi.trim() ? p.set('max', hi.trim()) : p.delete('max'); }); };
+  const applyPrice = () => { if (!priceBad) update((p) => { lo.trim() ? p.set('min', lo.trim()) : p.delete('min'); hi.trim() ? p.set('max', hi.trim()) : p.delete('max'); }); };
+  const submitPrice = (e: FormEvent) => { e.preventDefault(); applyPrice(); };
   const active = grades.length + cats.length + conds.length + (schoolSlug ? 1 : 0) + (min !== null ? 1 : 0) + (max !== null ? 1 : 0);
   const total = search.data?.[0]?.total ?? 0;
   const pageLink = (n: number) => { const p = new URLSearchParams(params); p.set('pagina', String(n)); return `?${p}`; };
+  // No celular os filtros abrem em tela cheia.
   const [showFilters, setShow] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null), closer = useRef<HTMLButtonElement>(null);
+  const closeFilters = () => { setShow(false); opener.current?.focus(); };
+  useEffect(() => { if (showFilters) closer.current?.focus(); }, [showFilters]);
 
   return (
     <div className="wrap page">
@@ -48,14 +53,15 @@ export default function Explore() {
         <h1>Explorar livros</h1>
         <form role="search" className="search search-line" onSubmit={(e) => { e.preventDefault(); set('q', text.trim()); }}>
           <label className="sr" htmlFor="q">Buscar por título, autor, editora ou ISBN</label>
-          <input id="q" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Título, autor, editora ou ISBN" />
+          <input id="q" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Título, autor ou ISBN" />
           <button className="btn">Buscar</button>
         </form>
       </div>
       <div className="explore">
         <aside aria-label="Filtros">
-          <button className="btn btn-line filter-btn" aria-expanded={showFilters} aria-controls="filtros" onClick={() => setShow(!showFilters)}>Filtros{active ? ` (${active})` : ''}</button>
-          <div id="filtros" className={showFilters ? 'filters filters-open' : 'filters'}>
+          <button ref={opener} className="btn btn-line filter-btn" aria-expanded={showFilters} aria-controls="filtros" onClick={() => setShow(true)}>Filtros{active ? ` (${active})` : ''}</button>
+          <div id="filtros" className={showFilters ? 'filters filters-open' : 'filters'} onKeyDown={(e) => { if (e.key === 'Escape') closeFilters(); }}>
+            <div className="filters-top"><h2>Filtros</h2><button ref={closer} type="button" className="btn btn-line btn-small" onClick={closeFilters}>Fechar</button></div>
             {active > 0 && <button className="linkish" onClick={() => setParams(q ? { q } : {})}>Limpar filtros</button>}
             <div className="field"><label htmlFor="f-escola">Escola</label>
               <select id="f-escola" value={schoolSlug} onChange={(e) => set('escola', e.target.value)}><option value="">Qualquer escola</option>{schools.data?.map((s) => <option key={s.id} value={s.slug}>{s.name}</option>)}</select>
@@ -70,12 +76,13 @@ export default function Explore() {
             <fieldset><legend>Conservação</legend>{Object.entries(CONDITIONS).map(([k, c]) => <label className="check" key={k}><input type="checkbox" checked={conds.includes(k)} onChange={() => flip('estado', k)} />{c.label}</label>)}</fieldset>
             <fieldset><legend>Categoria</legend>{Object.entries(CATEGORIES).map(([k, c]) => <label className="check" key={k}><input type="checkbox" checked={cats.includes(k)} onChange={() => flip('categoria', k)} />{c}</label>)}</fieldset>
             <fieldset><legend>Série</legend>{(Object.keys(STAGES) as Stage[]).map((s) => <div className="chips" key={s} role="group" aria-label={STAGES[s]}><span>{STAGES[s]}</span>{gradesOf(s).map((g) => <button key={g.id} type="button" className="chip" aria-pressed={grades.includes(g.id)} onClick={() => flip('serie', g.id)}>{g.short}</button>)}</div>)}</fieldset>
+            <div className="filters-end"><button type="button" className="btn" disabled={priceBad} onClick={() => { if (lo !== (params.get('min') ?? '') || hi !== (params.get('max') ?? '')) applyPrice(); closeFilters(); }}>{search.isPending ? 'Buscando…' : `Mostrar ${plural(Number(total), 'livro', 'livros')}`}</button></div>
           </div>
         </aside>
         <section aria-label="Resultados" aria-busy={search.isFetching}>
           <div className="results-bar">
             <p aria-live="polite">{search.isPending ? 'Buscando…' : search.data ? `${plural(Number(total), 'livro', 'livros')}${q ? ` para “${q}”` : ''}` : ''}</p>
-            <label>Ordenar por <select value={sort} onChange={(e) => set('ordem', e.target.value === 'recentes' ? '' : e.target.value)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+            <label><span>Ordenar por </span><select value={sort} onChange={(e) => set('ordem', e.target.value === 'recentes' ? '' : e.target.value)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
           </div>
           {search.isPending ? <BookSkeletons /> : search.error ? <Failure error={search.error} retry={() => search.refetch()} />
             : search.data.length ? <div className="book-grid">{search.data.map((b, i) => <BookEntry key={b.id} book={b} eager={i < 4} />)}</div>
