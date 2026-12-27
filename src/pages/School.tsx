@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { ShareWhats } from '../components/ShareWhats';
 import { SuggestList } from '../components/SuggestList';
 import { Empty, Failure, Loading, useMeta } from '../components/ui';
 import { listState, track, useListItems, useMatches, useSchool, useSettings } from '../lib/api';
@@ -93,6 +94,7 @@ function ListView({ list, target, school }: { list: SchoolList; target: number; 
         <p><span className={`state state-${list.school_year >= target ? 'atual' : 'anterior'}`}>Ano letivo {list.school_year}</span> Conferida em {date(list.last_verified_at!)}. <a href={list.source_url!} target="_blank" rel="noopener">Abrir documento oficial</a></p>
         {list.transcription === 'parcial' && <p className="notice notice-warn">Transcrição parcial. Há itens no documento oficial que não estão aqui.</p>}
         {list.notes && <p className="quiet">{list.notes}</p>}
+        <p><ShareWhats small label="Mandar esta lista no WhatsApp" text={`Lista de livros ${list.school_year} do ${list.grade_label || gradeLabel(list.grade)}, ${school.name}. Dá para ver quais já têm usado à venda:`} path={`/listas/${school.slug}?serie=${list.grade}`} /></p>
       </div>
       {list.transcription === 'link' ? <p className="lead">Consulte os itens no documento oficial, pelo link acima.</p> : books.length > 0 && <>
         <div className="list-sum"><p aria-live="polite">{matches.isPending ? 'Comparando com os anúncios…' : matches.error ? '' : `${found.length} de ${plural(books.length, 'livro tem', 'livros têm')} anúncio no ReLê.`}</p>{found.length > 0 && <label className="check"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} />Só com anúncio</label>}</div>

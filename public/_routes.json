@@ -1,1 +1,1 @@
-{ "version": 1, "include": ["/livro/*", "/listas/*", "/sitemap.xml", "/api/*"], "exclude": [] }
+{ "version": 1, "include": ["/livros", "/listas", "/livro/*", "/listas/*", "/sitemap.xml", "/api/*"], "exclude": [] }

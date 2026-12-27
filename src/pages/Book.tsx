@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BookEntry, FavoriteButton, Initial } from '../components/Books';
+import { ShareWhats, saleText } from '../components/ShareWhats';
 import { Dialog, Empty, Failure, Field, Loading, useFeedback, useMeta } from '../components/ui';
 import { useStatus } from '../components/useStatus';
 import { track, useListing, useSearch } from '../lib/api';
@@ -69,6 +70,7 @@ function BookView({ b }: { b: Listing }) {
     <div className="wrap page">
       <p className="crumb"><Link to="/livros">Livros</Link>{b.grade && <> <span aria-hidden="true">/</span> <Link to={`/livros?serie=${b.grade}`}>{gradeLabel(b.grade)}</Link></>}</p>
       {b.status !== 'ativo' && <p className="notice">{b.status === 'vendido' ? `Este livro foi vendido${b.sold_at ? ` em ${date(b.sold_at)}` : ''}.` : b.status === 'pausado' ? 'Este anúncio está pausado. Só você consegue vê-lo.' : `Este anúncio foi removido pela moderação. Motivo: ${b.removal_reason}`}</p>}
+      {own && b.status === 'ativo' && loc.state?.novo && <p className="notice notice-ok" role="status"><strong>Seu anúncio está no ar.</strong> Para vender mais rápido, mande no grupo da escola ou coloque no seu status. A mensagem já vai pronta.</p>}
       <article className="detail">
         <div className="gallery" onTouchStart={(e) => { touch.current = e.touches.length === 1 ? e.touches[0].clientX : undefined; }} onTouchEnd={(e) => swipe(e.changedTouches[0].clientX)}>
           {main && <a href={photoUrl(main.path)} target="_blank" rel="noopener" aria-label="Abrir foto em tamanho maior"><img src={photoUrl(main.path)} alt={`Foto ${photo + 1} do livro ${b.title}`} width={900} height={1200} /></a>}
@@ -82,6 +84,7 @@ function BookView({ b }: { b: Listing }) {
           <div className="actions">
             {own ? <>{b.status === 'ativo' ? <button className="btn btn-sell" disabled={Boolean(st.busy)} onClick={() => st.sell(b)}>Marcar como vendido</button> : b.status !== 'removido' && <button className="btn btn-sell" disabled={Boolean(st.busy)} onClick={() => st.reopen(b)}>Reativar anúncio</button>}{b.status !== 'removido' && <Link className="btn btn-line" to={`/anunciar/${b.slug}`}>Editar anúncio</Link>}</> : b.status === 'ativo' && <div className="buy"><strong aria-hidden="true">{money(b.price_cents)}</strong><button className="btn btn-green" onClick={contact} disabled={busy}>{busy ? 'Abrindo…' : session ? 'Chamar no WhatsApp' : 'Entrar para chamar no WhatsApp'}</button></div>}
             {!own && <FavoriteButton id={b.id} title={b.title} wide />}
+            {own && b.status === 'ativo' && <ShareWhats label="Divulgar no WhatsApp" text={saleText(b, money(b.price_cents))} path={`/livro/${b.slug}`} />}
             <button className="btn btn-line" onClick={share}>Compartilhar</button>
           </div>
           <Link className="seller-line" to={`/vendedor/${b.seller_id}`}><Initial name={b.profiles?.name} /><span><strong>{b.profiles?.name}</strong>{b.neighborhood ? `Retirada em ${b.neighborhood}` : 'Local de retirada a combinar'}</span></Link>

@@ -4,6 +4,9 @@ const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 export const isConfigured = Boolean(url && key && !url.includes('SEU-PROJETO'));
 
+// Se o link de troca de senha cair na página inicial, leva para a tela certa antes de o login ser lido.
+if (typeof location !== 'undefined' && location.pathname === '/' && /[#&]type=recovery(&|$)/.test(location.hash)) history.replaceState(null, '', `/nova-senha${location.hash}`);
+
 export const db = createClient(isConfigured ? url! : 'http://localhost', isConfigured ? key! : 'sem-chave');
 
 // O botão do Google só aparece depois que o provedor é ativado no Supabase.

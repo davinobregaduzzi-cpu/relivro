@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AccountNav } from '../components/AccountNav';
+import { ShareWhats, saleText } from '../components/ShareWhats';
 import { Empty, Failure, Loading, useFeedback, useMeta } from '../components/ui';
 import { useStatus } from '../components/useStatus';
 import { useMyListings } from '../lib/api';
@@ -42,7 +43,7 @@ export default function MyListings() {
             <div className="mine-text"><Link to={`/livro/${l.slug}`}>{l.title}</Link><p><strong>{money(l.price_cents)}</strong> anunciado {ago(l.created_at)}</p>
               <p><span className={`tag tag-${l.status}`}>{STATUS[l.status]}</span>{l.status === 'vendido' && l.sold_at && ` em ${date(l.sold_at)}`}{l.status === 'removido' && ` pela moderação. Motivo: ${l.removal_reason}`}</p></div>
             <div className="mine-actions">
-              {l.status === 'ativo' && <><button className="btn btn-small" disabled={Boolean(busy)} onClick={() => sell(l)}>Marcar como vendido</button><button className="btn btn-line btn-small" disabled={Boolean(busy)} onClick={() => status(l, 'pausado', 'Anúncio pausado.')}>Pausar</button></>}
+              {l.status === 'ativo' && <><button className="btn btn-small" disabled={Boolean(busy)} onClick={() => sell(l)}>Marcar como vendido</button><ShareWhats small label="Divulgar no WhatsApp" text={saleText(l, money(l.price_cents))} path={`/livro/${l.slug}`} /><button className="btn btn-line btn-small" disabled={Boolean(busy)} onClick={() => status(l, 'pausado', 'Anúncio pausado.')}>Pausar</button></>}
               {(l.status === 'pausado' || l.status === 'vendido') && <button className="btn btn-line btn-small" disabled={Boolean(busy)} onClick={() => reopen(l)}>Reativar</button>}
               {l.status !== 'removido' && <Link className="btn btn-line btn-small" to={`/anunciar/${l.slug}`}>Editar</Link>}
               <button className="btn btn-line btn-small btn-red" disabled={Boolean(busy)} onClick={() => remove(l)}>Excluir</button>

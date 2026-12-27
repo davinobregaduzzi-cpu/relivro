@@ -127,7 +127,7 @@ function Editor({ listing }: { listing?: Listing }) {
       await removePhotos(dropped);
       await cache.invalidateQueries();
       toast(listing ? 'Alterações salvas.' : 'Anúncio publicado.');
-      nav(`/livro/${slug}`);
+      nav(`/livro/${slug}`, { state: { novo: !listing } });
     } catch (err) {
       await removePhotos(uploaded);
       toast(err instanceof PhotoError ? err.message : errorText(err), true);
