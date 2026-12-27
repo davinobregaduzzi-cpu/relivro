@@ -27,8 +27,8 @@ Isso cria tabelas, regras de acesso (RLS), o espaço `fotos` no Storage, as esco
 
 No Supabase, em **Authentication > URL Configuration**:
 
-- **Site URL**: o endereço final, por exemplo `https://relivro.pages.dev`
-- **Redirect URLs**: `https://relivro.pages.dev/**` e `http://localhost:5173/**`
+- **Site URL**: o endereço final, por exemplo `https://releniteroi.pages.dev`
+- **Redirect URLs**: `https://releniteroi.pages.dev/**` e `http://localhost:5173/**`
 
 Em **Authentication > Sign In / Providers > Email**, deixe a confirmação de e-mail ligada e a senha mínima em 8 caracteres.
 
@@ -46,7 +46,7 @@ Sem SMTP próprio, o Supabase só entrega mensagens para membros da equipe do pr
 1. No [Google Cloud Console](https://console.cloud.google.com), crie um projeto.
 2. Em **Google Auth Platform**, configure nome do aplicativo, e-mail de suporte e público **Externo**. Use só os escopos `openid`, `email` e `profile`.
 3. Em **Clients**, crie um cliente do tipo **Web application**:
-   - *Authorized JavaScript origins*: `https://relivro.pages.dev`
+   - *Authorized JavaScript origins*: `https://releniteroi.pages.dev`
    - *Authorized redirect URIs*: `https://REF.supabase.co/auth/v1/callback`
 4. Copie o Client ID e o Client Secret para **Authentication > Sign In / Providers > Google** no Supabase e ative. O segredo fica só ali, nunca no código.
 5. No Google, em **Audience**, publique o aplicativo. Enquanto estiver em teste, só entram os e-mails que você cadastrar.
@@ -76,7 +76,7 @@ As três são públicas. Quem protege os dados são as regras do banco. **Nunca*
 2. Crie o projeto e publique:
 
 ```bash
-npx wrangler pages project create relivro --production-branch main
+npx wrangler pages project create releniteroi --production-branch main
 ```
 ```bash
 npm run deploy
@@ -84,12 +84,12 @@ npm run deploy
 
 3. Cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em **Settings > Variables and Secrets** e rode `npm run deploy` de novo. As páginas de livro e escola usam esses valores no servidor para montar título, imagem e sitemap.
 
-Se `relivro.pages.dev` já tiver dono, a Cloudflare dá outro endereço. Troque-o nas etapas 2, 4 e 5 e publique de novo.
+Se `releniteroi.pages.dev` já tiver dono, a Cloudflare dá outro endereço. Troque-o nas etapas 2, 4 e 5 e publique de novo.
 
 ## 7. Domínio próprio
 
 1. No projeto da Cloudflare, abra **Custom domains** e adicione o domínio.
-2. Para usar o domínio sem prefixo (`relivro.com.br`), os servidores DNS dele precisam apontar para a Cloudflare. Para um subdomínio (`www`), basta um CNAME para `relivro.pages.dev`.
+2. Para usar o domínio sem prefixo (`relivro.com.br`), os servidores DNS dele precisam apontar para a Cloudflare. Para um subdomínio (`www`), basta um CNAME para `releniteroi.pages.dev`.
 3. Atualize o endereço em `VITE_SITE_URL`, em *Site URL* e *Redirect URLs* (Supabase) e em *Authorized JavaScript origins* (Google). Publique de novo.
 
 ## 8. Primeiro administrador

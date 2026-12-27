@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "tsc && tsc -p functions && vite build",
     "preview": "npm run build && wrangler pages dev dist --compatibility-date=2026-12-01",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name relivro",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name releniteroi",
     "seed": "node scripts/gerar-seed.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off"
