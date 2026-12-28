@@ -126,6 +126,7 @@ test('publicar com fotos, editar, pausar, vender, reativar e excluir', async ({ 
   await page.route('**/api/isbn/*', (r) => r.fulfill({ status: 404, json: {} }));
   await page.getByLabel('ISBN').fill('0-306-40615-2');
   await page.getByRole('button', { name: 'Publicar anúncio' }).click();
+  await page.getByRole('link', { name: 'Ver meu anúncio' }).click(); // a tela de convite vem antes
   await expect(page).toHaveURL(/\/livro\/matematica-teste-/);
   await expect(page.getByText('R$ 45,90')).toBeVisible();
   await expect(page.getByText('9780306406157')).toBeVisible();
@@ -383,7 +384,8 @@ test('ISBN preenche os dados e a capa, sem apagar o que a pessoa escreveu', asyn
     await page.getByRole('radio', { name: /Ótimo/ }).check();
     await page.getByLabel('Preço').fill('20');
     await page.getByRole('button', { name: 'Publicar anúncio' }).click();
-    await expect(page).toHaveURL(/\/livro\/dom-casmurro-/);
+    await page.getByRole('link', { name: 'Ver meu anúncio' }).click(); // a tela de convite vem antes
+  await expect(page).toHaveURL(/\/livro\/dom-casmurro-/);
     await expect(page.getByText('Capa de catálogo, não é foto do exemplar.')).toBeVisible();
   } finally { await service.from('schools').delete().eq('id', s!.id); }
 });

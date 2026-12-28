@@ -11,6 +11,7 @@ Marketplace de livros escolares usados em Niterói. *Livro bom a gente relê.*
 | `src/` | páginas e componentes |
 | `functions/` | funções da Cloudflare |
 | `supabase/migrations/` | SQL completo: tabelas, regras de acesso e funções |
+| `supabase/functions/` | envio dos avisos por e-mail |
 | `supabase/seed/` | SQL gerado com escolas e listas |
 | `dados/` | fontes das escolas e listas, com link oficial |
 | `tests/` | testes de unidade, de permissões do banco e de fluxo no navegador |

@@ -3,6 +3,8 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AccountNav } from '../components/AccountNav';
 import { Failure, Field, Loading, useFeedback, useMeta } from '../components/ui';
+import { useInvite } from '../lib/invite';
+import { Progress, thanks } from './Invite';
 import { useAuth } from '../lib/auth';
 import { NEIGHBORHOODS } from '../lib/constants';
 import { parseWhatsapp, showWhatsapp } from '../lib/format';
@@ -22,6 +24,7 @@ export default function Account() {
     const [p, c] = await Promise.all([db.from('profiles').select('name, bio, neighborhood').eq('id', uid).single().throwOnError(), db.from('profile_contacts').select('whatsapp').eq('user_id', uid).maybeSingle().throwOnError()]);
     return { ...p.data, whatsapp: c.data?.whatsapp ? showWhatsapp(c.data.whatsapp) : '' };
   } });
+  const joined = useInvite().data?.joined;
   if (q.isPending) return <Loading />;
   if (q.error) return <div className="wrap page"><Failure error={q.error} retry={() => q.refetch()} /></div>;
 
@@ -56,8 +59,9 @@ export default function Account() {
   };
   return (
     <div className="wrap page"><AccountNav /><div className="form-page">
-      <header><h1>Minha conta</h1><p>{session!.user.email}</p><p><Link to={`/vendedor/${uid}`}>Ver meu perfil público</Link></p><p><Link to="/nova-senha">Trocar senha</Link></p></header>
+      <header><h1>Minha conta</h1><p>{session!.user.email}</p><p><Link to={`/vendedor/${uid}`}>Ver meu perfil</Link></p><p><Link to="/nova-senha">Trocar senha</Link></p></header>
       <div>
+        {joined !== undefined && <section className="part"><h2>Famílias que você trouxe</h2>{joined >= 2 ? <p className="notice notice-ok">{thanks(joined)}</p> : <Progress joined={joined} />}<Link className="btn btn-line btn-small" to="/chamar">Chamar outra família</Link></section>}
         <form onSubmit={save}>
           <Field label="Nome" hint="Aparece nos seus anúncios">{(p) => <input {...p} name="name" defaultValue={q.data.name} required minLength={2} maxLength={80} />}</Field>
           <Field label="Bairro" optional>{(p) => <select {...p} name="neighborhood" defaultValue={q.data.neighborhood ?? ''}><option value="">Não informar</option>{NEIGHBORHOODS.map((n) => <option key={n}>{n}</option>)}</select>}</Field>

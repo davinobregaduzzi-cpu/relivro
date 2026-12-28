@@ -22,7 +22,7 @@ export function SchoolPicker() {
       <Field label="Escola">{(p) => (
         <select {...p} required value={slug} onChange={(e) => { setSlug(e.target.value); setGrade(''); }}>
           <option value="">{schools.isPending ? 'Carregando escolas…' : 'Selecione a escola'}</option>
-          {schools.data?.map((s) => <option key={s.id} value={s.slug}>{s.name}{s.neighborhood ? ` (${s.neighborhood})` : ''}</option>)}
+          {[['Com lista publicada', true], ['Outras escolas', false]].map(([label, has]) => <optgroup key={String(has)} label={String(label)}>{schools.data?.filter((s) => s.lists.length > 0 === has).map((s) => <option key={s.id} value={s.slug}>{s.name}{s.neighborhood ? ` (${s.neighborhood})` : ''}</option>)}</optgroup>)}
         </select>)}
       </Field>
       <Field label="Série">{(p) => (

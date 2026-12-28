@@ -5,6 +5,7 @@ import pilhas from '../assets/pilhas.webp';
 import { Field, Loading, useMeta } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { safePath } from '../lib/format';
+import { arrival } from '../lib/invite';
 import { db, errorText, googleEnabled } from '../lib/supabase';
 
 type Mode = 'entrar' | 'cadastrar' | 'recuperar' | 'link';
@@ -39,7 +40,7 @@ export default function SignIn() {
     try {
       if (mode === 'entrar') { const { error } = await db.auth.signInWithPassword({ email, password }); if (error) throw error; }
       else if (mode === 'cadastrar') {
-        const { data, error } = await db.auth.signUp({ email, password, options: { data: { name: String(f.get('name')).trim() }, emailRedirectTo: returnUrl } });
+        const { data, error } = await db.auth.signUp({ email, password, options: { data: { name: String(f.get('name')).trim(), ...(arrival.get() && { convite: arrival.get()!.code }) }, emailRedirectTo: returnUrl } });
         if (error) throw error;
         if (!data.session) setSent(`Enviamos um link de confirmação para ${email}. Abra-o para ativar a conta. Se você já tinha cadastro, use Entrar ou recupere a senha.`);
       } else if (mode === 'link') {

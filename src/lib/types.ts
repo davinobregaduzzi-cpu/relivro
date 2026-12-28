@@ -1,7 +1,7 @@
 export interface ListingCard {
   id: string; slug: string; title: string; author: string | null; publisher: string | null; edition: string | null;
   grade: string | null; category: string; condition: string; price_cents: number; status: string;
-  neighborhood: string | null; created_at: string; photo: string | null; seller_id: string; seller_name: string; total: number; similar?: boolean;
+  neighborhood: string | null; created_at: string; photo: string | null; seller_id: string; seller_name: string | null; total: number; similar?: boolean;
 }
 export interface Listing {
   id: string; slug: string; seller_id: string; title: string; author: string | null; publisher: string | null; isbn: string | null;
@@ -27,5 +27,5 @@ export interface ListItem {
 }
 export interface Match {
   item_id: string; match: 'encontrado' | 'confirmar_edicao'; listing_id: string; slug: string; title: string; publisher: string | null;
-  edition: string | null; isbn: string | null; condition: string; price_cents: number; photo: string | null; seller_id: string; seller_name: string;
+  edition: string | null; isbn: string | null; condition: string; price_cents: number; photo: string | null; seller_id: string; seller_name: string | null;
 }

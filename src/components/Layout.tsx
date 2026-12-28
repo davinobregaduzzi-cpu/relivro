@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
+import { arrival, claimArrival } from '../lib/invite';
 import { useSignOut } from './AccountNav';
 import { Logo } from './Brand';
 
@@ -20,6 +21,11 @@ export function Layout() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   const signOut = useSignOut();
+  const nav = useNavigate();
+  // Link de convite: guarda o código e tira do endereço
+  useEffect(() => { const rest = arrival.read(loc.search); if (rest !== null) nav(loc.pathname + rest + loc.hash, { replace: true, state: loc.state }); }, [loc.search]); // eslint-disable-line react-hooks/exhaustive-deps
+  const user = session?.user;
+  useEffect(() => { if (user) void claimArrival(user.created_at); }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => setOpen(false), [loc.pathname, loc.search]);
   useEffect(() => {
     if (!loc.hash) { window.scrollTo(0, 0); return; }
@@ -50,7 +56,7 @@ export function Layout() {
         </div>
         {/* No celular, os destinos principais ficam na barra de baixo; aqui entra só o que falta nela. */}
         <nav id="menu" className="menu" aria-label="Mais opções" hidden={!open}>
-          {session ? <><Link to="/meus-anuncios">Meus anúncios</Link><Link to="/favoritos">Favoritos</Link></> : <Link to="/entrar?modo=cadastrar">Criar conta</Link>}
+          {session ? <><Link to="/meus-anuncios">Meus anúncios</Link><Link to="/favoritos">Favoritos</Link><Link to="/avisos">Avisos</Link></> : <Link to="/entrar?modo=cadastrar">Criar conta</Link>}
           {isAdmin && <Link to="/admin">Administração</Link>}
           <Link to="/#como-funciona">Como funciona</Link><Link to="/contato">Contato</Link>
           {session && <button onClick={signOut}>Sair</button>}

@@ -1,12 +1,13 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Empty, Failure, Field, Loading, useFeedback, useMeta } from '../components/ui';
-import { useListing, useSchools } from '../lib/api';
+import { sendAlerts, useListing, useSchools, useSettings } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { CATEGORIES, CONDITIONS, NEIGHBORHOODS, STAGES, gradeLabel, gradesOf, type Stage } from '../lib/constants';
 import { isbn13, money, parseMoney, parseWhatsapp, showWhatsapp } from '../lib/format';
 import { findBook, findCover } from '../lib/bookInfo';
+import { shouldInvite } from '../lib/invite';
 import { PhotoError, isCatalog, removePhotos, uploadPhoto } from '../lib/images';
 import { db, errorText, run, thumbUrl } from '../lib/supabase';
 import type { Listing } from '../lib/types';
@@ -34,7 +35,7 @@ function Editor({ listing }: { listing?: Listing }) {
   const { toast } = useFeedback();
   const nav = useNavigate();
   const cache = useQueryClient();
-  const schools = useSchools();
+  const schools = useSchools(), mail = useSettings().data?.alert_email;
   const [params] = useSearchParams();
   const contact = useQuery({ queryKey: ['contact', uid], queryFn: async () => (await db.from('profile_contacts').select('whatsapp').eq('user_id', uid).maybeSingle().throwOnError()).data?.whatsapp ?? '' });
   const pre = (k: string) => params.get(k) ?? '';
@@ -126,6 +127,8 @@ function Editor({ listing }: { listing?: Listing }) {
       const dropped = listing?.listing_photos.map((p) => p.path).filter((p) => !paths.includes(p)) ?? [];
       await removePhotos(dropped);
       await cache.invalidateQueries();
+      if (mail) sendAlerts();
+      if (!listing && await shouldInvite()) return nav('/chamar', { state: { slug } });
       toast(listing ? 'Alterações salvas.' : 'Anúncio publicado.');
       nav(`/livro/${slug}`, { state: { novo: !listing } });
     } catch (err) {
@@ -136,7 +139,7 @@ function Editor({ listing }: { listing?: Listing }) {
 
   return (
     <div className="wrap page form-page">
-      <header><h1>{listing ? 'Editar anúncio' : 'Anunciar livro'}</h1><p>Comece pelo ISBN, na contracapa, perto do código de barras. Com ele, preenchemos os dados do livro e seu anúncio aparece nas listas das escolas que o pedem.</p>
+      <header><h1>{listing ? 'Editar anúncio' : 'Anunciar livro'}</h1><p>Comece pelo ISBN, na contracapa, perto do código de barras. Com ele, preenchemos os dados do livro e seu anúncio aparece nas listas das escolas que o pedem.</p>{!listing && <p>Tem mais de um? <Link to="/anunciar-varios">Vender vários de uma vez</Link></p>}
         <div className="preview" aria-hidden="true"><p>Como vai aparecer</p>{photos[0] ? <img className="cover" src={photos[0].url} alt="" /> : <span className="cover cover-none">Capa do livro</span>}<strong>{f.title || 'Título do livro'}</strong><span className="book-price">{parseMoney(f.price) === null ? 'R$' : money(parseMoney(f.price)!)}</span></div></header>
       <form ref={form} onSubmit={submit} noValidate>
         <section className="part"><h2>O livro</h2>

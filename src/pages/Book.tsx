@@ -4,7 +4,8 @@ import { BookEntry, FavoriteButton, Initial } from '../components/Books';
 import { ShareWhats, saleText } from '../components/ShareWhats';
 import { Dialog, Empty, Failure, Field, Loading, useFeedback, useMeta } from '../components/ui';
 import { useStatus } from '../components/useStatus';
-import { track, useListing, useSearch } from '../lib/api';
+import { NewPrice } from '../components/NewPrice';
+import { track, useListing, useNewPrices, useSearch } from '../lib/api';
 import { loginPath, useAuth } from '../lib/auth';
 import { CATEGORIES, CONDITIONS, REPORT_REASONS, gradeLabel } from '../lib/constants';
 import { ago, date, money } from '../lib/format';
@@ -38,7 +39,11 @@ function BookView({ b }: { b: Listing }) {
   const others = more.data?.filter((o) => o.id !== b.id).slice(0, 4) ?? [];
   const url = `${location.origin}/livro/${b.slug}`;
 
+  const pickup = b.neighborhood ? `Retirada em ${b.neighborhood}` : 'Local de retirada a combinar';
+  const price = useNewPrices([b.isbn]).data?.get(b.isbn ?? '');
+
   const contact = async () => {
+    track('whatsapp_vendedor', b.id);
     if (!session) return nav(loginPath(loc.pathname));
     const tab = window.open('', '_blank'); // aberta já no clique, senão o navegador bloqueia
     setBusy(true);
@@ -81,13 +86,15 @@ function BookView({ b }: { b: Listing }) {
           <h1>{b.title}</h1>
           {b.author && <p className="detail-by">{b.author}</p>}
           <p className="detail-price">{money(b.price_cents)}</p>
+          <NewPrice price={price} used={b.price_cents} />
           <div className="actions">
             {own ? <>{b.status === 'ativo' ? <button className="btn btn-sell" disabled={Boolean(st.busy)} onClick={() => st.sell(b)}>Marcar como vendido</button> : b.status !== 'removido' && <button className="btn btn-sell" disabled={Boolean(st.busy)} onClick={() => st.reopen(b)}>Reativar anúncio</button>}{b.status !== 'removido' && <Link className="btn btn-line" to={`/anunciar/${b.slug}`}>Editar anúncio</Link>}</> : b.status === 'ativo' && <div className="buy"><strong aria-hidden="true">{money(b.price_cents)}</strong><button className="btn btn-green" onClick={contact} disabled={busy}>{busy ? 'Abrindo…' : session ? 'Chamar no WhatsApp' : 'Entrar para chamar no WhatsApp'}</button></div>}
             {!own && <FavoriteButton id={b.id} title={b.title} wide />}
             {own && b.status === 'ativo' && <ShareWhats label="Divulgar no WhatsApp" text={saleText(b, money(b.price_cents))} path={`/livro/${b.slug}`} />}
             <button className="btn btn-line" onClick={share}>Compartilhar</button>
           </div>
-          <Link className="seller-line" to={`/vendedor/${b.seller_id}`}><Initial name={b.profiles?.name} /><span><strong>{b.profiles?.name}</strong>{b.neighborhood ? `Retirada em ${b.neighborhood}` : 'Local de retirada a combinar'}</span></Link>
+          {session ? <Link className="seller-line" to={`/vendedor/${b.seller_id}`}><Initial name={b.profiles?.name} /><span><strong>{b.profiles?.name}</strong>{pickup}</span></Link>
+            : <p className="seller-line"><span><strong>{pickup}</strong><Link to={loginPath(loc.pathname)}>Entre na conta para ver quem anuncia</Link></span></p>}
           {b.description && <><h2 className="h-small">Sobre este exemplar</h2><p className="detail-desc">{b.description}</p></>}
           <dl className="facts">
             {facts.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -98,7 +105,7 @@ function BookView({ b }: { b: Listing }) {
           {!own && <button className="linkish" onClick={() => (session ? setReporting(true) : nav(loginPath(loc.pathname)))}>Denunciar anúncio</button>}
         </div>
       </article>
-      {others.length > 0 && <section className="section"><div className="section-head"><h2>Do mesmo vendedor</h2><Link to={`/vendedor/${b.seller_id}`}>Ver perfil</Link></div><div className="book-grid">{others.map((o) => <BookEntry key={o.id} book={o} />)}</div></section>}
+      {others.length > 0 && <section className="section"><div className="section-head"><h2>Do mesmo vendedor</h2>{session && <Link to={`/vendedor/${b.seller_id}`}>Ver perfil</Link>}</div><div className="book-grid">{others.map((o) => <BookEntry key={o.id} book={o} />)}</div></section>}
       <Report id={b.id} open={reporting} onClose={() => setReporting(false)} />
     </div>
   );

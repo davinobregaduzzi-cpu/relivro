@@ -3,10 +3,10 @@ import { Empty, Loading, useMeta } from '../../components/ui';
 import { useAuth } from '../../lib/auth';
 import { AdminListings } from './Listings';
 import { AdminLists } from './ListEditor';
-import { Messages, Overview, Reports, Settings, Suggestions, Users } from './Moderation';
+import { Messages, Overview, Prices, Reports, Settings, Suggestions, Users } from './Moderation';
 import { AdminSchools, SchoolAdmin } from './Schools';
 
-const TABS = [['', 'Visão geral'], ['denuncias', 'Denúncias'], ['anuncios', 'Anúncios'], ['usuarios', 'Usuários'], ['escolas', 'Escolas e listas'], ['sugestoes', 'Sugestões'], ['mensagens', 'Mensagens'], ['ajustes', 'Ajustes']];
+const TABS = [['', 'Visão geral'], ['denuncias', 'Denúncias'], ['anuncios', 'Anúncios'], ['usuarios', 'Usuários'], ['escolas', 'Escolas e listas'], ['precos', 'Preço do novo'], ['sugestoes', 'Sugestões'], ['mensagens', 'Mensagens'], ['ajustes', 'Ajustes']];
 
 export default function Admin() {
   useMeta('Administração');
@@ -25,6 +25,7 @@ export default function Admin() {
         <Route path="escolas" element={<AdminSchools />} />
         <Route path="escolas/:id" element={<SchoolAdmin />} />
         <Route path="listas/:id" element={<AdminLists />} />
+        <Route path="precos" element={<Prices />} />
         <Route path="sugestoes" element={<Suggestions />} />
         <Route path="mensagens" element={<Messages />} />
         <Route path="ajustes" element={<Settings />} />

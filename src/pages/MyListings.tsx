@@ -34,6 +34,7 @@ export default function MyListings() {
     <div className="wrap page">
       <AccountNav />
       <div className="section-head"><h1>Meus anúncios</h1><Link className="btn" to="/anunciar">Anunciar livro</Link></div>
+      <p className="row"><Link className="btn btn-line btn-small" to="/chamar">Chamar outra família</Link><Link className="btn btn-line btn-small" to="/anunciar-varios">Vender vários de uma vez</Link></p>
       <p className="lead">{plural(count('ativo'), 'livro à venda', 'livros à venda')} e {plural(count('vendido'), 'vendido', 'vendidos')}{earned > 0 && `, somando ${money(earned)} em preços anunciados`}.</p>
       <div className="tabs" role="group" aria-label="Filtrar anúncios">{(['todos', 'ativo', 'pausado', 'vendido', 'removido'] as const).map((t) => (t === 'todos' || count(t) > 0) && <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t === 'todos' ? `Todos (${all.length})` : `${STATUS[t]} (${count(t)})`}</button>)}</div>
       <ul className="mine">

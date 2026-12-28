@@ -126,3 +126,12 @@ As famílias podem enviar o link de uma lista pela página da escola. O envio ca
 ## Plano gratuito
 
 O Supabase pausa projetos gratuitos sem uso e limita banco, arquivos e tráfego. As fotos são reduzidas no celular antes do envio para poupar espaço. Faça cópias do banco com `npx supabase db dump --remote --data-only -f copia.sql` e guarde em local privado, porque o arquivo contém dados pessoais.
+
+## E-mail do "Me avise quando aparecer"
+
+Sem esta etapa o aviso aparece só na conta da pessoa. Para mandar também por e-mail:
+
+1. No Brevo, crie uma chave de API (não é a chave SMTP).
+2. No Supabase, em Edge Functions, Secrets, crie `BREVO_API_KEY` com a chave e `AVISO_REMETENTE` com o endereço confirmado no Brevo. Nunca no código nem em mensagens.
+3. Publique a função `supabase/functions/avisos` com a verificação de JWT ligada.
+4. Ligue o envio: `update public.app_settings set alert_email = true;`. Vale para os avisos pedidos daí em diante, porque cada pessoa aceita o e-mail ao pedir.

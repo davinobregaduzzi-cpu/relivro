@@ -34,6 +34,7 @@ export default function Home() {
             <h1>Livro bom a gente relê.</h1>
             <p>Compre e venda livros escolares usados em Niterói, de família para família.</p>
           </div>
+          <div className="hero-pick"><h2>Escolha a escola e a série</h2><SchoolPicker /></div>
           <form role="search" className="search search-hero" onSubmit={submit}>
             <label htmlFor="busca" className="sr">Buscar por título, autor, editora ou ISBN</label>
             <input id="busca" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Título, autor ou ISBN" />
@@ -65,7 +66,7 @@ export default function Home() {
           <div>
             <h2>A lista da escola, com os livros à venda ao lado</h2>
             <p>Escolha a escola e a série. O ReLê compara cada livro pedido com os anúncios abertos e mostra preço, estado e vendedor.</p>
-            <div className="panel"><SchoolPicker /></div>
+            <Link className="btn btn-light" to="/listas">Ver as listas</Link>
           </div>
           {withList.length > 0 && <div className="lists-now"><h3>Escolas com lista publicada</h3>
             <ul>{withList.slice(0, 6).map(({ s, year }) => <li key={s.id}><Link to={`/listas/${s.slug}`}>{s.name}</Link><span>lista de {year}</span></li>)}</ul>
@@ -84,7 +85,7 @@ export default function Home() {
 
       <section className="wrap sell">
         <img src={casa} width={1024} height={819} alt="Estante de casa com livros de várias cores" loading="lazy" />
-        <div className="sell-card"><h2>Tem livro do ano passado parado em casa?</h2><p>Anunciar é grátis e o ReLê não cobra comissão.</p><Link className="btn" to="/anunciar">Anunciar livro</Link></div>
+        <div className="sell-card"><h2>Tem livro do ano passado parado em casa?</h2><p>Anunciar é grátis e o ReLê não cobra comissão.</p><Link className="btn" to="/anunciar">Anunciar livro</Link><p className="sell-many"><Link to="/anunciar-varios">Vender vários de uma vez</Link></p></div>
       </section>
     </>
   );

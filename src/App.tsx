@@ -13,6 +13,10 @@ const NewPassword = lazy(() => import('./pages/NewPassword'));
 const Account = lazy(() => import('./pages/Account'));
 const Seller = lazy(() => import('./pages/Seller'));
 const MyListings = lazy(() => import('./pages/MyListings'));
+const PublishMany = lazy(() => import('./pages/PublishMany'));
+const Invite = lazy(() => import('./pages/Invite'));
+const Alerts = lazy(() => import('./pages/Alerts'));
+const CancelAlert = lazy(() => import('./pages/Alerts').then((m) => ({ default: m.CancelAlert })));
 const Favorites = lazy(() => import('./pages/Favorites'));
 const Lists = lazy(() => import('./pages/Lists'));
 const SchoolPage = lazy(() => import('./pages/School'));
@@ -47,10 +51,14 @@ export const App = () => (
           <Route path="livro/:slug" element={<Book />} />
           <Route path="anunciar" element={priv(<Publish />)} />
           <Route path="anunciar/:slug" element={priv(<Publish />)} />
+          <Route path="anunciar-varios" element={priv(<PublishMany />)} />
+          <Route path="chamar" element={priv(<Invite />)} />
+          <Route path="avisos" element={priv(<Alerts />)} />
+          <Route path="cancelar-aviso" element={<CancelAlert />} />
           <Route path="entrar" element={<SignIn />} />
           <Route path="nova-senha" element={<NewPassword />} />
           <Route path="conta" element={priv(<Account />)} />
-          <Route path="vendedor/:id" element={<Seller />} />
+          <Route path="vendedor/:id" element={priv(<Seller />)} />
           <Route path="meus-anuncios" element={priv(<MyListings />)} />
           <Route path="favoritos" element={priv(<Favorites />)} />
           <Route path="listas" element={<Lists />} />

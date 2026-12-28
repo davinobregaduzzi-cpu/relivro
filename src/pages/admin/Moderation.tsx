@@ -2,9 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Empty, Failure, Field, Loading, useFeedback } from '../../components/ui';
-import { useSettings } from '../../lib/api';
+import { useSettings, type NewPriceRow } from '../../lib/api';
 import { REPORT_REASONS, gradeLabel } from '../../lib/constants';
-import { date, money } from '../../lib/format';
+import { date, isbn13, money, parseMoney } from '../../lib/format';
 import { db, run } from '../../lib/supabase';
 import { RemoveListing, useAct } from './common';
 
@@ -25,9 +25,37 @@ export function Overview() {
     <h1>Visão geral</h1>
     <p className="lead">Para resolver: <Link to="denuncias">{n(s.denuncias)} denúncias</Link>, <Link to="mensagens">{n(s.mensagens)} mensagens</Link> e <Link to="sugestoes">{n(s.sugestoes)} sugestões de lista</Link>.</p>
     <dl className="stats">{rows.map(([k, v, h]) => <div key={k}><dt>{k}</dt><dd>{v}<small>{h}</small></dd></div>)}</dl>
+    <Weekly />
     <h2 className="h-small">Últimas ações da moderação</h2>
     {log.error ? <Failure error={log.error} /> : log.data?.length ? <ul className="plain">{log.data.map((l) => <li key={l.id}>{date(l.created_at)}: {l.profiles?.name ?? 'Conta excluída'}. {NAMES[l.action] ?? l.action}: {l.target}{l.detail && `. Motivo: ${l.detail}`}</li>)}</ul> : <p className="quiet">Nenhuma ação registrada.</p>}
   </>;
+}
+
+type Week = Record<'week', string> & Record<'anuncios' | 'cliques_vendedor' | 'cliques_convite' | 'familias' | 'conversas' | 'vendidos', number>;
+function Weekly() {
+  const q = useQuery({ queryKey: ['admin', 'weekly'], queryFn: () => run<Week[]>(db.rpc('admin_weekly')) });
+  const cols: [keyof Omit<Week, 'week'>, string][] = [['anuncios', 'Livros anunciados'], ['cliques_vendedor', 'Cliques em Chamar no WhatsApp (anúncio)'], ['cliques_convite', 'Cliques em Chamar no WhatsApp (convite)'], ['familias', 'Famílias por convite'], ['conversas', 'Conversas iniciadas'], ['vendidos', 'Livros vendidos']];
+  return <><h2 className="h-small">Por semana</h2>
+    {q.error ? <Failure error={q.error} /> : !q.data ? <Loading /> : <div className="scroll"><table><thead><tr><th scope="col">Semana de</th>{cols.map(([k, t]) => <th scope="col" key={k}>{t}</th>)}</tr></thead><tbody>{q.data.map((w) => <tr key={w.week}><th scope="row">{date(w.week)}</th>{cols.map(([k]) => <td key={k}>{w[k]}</td>)}</tr>)}</tbody></table></div>}
+    <p className="quiet">De segunda a domingo, só totais. Conversa iniciada é quem abriu o contato de quem vende: o site não vê o que acontece no WhatsApp. Anúncio excluído sai da conta.</p></>;
+}
+
+export function Prices() {
+  const { act, busy } = useAct();
+  const q = useQuery({ queryKey: ['admin', 'prices'], queryFn: () => run(db.from('new_prices').select('*').order('checked_on')) as Promise<NewPriceRow[]> });
+  const save = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget, f = new FormData(form), isbn = isbn13(String(f.get('isbn'))), price_cents = parseMoney(String(f.get('price')));
+    void act(async () => {
+      if (!isbn) throw new Error('ISBN_INVALIDO');
+      if (!price_cents) throw new Error('PRECO_INVALIDO');
+      await db.from('new_prices').upsert({ isbn, price_cents, store: String(f.get('store')).trim(), url: String(f.get('url')).trim(), checked_on: f.get('day') }).throwOnError(); form.reset();
+    }, 'Preço salvo.');
+  };
+  return <><h1>Preço do livro novo</h1><p className="lead">Aparece ao lado do usado, com a loja e a data. Depois de 60 dias some do site até você conferir de novo.</p>
+    <form onSubmit={save}><div className="cols"><Field label="ISBN">{(p) => <input {...p} name="isbn" required inputMode="numeric" />}</Field><Field label="Preço (R$)">{(p) => <input {...p} name="price" required inputMode="decimal" />}</Field><Field label="Loja">{(p) => <input {...p} name="store" required minLength={2} maxLength={80} />}</Field><Field label="Data em que você viu">{(p) => <input {...p} name="day" type="date" required max={new Date().toISOString().slice(0, 10)} />}</Field></div>
+      <Field label="Link do livro na loja">{(p) => <input {...p} name="url" type="url" required pattern="https://.*" maxLength={500} />}</Field><button className="btn" disabled={busy}>Salvar preço</button></form>
+    {q.isPending ? <Loading /> : q.error ? <Failure error={q.error} /> : <ul className="records">{q.data.map((r) => <li key={r.isbn}><div><strong>{r.isbn}</strong><p>{money(r.price_cents)}, <a href={r.url} target="_blank" rel="noopener">{r.store}</a>, visto em {date(r.checked_on)}{Date.now() - new Date(r.checked_on).getTime() > 60 * 864e5 && <strong className="bad"> Vencido, não aparece</strong>}</p></div><button className="btn btn-small btn-line btn-red" disabled={busy} onClick={() => act(() => db.from('new_prices').delete().eq('isbn', r.isbn).throwOnError(), 'Preço excluído.')}>Excluir</button></li>)}</ul>}</>;
 }
 
 interface ReportRow { id: string; reason: string; details: string | null; status: string; created_at: string; profiles: { name: string } | null; listings: { id: string; title: string; slug: string; status: string } | null }

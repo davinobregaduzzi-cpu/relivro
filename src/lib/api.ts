@@ -25,7 +25,7 @@ export const useMyListings = () => {
 
 export const useSettings = () => useQuery({
   queryKey: ['settings'], staleTime: 6e5,
-  queryFn: () => run(db.from('app_settings').select('target_school_year, contact_email').single()) as Promise<{ target_school_year: number; contact_email: string | null }>,
+  queryFn: () => run(db.from('app_settings').select('target_school_year, contact_email, alert_email').single()) as Promise<{ target_school_year: number; contact_email: string | null; alert_email: boolean }>,
 });
 export type SchoolWithLists = School & { lists: Pick<SchoolList, 'school_year' | 'grade'>[] };
 export const useSchools = () => useQuery({
@@ -72,6 +72,26 @@ export function useFavorites() {
   return { ids: list.data ?? [], query: list, toggle };
 }
 
+export interface Alert { id: string; isbn: string; title: string; by_email: boolean; hits: { created_at: string; seen_at: string | null; listings: { slug: string; price_cents: number; status: string } | null }[] }
+export const useAlerts = () => {
+  const uid = useAuth().session?.user.id;
+  return useQuery({
+    queryKey: ['alerts', uid], enabled: Boolean(uid),
+    queryFn: () => run(db.from('book_alerts').select('id, isbn, title, by_email, hits:alert_hits(created_at, seen_at, listings(slug, price_cents, status))').order('consented_at', { ascending: false })) as unknown as Promise<Alert[]>,
+  });
+};
+/** Pede o envio dos e-mails de aviso que estão na fila. Quem publica não espera por isso. */
+export const sendAlerts = () => { void db.functions.invoke('avisos').catch(() => {}); };
+
+export interface NewPriceRow { isbn: string; price_cents: number; store: string; url: string; checked_on: string }
+export const useNewPrices = (isbns: (string | null)[]) => {
+  const list = [...new Set(isbns.filter((i): i is string => Boolean(i)))].sort();
+  return useQuery({
+    queryKey: ['new-prices', list], enabled: list.length > 0, staleTime: 6e5,
+    queryFn: async () => new Map((await run(db.from('new_prices').select('*').in('isbn', list)) as NewPriceRow[]).map((p) => [p.isbn, p])),
+  });
+};
+
 export type ListState = 'atual' | 'anterior' | 'nao_encontrada' | 'solicitar';
 export function listState(s: Pick<School, 'list_status'>, lists: { school_year: number }[], target: number): { state: ListState; year?: number } {
   const year = Math.max(0, ...lists.map((l) => l.school_year));
@@ -81,7 +101,7 @@ export function listState(s: Pick<School, 'list_status'>, lists: { school_year: 
 }
 const seen = new Set<string>();
 /** Contador agregado e anônimo; no máximo um por item a cada visita. */
-export function track(event: 'ver_anuncio' | 'ver_lista' | 'busca', key: string) {
+export function track(event: 'ver_anuncio' | 'ver_lista' | 'busca' | 'whatsapp_vendedor' | 'whatsapp_convite', key: string) {
   if (seen.has(event + key)) return;
   seen.add(event + key);
   void db.rpc('track', { p_event: event }).then(() => {});

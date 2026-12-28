@@ -17,8 +17,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const last = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    const { data } = db.auth.onAuthStateChange((_event, s) => {
+    const { data } = db.auth.onAuthStateChange((event, s) => {
       if (last.current && last.current !== s?.user.id) cache.clear(); // não vaza dados entre contas no mesmo aparelho
+      else if (!last.current && s && event === 'SIGNED_IN') void cache.invalidateQueries(); // quem entra passa a ver o nome de quem anuncia
       last.current = s?.user.id;
       setSession(s);
       setReady(true);

@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { AlertButton } from '../components/AlertButton';
+import { NewPrice } from '../components/NewPrice';
 import { ShareWhats } from '../components/ShareWhats';
 import { SuggestList } from '../components/SuggestList';
 import { Empty, Failure, Loading, useMeta } from '../components/ui';
-import { listState, track, useListItems, useMatches, useSchool, useSettings } from '../lib/api';
+import { listState, track, useListItems, useMatches, useNewPrices, useSchool, useSettings, type NewPriceRow } from '../lib/api';
 import { CONDITIONS, GRADES, NETWORKS, STAGES, gradeLabel, type Stage } from '../lib/constants';
 import { date, money, plural } from '../lib/format';
 import { thumbUrl } from '../lib/supabase';
@@ -76,6 +78,7 @@ function StatusNote({ s, state, year, target }: { s: School; state: string; year
 function ListView({ list, target, school }: { list: SchoolList; target: number; school: School }) {
   const items = useListItems(list.id), matches = useMatches(list.id);
   const [only, setOnly] = useState(false);
+  const prices = useNewPrices(items.data?.map((i) => i.isbn) ?? []);
   useEffect(() => track('ver_lista', list.id), [list.id]);
   const byItem = useMemo(() => {
     const map = new Map<string, Match[]>();
@@ -94,13 +97,13 @@ function ListView({ list, target, school }: { list: SchoolList; target: number; 
         <p><span className={`state state-${list.school_year >= target ? 'atual' : 'anterior'}`}>Ano letivo {list.school_year}</span> Conferida em {date(list.last_verified_at!)}. <a href={list.source_url!} target="_blank" rel="noopener">Abrir documento oficial</a></p>
         {list.transcription === 'parcial' && <p className="notice notice-warn">Transcrição parcial. Há itens no documento oficial que não estão aqui.</p>}
         {list.notes && <p className="quiet">{list.notes}</p>}
-        <p><ShareWhats small label="Mandar esta lista no WhatsApp" text={`Lista de livros ${list.school_year} do ${list.grade_label || gradeLabel(list.grade)}, ${school.name}. Dá para ver quais já têm usado à venda:`} path={`/listas/${school.slug}?serie=${list.grade}`} /></p>
+        <p className="row"><ShareWhats small label="Mandar esta lista no WhatsApp" text={`Lista de livros ${list.school_year} do ${list.grade_label || gradeLabel(list.grade)}, ${school.name}. Dá para ver quais já têm usado à venda:`} path={`/listas/${school.slug}?serie=${list.grade}`} />{list.transcription !== 'link' && books.length > 0 && <Link className="btn btn-line btn-small" to={`/anunciar-varios?escola=${school.slug}&serie=${list.grade}`}>Vender os livros desta série</Link>}</p>
       </div>
       {list.transcription === 'link' ? <p className="lead">Consulte os itens no documento oficial, pelo link acima.</p> : books.length > 0 && <>
         <div className="list-sum"><p aria-live="polite">{matches.isPending ? 'Comparando com os anúncios…' : matches.error ? '' : `${found.length} de ${plural(books.length, 'livro tem', 'livros têm')} anúncio no ReLê.`}</p>{found.length > 0 && <label className="check"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} />Só com anúncio</label>}</div>
         {matches.error && <Failure error={matches.error} retry={() => matches.refetch()} />}
         <div className="pairs-head" aria-hidden="true"><span>Livro pedido pela escola</span><span>À venda no ReLê</span></div>
-        <ul className="pairs">{shown.map((b) => <Pair key={b.id} item={b} ads={byItem.get(b.id)} loading={matches.isPending} failed={Boolean(matches.error)} list={list} school={school} />)}</ul>
+        <ul className="pairs">{shown.map((b) => <Pair key={b.id} item={b} ads={byItem.get(b.id)} loading={matches.isPending} failed={Boolean(matches.error)} list={list} school={school} price={prices.data?.get(b.isbn ?? '')} />)}</ul>
       </>}
       {supplies.length > 0 && <div className="supplies"><h3>Outros materiais</h3><ul>{supplies.map((m) => <li key={m.id}>{m.quantity && <strong>{m.quantity} </strong>}{m.title}{m.notes && <small> {m.notes}</small>}</li>)}</ul></div>}
       {list.transcription !== 'link' && !items.data.length && <p className="lead">O documento oficial não traz itens para esta série.</p>}
@@ -108,7 +111,7 @@ function ListView({ list, target, school }: { list: SchoolList; target: number; 
   );
 }
 
-function Pair({ item, ads, loading, failed, list, school }: { item: ListItem; ads?: Match[]; loading: boolean; failed: boolean; list: SchoolList; school: School }) {
+function Pair({ item, ads, loading, failed, list, school, price }: { item: ListItem; ads?: Match[]; loading: boolean; failed: boolean; list: SchoolList; school: School; price?: NewPriceRow }) {
   const sell = new URLSearchParams(Object.entries({ titulo: item.title, autor: item.author, editora: item.publisher, isbn: item.isbn, edicao: item.edition, serie: list.grade, escola: school.id }).filter((e): e is [string, string] => Boolean(e[1])));
   return (
     <li className="pair">
@@ -117,9 +120,10 @@ function Pair({ item, ads, loading, failed, list, school }: { item: ListItem; ad
         {ads ? ads.map((a) => (
           <Link key={a.listing_id} to={`/livro/${a.slug}`} className="offer">
             {a.photo && <img src={thumbUrl(a.photo)} alt="" width={48} height={64} loading="lazy" />}
-            <span className="offer-text"><span className={`match match-${a.match}`}>{a.match === 'encontrado' ? 'Encontrado: mesmo ISBN' : 'Confirme a edição'}</span><b>{a.title}</b><span>{CONDITIONS[a.condition].label}, com {a.seller_name}{a.match === 'confirmar_edicao' && (a.isbn ? `. ISBN ${a.isbn}` : '. Anúncio sem ISBN')}</span></span>
+            <span className="offer-text"><span className={`match match-${a.match}`}>{a.match === 'encontrado' ? 'Encontrado: mesmo ISBN' : 'Confirme a edição'}</span><b>{a.title}</b><span>{CONDITIONS[a.condition].label}{a.seller_name && `, com ${a.seller_name}`}{a.match === 'confirmar_edicao' && (a.isbn ? `. ISBN ${a.isbn}` : '. Anúncio sem ISBN')}</span></span>
             <strong>{money(a.price_cents)}</strong>
-          </Link>)) : loading ? <p className="quiet">Procurando…</p> : failed ? <p className="quiet">Comparação indisponível</p> : <p className="none"><span className="match match-none">Indisponível no momento</span><Link to={`/anunciar?${sell}`}>Tenho este livro para vender</Link></p>}
+          </Link>)) : loading ? <p className="quiet">Procurando…</p> : failed ? <p className="quiet">Comparação indisponível</p> : <div className="none"><span className="match match-none">Indisponível no momento</span>{item.isbn && <AlertButton isbn={item.isbn} title={item.title} />}<Link to={`/anunciar?${sell}`}>Tenho este livro para vender</Link></div>}
+        {ads && <NewPrice price={price} used={ads[0].match === 'encontrado' ? ads[0].price_cents : undefined} />}
       </div>
     </li>
   );
